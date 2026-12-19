@@ -24,7 +24,7 @@ export default async function handler(req, res) {
           maximumSizeInBytes: 50 * 1024 * 1024,
           addRandomSuffix: false,
           allowOverwrite: false,
-          cacheControlMaxAge: 31536000,
+          cacheControlMaxAge: 3600, // 삭제한 도면이 1시간 안에 캐시에서도 사라지도록
         };
       },
       onUploadCompleted: async () => {},
