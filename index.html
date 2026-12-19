@@ -790,7 +790,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
   if(G.dong){const df=(G.byMuni[c]||[]).map(k=>G.dong.features.find(f=>f.properties.code===k)).find(f=>f&&near(G.D[f.properties.code])&&inPoly(f.geometry));if(df)d=df.properties.code}
   return{muni:c,dong:d}}
  async function pickJuso(j){if(!j)return;const seq=++pickSeq,st=el('locHint');closeJuso();
-  const dn=j.hemd||j.emd||'',extra=[dn,j.bd].filter(Boolean).join(', ');
+  const dn=(j.hemd||j.emd||'').trim().split(/\s+/).pop(),extra=[dn,j.bd].filter(Boolean).join(', ');
   el('locAddr').value=j.road+(extra?' ('+extra+')':'');if(loc&&loc.pinned)loc={...loc,pinned:false};
   await locate(false);if(seq!==pickSeq||JUSO.coord===false)return;
   try{const r=await getApi('/api/coord?'+new URLSearchParams({admCd:j.admCd,rnMgtSn:j.rnMgtSn,udrtYn:j.udrtYn,buldMnnm:j.buldMnnm,buldSlno:j.buldSlno||'0'}));
