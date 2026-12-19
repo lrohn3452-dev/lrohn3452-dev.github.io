@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>VoltMate – 전기 계산 & 안전 점검 도우미</title>
+<meta name="claude:search" content="전력·전류·전압 계산, 전기요금(누진제), 전선 굵기·차단기 용량, 전압강하 계산과 KEC 기반 안전 점검표를 제공하는 한국어 전기 계산 도구 모음. 전기 도면을 올려 텍스트를 분석하고, 위치를 하늘과 조명이 있는 3D 행정구역 지도에 표시하고 카카오맵·네이버 지도·구글 지도 길찾기로 연결하며, 휴대폰으로 찍으면 도면이 열리는 QR코드를 만들 수 있습니다. 처음 접속하면 필수·선택 항목이 있는 약관 동의 화면이 먼저 나오고 동의해야 사용할 수 있습니다. 어두운 계기판 스타일의 결과 패널이 특징이며 전기 계산기, 전기요금 계산기와 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef1f4;--paper:#fff;--ink:#0f1b26;--mute:#566878;--line:#cbd3db;--accent:#b87a00;--amber:#f2b01e;--meter:#0c1722;--meter-ink:#f2b01e;--ok:#1a7f4b;--bad:#c0392b;--btn:#0f1b26;--btn-ink:#fff;--soft:#e6ebf0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121a;--paper:#111d29;--ink:#e8eef3;--mute:#92a3b2;--line:#25374a;--accent:#f2b01e;--meter:#060b10;--btn:#f2b01e;--btn-ink:#0f1b26;--soft:#182737;--ok:#4cc38a;--bad:#ff7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a121a;--paper:#111d29;--ink:#e8eef3;--mute:#92a3b2;--line:#25374a;--accent:#f2b01e;--meter:#060b10;--btn:#f2b01e;--btn-ink:#0f1b26;--soft:#182737;--ok:#4cc38a;--bad:#ff7a6b;color-scheme:dark}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:var(--meter);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{color:#fff;font-size:18px;letter-spacing:.02em;margin-right:8px}nav b i{color:var(--amber);font-style:normal}
+nav a{color:#b9c6d2;text-decoration:none;font-size:14px}nav a:hover,nav a:focus-visible{color:var(--amber)}
+header.hero{background:var(--meter);color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.25;margin:0 0 14px;font-weight:700;max-width:18em}
+.hero p{color:#b9c6d2;max-width:36em;margin:0 0 24px}
+.notice{border-left:3px solid var(--amber);background:rgba(255,255,255,.06);padding:12px 16px;font-size:14px;color:#d5dee6;max-width:52em}
+section{padding:56px 0 8px}
+h2{font-size:26px;margin:0 0 6px;line-height:1.3}
+.lead{color:var(--mute);margin:0 0 24px;max-width:44em}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 4px}
+.hint{font-size:12.5px;color:var(--mute);margin:3px 0 0}
+input,select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.f{margin-bottom:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.seg button{flex:1;border:0;background:var(--bg);color:var(--ink);height:42px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);font-weight:700}
+.btn{height:44px;padding:0 20px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);border-radius:4px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 13px;font:13.5px inherit;font-family:inherit;cursor:pointer}
+.chip:hover{border-color:var(--amber)}
+.meter{background:var(--meter);color:#fff;border-radius:6px;padding:22px}
+.meter h3{margin:0 0 14px;font-size:15px;font-weight:500;color:#9fb0bf}
+.m{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid #1d2d3c}
+.m:first-of-type{border-top:0}
+.m span{color:#9fb0bf;font-size:14px}.m em{font-style:normal;color:var(--meter-ink);font-size:26px;font-weight:700;text-align:right}
+.m em small{font-size:14px;font-weight:400;color:#b9c6d2;margin-left:3px}
+.note{font-size:13px;color:#9fb0bf;margin:12px 0 0}
+.msg{font-size:14px;margin:10px 0 0;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.list button{border:0;background:none;color:var(--bad);cursor:pointer;font:inherit}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.grp{margin:18px 0 6px;font-weight:700;font-size:15px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.ck input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ok)}
+.tag{font-size:12px;color:var(--mute);margin-left:6px}
+details{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.terms p{margin:0;font-size:14.5px}.terms b{display:block}
+.fm{font-size:15px}.fm td:first-child{font-weight:700;white-space:nowrap}
+footer{margin-top:64px;padding:28px 0 36px;background:var(--meter);color:#9fb0bf;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btn-ink);padding:10px 18px;border-radius:4px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#gate[hidden]{display:none}
+.gtop{background:var(--meter);color:#fff;padding:36px 0 28px}.gtop h2{color:#fff;margin:0 0 6px}.gtop p{margin:0;color:#b9c6d2}
+.gbody{max-width:680px;margin:0 auto;padding:24px 20px 40px}
+.all{display:flex;gap:12px;align-items:center;padding:16px;border:2px solid var(--amber);border-radius:6px;background:var(--paper);font-weight:700;font-size:17px;cursor:pointer;margin-bottom:12px}
+.cb{width:24px;height:24px;padding:0;flex:none;accent-color:var(--ok)}
+.term{border-bottom:1px solid var(--line);padding:10px 0}
+.trow{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px;flex:1}
+.trow span{flex:1;font-weight:500;padding-top:2px}
+.rq{color:var(--accent);font-weight:700}.op{color:var(--mute);font-weight:700}
+.more{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 4px;flex:none;font:inherit;font-size:14px;cursor:pointer}
+.ttext{margin:4px 0 6px 36px;padding:12px 14px;background:var(--soft);border-radius:4px;font-size:14px;color:var(--mute)}
+.go{width:100%;height:54px;margin-top:20px;border:0;border-radius:6px;background:var(--btn);color:var(--btn-ink);font:700 17px "Noto Sans KR",system-ui,sans-serif;cursor:pointer}
+.go:disabled{background:var(--line);color:var(--mute);cursor:default}
+.ghint{text-align:center;font-size:14px;color:var(--mute);margin:10px 0 0}
+.crec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.crec button{min-height:40px;padding:0 14px;border:1px solid #2c4054;border-radius:4px;background:none;color:#d5dee6;font:inherit;font-size:13.5px;cursor:pointer}
+@media print{nav,.btns,.chips,.toast,header.hero{display:none}section{padding-top:16px}body{background:#fff}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+
+/* VoltMate workspace redesign */
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#f8f9fb;--paper:#fff;--ink:#202a36;--mute:#798492;--line:#e4e8ed;--accent:#d67b42;--amber:#e79a65;--meter:#242e39;--meter-ink:#f9d0aa;--btn:#263442;--btn-ink:#fff;--soft:#f3f5f7;--ok:#27806a;--bad:#c24b40;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#f8f9fb;color:#25313d;font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;font-size:14px;line-height:1.6}a{color:inherit}.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#fff;border-right:1px solid #e9edf1;display:flex;flex-direction:column;z-index:30;padding:0 14px 16px}.side-brand{height:79px;display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:#f5a773;color:#fff;font-size:25px;font-weight:700;line-height:1}.side-brand strong{display:block;color:#263341;font-size:16px;letter-spacing:-.03em;line-height:1.2}.side-brand small{display:block;font-size:10px;color:#9aa3ae;margin-top:3px}.side-close{display:none}.sidebar nav{position:static;background:transparent;padding:0;overflow:auto;flex:1}.sidebar nav a{height:39px;display:flex;align-items:center;gap:11px;border-radius:8px;padding:0 11px;margin:2px 0;color:#697582;font-size:13px;font-weight:500;text-decoration:none}.sidebar nav a:hover{background:#f8f7f5;color:#25313d}.sidebar nav a.active{background:#fbefe8;color:#b56638;font-weight:700}.nav-icon{font-size:18px;width:18px;text-align:center;line-height:1;color:#8b96a1}.sidebar nav a.active .nav-icon{color:#cc7c4b}.nav-label{font-size:10px;font-weight:700;color:#a4adb7;letter-spacing:.07em;margin:24px 11px 8px}.nav-label:first-child{margin-top:10px}.new-badge{font-size:9px;letter-spacing:.04em;margin-left:auto;color:#c97947;background:#fff7f1;padding:2px 5px;border-radius:4px}.side-bottom{border-top:1px solid #edf0f3;display:flex;align-items:flex-start;gap:9px;padding:17px 9px 2px}.side-bottom b,.side-bottom small{display:block}.side-bottom b{font-size:11px;color:#697582}.side-bottom small{font-size:10px;color:#a5adb5}.status-dot{display:inline-block;width:7px;height:7px;background:#8bbba6;border-radius:50%;flex:none;margin-top:6px}.topbar{position:sticky;top:0;z-index:20;margin-left:244px;background:rgba(255,255,255,.94);height:64px;border-bottom:1px solid #edf0f3;display:flex;align-items:center;justify-content:space-between;padding:0 44px;backdrop-filter:blur(12px)}.breadcrumb{display:flex;align-items:center;gap:12px;font-size:12px;color:#a3acb6}.breadcrumb b{color:#52606d;font-weight:500}.crumb-divider{color:#d1d7dd}.top-status{font-size:11px;color:#9ba5af;display:flex;align-items:center;gap:7px}.top-status .status-dot{margin:0}.menu-button{display:none}.scrim{display:none}main.wrap{margin-left:244px;max-width:none;padding:0 44px 40px;width:auto;min-height:calc(100vh - 135px)}main>section{max-width:1160px;margin:0 auto;padding:46px 0 0}section[hidden]{display:none!important}main>section:not(.home-view):not(.drawing-view)>h2{font-size:27px;letter-spacing:-.05em;margin:0 0 8px}main>section:not(.home-view):not(.drawing-view)>.lead{font-size:14px;max-width:780px;margin-bottom:26px;color:#7b8691}.eyebrow,.overline,.page-eyebrow{font-size:10px;letter-spacing:.12em;font-weight:700;color:#b48262}.eyebrow{margin-bottom:15px}.tiny-spark{color:#e8a575;margin-right:5px}.welcome{min-height:255px;background:#fbf4ee;border:1px solid #f3e9e0;border-radius:14px;position:relative;overflow:hidden;padding:34px 40px;display:flex;justify-content:space-between}.welcome h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.065em;line-height:1.3;margin:0;color:#293441}.welcome h1 span{color:#c67d51}.welcome p{font-size:13px;line-height:1.8;color:#8b8581;margin:14px 0 20px}.welcome-actions{display:flex;gap:9px;flex-wrap:wrap}.primary-link,.secondary-link{text-decoration:none;border-radius:7px;padding:10px 14px;font-size:11px;font-weight:700;display:inline-flex;gap:22px;align-items:center}.primary-link{background:#d58b5e;color:white}.secondary-link{background:#fff;color:#6b7278;border:1px solid #eee5dd}.welcome-art{position:absolute;right:6%;top:0;width:33%;height:100%;display:grid;place-items:center}.art-grid{position:absolute;inset:0;background-image:linear-gradient(#e9d8c8 1px,transparent 1px),linear-gradient(90deg,#e9d8c8 1px,transparent 1px);background-size:29px 29px;opacity:.3;mask-image:radial-gradient(ellipse,#000,transparent 72%)}.art-box{position:relative;background:#fffdfa;border:1px solid #eddfd3;border-radius:11px;width:185px;height:158px;box-shadow:0 18px 42px #bb94752b;transform:rotate(5deg);padding:18px}.art-overline{font-size:7px;letter-spacing:.12em;color:#c49d83;font-weight:700}.art-line{height:5px;background:#f1e8e0;border-radius:5px;margin-top:12px}.art-line.a{width:60%}.art-line.b{width:47%;margin-top:7px}.art-line.c{width:32%;margin-top:7px}.art-symbol{position:absolute;right:22px;top:55px;background:#fcf0e6;color:#df9a6e;border-radius:13px;width:50px;height:50px;display:grid;place-items:center;font-size:30px}.art-footer{position:absolute;bottom:17px;font-size:7px;color:#c2b1a3;letter-spacing:.08em}.art-footer i{display:inline-block;background:#9ec4b1;border-radius:100%;width:5px;height:5px;margin-right:5px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:43px 0 18px}.overline{margin:0 0 7px;color:#c18c6a;font-size:9px}.section-heading h2{font-size:20px;letter-spacing:-.04em;margin:0}.section-heading p:not(.overline){font-size:12px;color:#99a2ab;margin:5px 0 0}.heading-count{font-size:10px;color:#c6ccd2}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.quick-card{background:#fff;border:1px solid #eaedf0;border-radius:11px;padding:20px;min-height:190px;text-decoration:none;position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}.quick-card:hover{transform:translateY(-3px);border-color:#e8c7b2;box-shadow:0 12px 26px #35475b0c}.quick-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;font-size:21px;font-weight:600;margin-bottom:16px}.peach{background:#fdf0e8;color:#d39066}.blue{background:#edf3f8;color:#81a5bf}.green{background:#edf6f2;color:#80af9c}.purple{background:#f2eff8;color:#a798bf}.quick-arrow{position:absolute;right:20px;top:19px;color:#c2cbd2;font-size:16px}.quick-card b{font-size:14px;color:#303c49}.quick-card p{font-size:11px;line-height:1.7;color:#9aa4ad;margin:8px 0 13px}.quick-tag{font-size:10px;color:#a5aeb7}.home-bottom{margin-top:19px}.info-panel,.analysis-intro{background:#fff;border:1px solid #eaedf0;border-radius:10px;padding:18px 20px;display:flex;gap:13px;align-items:flex-start}.info-icon{border:1px solid #d4a480;color:#cc9269;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;font-family:Georgia,serif;font-size:12px;flex:none}.info-panel b,.analysis-intro b{font-size:12px}.info-panel p,.analysis-intro p{font-size:11px;color:#98a2ab;margin:4px 0 0;line-height:1.75}.info-panel>a{font-size:11px;color:#be875f;text-decoration:none;margin-left:auto;white-space:nowrap}.card{border:1px solid #e8ecf0;border-radius:11px;padding:24px;box-shadow:0 4px 18px #253b4f05}.grid{gap:16px}input,select,textarea{background:#fafbfc;border-color:#e1e6eb;border-radius:7px}input,select{height:44px}.f{margin-bottom:16px}.f label{font-size:13px;color:#46535f}.btn{font:700 13px "Noto Sans KR",system-ui,sans-serif;border-radius:7px;background:#30404f;border-color:#30404f}.btn:hover,.primary-link:hover{filter:brightness(.95)}.seg{border-radius:7px}.seg button{font-size:13px}.meter{border-radius:10px;background:#283542}.m em{font-size:22px}.chip{font-size:12px}.lead{line-height:1.75}.page-eyebrow{margin-bottom:14px;letter-spacing:0;color:#a6aeb7}.page-eyebrow span{padding:0 7px;color:#d0d5da}.page-head{display:flex;justify-content:space-between;align-items:flex-start}.page-head h2{font-size:27px;letter-spacing:-.05em;margin:0 0 7px}.page-head .lead{font-size:13px;margin-bottom:23px}.page-pill,.result-chip{font-size:10px;border-radius:30px;padding:5px 10px;background:#fdf1e9;color:#c67f52;font-weight:700;white-space:nowrap}.analysis-intro{background:#fdf8f3;border-color:#f5e9de;margin-bottom:18px}.analysis-intro p{color:#a09286}.drawing-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.9fr);gap:16px;align-items:start}.drawing-main,.drawing-side{display:grid;gap:15px}.card-heading{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:18px}.card-heading h3{font-size:16px;letter-spacing:-.03em;margin:0}.card-heading p:not(.overline){font-size:11px;color:#9aa3ad;margin:4px 0 0}.outline-icon{font-size:20px;color:#c8d0d6}.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbfbfc;border:1px dashed #cbd4db;border-radius:9px;min-height:155px;text-align:center;cursor:pointer;padding:16px}.dropzone.dragging{background:#fdf4ed;border-color:#d58b5e}.dropzone b{font-size:12px;color:#566471}.dropzone b span{color:#cf8559;text-decoration:underline}.dropzone small{font-size:11px;color:#a9b1b9;margin-top:5px}.dropzone input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.dropzone:focus-within{outline:2px solid #e79a65;outline-offset:3px}.upload-symbol{font-size:20px;display:grid;place-items:center;width:34px;height:34px;background:#f9e9de;color:#d18a5f;border-radius:10px;margin-bottom:10px}.privacy-note{font-size:10px;color:#9ba5ae;line-height:1.7;margin:11px 1px 0}.file-meta{font-size:12px;color:#536271;background:#f6f8f9;border-radius:7px;padding:10px 12px;margin:15px 0 10px;overflow-wrap:anywhere}.preview-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.preview-controls[hidden]{display:none}.preview-controls label{margin:0;font-size:11px}.preview-controls select{width:100px;height:34px;font-size:11px}.small-button{border:1px solid #e2e7eb;border-radius:6px;background:#fff;color:#526170;font:600 11px inherit;font-family:inherit;padding:8px 10px;cursor:pointer}.small-button:hover{border-color:#d6a789}.small-button:disabled,.btn:disabled{opacity:.55;cursor:wait}.preview-wrap{background:#edf0f2;border-radius:8px;padding:8px;max-height:360px;overflow:auto;text-align:center}.preview-wrap canvas{display:block;max-width:100%;height:auto;margin:auto;background:#fff}.draw-status{font-size:11px;color:#8e9ba7;margin:12px 0 0}.draw-status.error{color:#b5473e}.text-card textarea{width:100%;min-height:160px;resize:vertical;padding:12px;font:12px/1.7 inherit;font-family:inherit;color:#3e4d5b}.drawing-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.drawing-actions .btn span{margin-left:16px}.analysis-empty{text-align:center;padding:65px 10px 75px}.empty-icon{width:46px;height:46px;display:grid;place-items:center;margin:0 auto 15px;background:#f5f7f8;color:#b9c3cc;border-radius:14px;font-size:26px}.analysis-empty b{font-size:12px;color:#73808d}.analysis-empty p{font-size:11px;color:#a9b1b9}.result-summary{background:#f5f8f7;padding:12px;border-radius:8px;color:#5b7f70;font-size:11px;margin-bottom:12px}.result-line{padding:12px 0;border-bottom:1px solid #eef0f2}.result-line b{font-size:11px;color:#87939e;display:block;margin-bottom:4px}.result-line p{font-size:12px;color:#33414e;margin:0;overflow-wrap:anywhere}.checks-panel{margin-top:15px;background:#fbf8f4;border-radius:8px;padding:13px;color:#8a796c;font-size:11px;line-height:1.75}.checks-panel b{display:block;color:#75685e;margin-bottom:5px}.checks-panel ul{margin:0;padding-left:17px}.side-tip{padding:3px 5px}.side-tip b{font-size:11px;color:#84909b}.side-tip p{font-size:11px;color:#a3adb6;line-height:1.7;margin:5px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{margin:0 0 0 244px;background:transparent;color:#aab3bc;padding:15px 44px 26px;font-size:10px}footer .wrap{padding:0;max-width:1160px}footer .crec{margin-top:6px}footer .crec button{min-height:25px;color:#9ba6af;border-color:#e3e8eb;border-radius:5px;font-size:10px;padding:0 8px}.toast{z-index:100;border-radius:8px}.gtop{background:#fff;color:#263341;border-bottom:1px solid #e9edf1;padding:28px 0}.gtop h2{color:#263341;font-size:22px}.gtop p{color:#8d99a4;font-size:13px}.gbody{padding-top:26px}.all{border:1px solid #e7c4ac;border-radius:10px;font-size:14px}.term{border-color:#e9edf1}.trow span{font-size:13px}.ttext{font-size:12px}.go{border-radius:8px;background:#30404f;font-size:14px}.ghint{font-size:12px}.cb{accent-color:#d58b5e}
+@media(max-width:1100px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.drawing-grid{grid-template-columns:1fr}.analysis-empty{padding:35px 10px}}
+@media(max-width:720px){.sidebar{transform:translateX(-100%);transition:transform .2s;width:260px;box-shadow:0 0 25px #18263520}.sidebar.open{transform:translateX(0)}.side-close{display:block;margin-left:auto;border:0;background:none;font-size:23px;color:#98a3ad}.scrim.open{display:block;position:fixed;inset:0;z-index:29;background:#19253266}.topbar{margin-left:0;padding:0 20px;height:58px;justify-content:flex-start;gap:15px}.menu-button{display:block;border:0;background:none;color:#5b6875;font-size:19px;padding:0;cursor:pointer}.top-status{margin-left:auto}.top-status .status-dot{display:none}main.wrap{margin-left:0;padding:0 20px 30px}main>section{padding-top:30px}footer{margin-left:0;padding:15px 20px 25px}.welcome{padding:27px 25px;min-height:240px}.welcome h1{font-size:27px}.welcome-art{opacity:.3;right:-3%;pointer-events:none}.welcome>div:first-child{z-index:1}.quick-grid{gap:10px}.quick-card{padding:16px;min-height:180px}.quick-card p br{display:none}.info-panel>a{display:none}.card{padding:19px}.page-head h2{font-size:24px}.grid{grid-template-columns:1fr}.m em{font-size:20px}}
+@media(max-width:400px){.quick-grid{grid-template-columns:1fr}.quick-card{min-height:0}.top-status{font-size:10px}.welcome-art{display:none}.welcome-actions{gap:6px}.primary-link,.secondary-link{gap:8px}}
+@media print{.sidebar,.topbar,.drawing-actions,.preview-controls{display:none!important}main.wrap,footer{margin-left:0}main>section{padding:0}.card{box-shadow:none}body{background:#fff}}
+
+/* QR share + 3D map */
+.share-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.9fr);gap:16px;margin-top:16px;align-items:start}
+.map3d{position:relative;height:440px;border-radius:9px;overflow:hidden;background:#b3d4ee;touch-action:none}.map3d.small{height:340px}
+.map-msg{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#5d6b77;text-align:center;padding:20px;margin:0}
+.map-label{background:#263442;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 16px #0003}
+.city-label{font-size:11.5px;font-weight:700;color:#3b4249;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none;white-space:nowrap}.city-label.big{font-size:13.5px;color:#1f2529}.city-label.far{color:#8a9097;font-weight:500}
+.muni-label{font-size:11px;font-weight:500;color:#5a6168;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none;white-space:nowrap}
+.dim-btn{width:auto!important;padding:0 9px!important;font:700 12px "Noto Sans KR",sans-serif!important;color:#2b3845}
+.map-pin{width:20px;height:20px;border-radius:50% 50% 50% 0;background:#e8453c;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 3px 8px #0005}
+.prov-label{font-size:10.5px;color:#4b5864;font-weight:700;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none;white-space:nowrap}
+.loc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.addr-row{display:flex;gap:8px}.addr-row input{flex:1}.addr-row .btn{flex:none}
+.map-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.map-links:empty{display:none}.maplink{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:12px}
+.map-pin.approx{background:#8a7a6c;opacity:.85}.prov-label.is-sel{color:#fff;background:#2f7de1;padding:2px 7px;border-radius:5px;text-shadow:none}.cand{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.cand:empty{display:none}
+.cand .chip[aria-pressed=true]{background:#fbefe8;border-color:#d58b5e;color:#b56638;font-weight:700}
+.loc-now{font-size:15px;font-weight:700;color:#2b3845;margin:0 0 2px}
+.opt-list{display:grid;gap:2px;max-height:230px;overflow:auto;border:1px solid #eef0f2;border-radius:8px;padding:6px 12px;margin:6px 0 10px}
+.opt{display:flex;gap:10px;align-items:center;min-height:40px;font-size:13px;cursor:pointer;margin:0;font-weight:500}.opt input{width:18px;height:18px;height:18px;flex:none;accent-color:#d58b5e}
+.opt-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.opt-head b{font-size:13px;color:#46535f}
+.qr-box{display:grid;justify-items:center;gap:8px;background:#fdf8f3;border:1px solid #f3e6da;border-radius:10px;padding:18px;margin-top:14px;text-align:center}.qr-box[hidden]{display:none}
+.qr-box svg{width:210px;height:210px;background:#fff;border-radius:6px}.qr-box b{font-size:14px}.qr-link{font-size:11px;color:#6b7882;overflow-wrap:anywhere;margin:0}
+.recent{list-style:none;margin:0;padding:0}.recent li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #eef0f2}.recent li div{flex:1;min-width:180px}.recent b{display:block;font-size:13px}.recent small{font-size:11.5px;color:#77838e}
+.sheet{background:#fff;border:1px solid #e8ecf0;border-radius:10px;overflow:hidden;margin:0 0 14px}.sheet .zoomer{overflow:auto;max-height:82vh;cursor:zoom-in}.sheet img{display:block;width:100%;height:auto;background:#fff}
+.sheet.zoom .zoomer{cursor:zoom-out}.sheet.zoom img{width:260%;max-width:none}.sheet figcaption{font-size:12px;color:#6b7882;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eef0f2}
+.reg-pin{width:24px;height:24px;padding:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1f6fd6;border:3px solid #fff;box-shadow:0 3px 8px #0005;cursor:pointer}.reg-pin::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.reg-pin.on{background:#f08c00}.reg-pin:focus-visible{outline:2px solid #1f6fd6;outline-offset:3px}
+.reg-pop b{display:block;font-size:13px;color:#24313d;padding-right:14px}.reg-pop small{display:block;font-size:11.5px;color:#6b7882;margin:3px 0 8px}.reg-act{display:flex;gap:6px}.maplibregl-popup-content{font-family:"Noto Sans KR",system-ui,sans-serif;border-radius:9px;padding:12px 14px}
+.edit-card{border-color:#9cc0ef;box-shadow:0 0 0 3px #e3eefc}.ed-pages li{padding:6px 0}.ed-pages .gone{text-decoration:line-through;color:#a3acb5}
+select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
+.home-link{display:inline-block;margin-top:4px;font-size:12px;color:#b56638}
+@media(max-width:1100px){.share-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.map3d{height:340px}.loc-row{grid-template-columns:1fr}}
+
+/* Readability refinements */
+.quick-card p,.section-heading p:not(.overline),.info-panel p,.analysis-intro p,.card-heading p:not(.overline),.side-tip p,.privacy-note,.dropzone small,.draw-status,.analysis-empty p{font-size:12px;color:#697681;line-height:1.75}
+.quick-tag,.heading-count,.page-eyebrow,.side-bottom small,.side-brand small,.top-status{color:#77838e}
+.nav-label{color:#77838e}.quick-card b,.info-panel b,.analysis-intro b{font-size:13px}.card-heading h3{font-size:17px}.quick-card p{margin-bottom:13px}.sidebar nav a{font-size:13px}.welcome p{color:#6f716f;font-size:14px}.breadcrumb{color:#788590}.side-tip b{color:#667582}.draw-status.error{color:#a43831}
+
+
+/* 주소정보누리집 주소 검색 */
+.juso-box{border:1px solid #e3e8ec;border-radius:9px;background:#fff;margin-top:8px;padding:6px;box-shadow:0 10px 24px #2b3d4f12}.juso-box[hidden]{display:none}
+.juso-meta{font-size:11px;color:#7b8691;margin:4px 8px 6px}.juso-meta:empty{display:none}
+.juso-list{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.juso-item{display:block;width:100%;text-align:left;border:0;background:none;border-radius:7px;padding:9px 10px;cursor:pointer;font:inherit;color:inherit}
+.juso-item:hover,.juso-item:focus-visible{background:#fbefe8}
+.juso-item b{display:block;font-size:13px;color:#2b3742;font-weight:600}.juso-item b span{font-weight:400;color:#7b8691}
+.juso-item small{display:block;font-size:11px;color:#7b8691;margin-top:2px}
+.juso-empty{font-size:12px;color:#7b8691;padding:10px}
+#jusoMore{margin:6px 4px 4px}
+.qr-off{font-size:12px;color:#8a6b52;background:#fdf6ef;border:1px solid #f3e4d6;border-radius:8px;padding:10px 12px;margin:10px 0 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+<div class="gtop"><div class="wrap" style="max-width:720px"><h2 id="gtitle">VoltMate 이용 동의</h2><p>사용하기 전에 아래 내용을 확인하고 동의해 주세요.</p></div></div>
+<div class="gbody">
+<label class="all"><input type="checkbox" class="cb" id="tAll"> 전체 동의하기</label>
+<div id="terms"></div>
+<button type="button" class="go" id="consentGo" disabled>동의하고 시작하기</button>
+<p class="ghint" id="tHint">필수 항목 3개에 모두 동의해야 시작할 수 있습니다.</p>
+<p class="ghint">약관 <span id="tVer"></span> · 회원가입 없음 · 계산과 도면 처리는 브라우저에서 이루어지며, QR 공유를 고른 도면만 저장됩니다</p>
+</div></div>
+<aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+  <div class="side-brand"><span class="brand-mark">ϟ</span><div><strong>VoltMate</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#bill"><span class="nav-icon">▤</span> 전기요금</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 제품 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
+  <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
+</aside><div class="scrim" id="scrim"></div>
+<header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
+
+
+<main class="wrap">
+<section id="home" class="view home-view">
+  <div class="eyebrow"><span class="tiny-spark">✦</span> VOLTMATE WORKSPACE</div>
+  <div class="welcome"><div><h1>전기 작업의 시작을<br><span>조금 더 명확하게.</span></h1><p>흩어진 계산과 점검을 한곳에서.<br>필요한 도구를 선택해 바로 시작해 보세요.</p><div class="welcome-actions"><a class="primary-link" href="#drawing">도면 분석 시작하기 <span>↗</span></a><a class="secondary-link" href="#power">계산 도구 살펴보기 <span>→</span></a></div></div><div class="welcome-art" aria-hidden="true"><div class="art-grid"></div><div class="art-box"><span class="art-overline">ELECTRICAL WORKSPACE</span><div class="art-line a"></div><div class="art-line b"></div><div class="art-line c"></div><div class="art-symbol">ϟ</div><div class="art-footer"><i></i> READY TO REVIEW</div></div></div></div>
+  <div class="section-heading"><div><p class="overline">QUICK START</p><h2>어떤 작업을 하고 계신가요?</h2><p>자주 사용하는 도구부터 빠르게 찾아보세요.</p></div><span class="heading-count">01 — 04</span></div>
+  <div class="quick-grid"><a class="quick-card" href="#drawing"><span class="quick-icon peach">▧</span><span class="quick-arrow">↗</span><b>전기 도면 분석</b><p>도면의 텍스트와 주요 수치를<br>추출하고 검토 항목을 확인해요.</p><span class="quick-tag">PDF · 이미지</span></a><a class="quick-card" href="#power"><span class="quick-icon blue">ϟ</span><span class="quick-arrow">↗</span><b>전력 · 전류 계산</b><p>전압과 전력 등 알고 있는 값으로<br>필요한 수치를 계산해요.</p><span class="quick-tag">단상 · 삼상</span></a><a class="quick-card" href="#wire"><span class="quick-icon green">⌁</span><span class="quick-arrow">↗</span><b>전선 · 차단기</b><p>부하 전류와 참고 규격을 살펴보고<br>확인해야 할 조건을 알아봐요.</p><span class="quick-tag">규격 참고</span></a><a class="quick-card" href="#safety"><span class="quick-icon purple">✓</span><span class="quick-arrow">↗</span><b>안전 점검</b><p>작업 전부터 마무리까지<br>기본 점검 항목을 확인해요.</p><span class="quick-tag">체크리스트</span></a></div>
+  <div class="home-bottom"><div class="info-panel"><span class="info-icon">i</span><div><b>안전을 위한 안내</b><p>모든 결과는 사전 검토용입니다. 실제 설계·시공과 안전 판단은 현장 조건, 최신 KEC 및 제조사 자료를 확인한 유자격 전문가가 수행해야 합니다.</p></div><a href="#safety">안전 점검 보기 →</a></div></div>
+</section>
+<section id="drawing" class="view drawing-view" hidden><div class="page-eyebrow">도면 분석 <span> / </span> 새 분석</div><div class="page-head"><div><h2>전기 도면 분석</h2><p class="lead">도면에서 텍스트와 수치를 추출해 검토를 시작하세요.</p></div><span class="page-pill">BETA · 참고용</span></div>
+<div class="analysis-intro"><span class="info-icon">i</span><div><b>분석하기 전에 알아두세요</b><p>텍스트 추출과 단순 패턴 검색을 사용합니다. 회로 연결, 기호의 의미, KEC 적합성 및 안전 여부는 판정하지 않습니다. OCR 결과는 원본과 대조해 주세요.</p></div></div>
+<div class="drawing-grid"><div class="drawing-main"><div class="card upload-card"><div class="card-heading"><div><p class="overline">01 / DOCUMENT</p><h3>도면 업로드</h3><p>PDF 또는 이미지 파일을 선택해 주세요.</p></div><span class="outline-icon">▧</span></div><label class="dropzone" id="dropzone" for="drawingFile"><span class="upload-symbol">↑</span><b>파일을 여기에 놓거나 <span>파일 선택</span></b><small>PDF, PNG, JPG, WEBP · 최대 20MB</small><input id="drawingFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"></label><p class="privacy-note">개인정보 · 텍스트 추출과 OCR은 이 브라우저에서 처리합니다. 아래에서 QR코드를 만들 때에만 고른 페이지 이미지와 내용이 이 페이지의 저장소에 올라갑니다.</p><div id="fileMeta" class="file-meta" hidden></div><div class="preview-controls" id="previewControls" hidden><label for="pageSelect">미리보기 페이지</label><select id="pageSelect"></select><button type="button" class="small-button" id="ocrButton">현재 페이지 OCR</button></div><div id="previewWrap" class="preview-wrap" hidden><canvas id="drawingCanvas" aria-label="선택한 도면 미리보기"></canvas></div><p id="drawStatus" class="draw-status" role="status" aria-live="polite">파일을 올리면 여기에서 진행 상태를 확인할 수 있습니다.</p></div>
+<div class="card text-card"><div class="card-heading"><div><p class="overline">02 / EXTRACTED TEXT</p><h3>추출된 텍스트</h3><p>PDF에서 자동 추출하거나 OCR을 실행하세요. 직접 붙여넣거나 수정할 수도 있습니다.</p></div></div><label class="sr-only" for="drawingText">도면 텍스트</label><textarea id="drawingText" placeholder="여기에 도면에서 추출한 텍스트가 표시됩니다. 직접 입력해도 됩니다."></textarea><div class="drawing-actions"><button class="btn" id="analyzeDrawing" type="button">텍스트 분석하기 <span>→</span></button><button class="btn ghost" id="clearDrawing" type="button">초기화</button></div></div></div>
+<div class="drawing-side"><div class="card result-card"><div class="card-heading"><div><p class="overline">03 / REVIEW</p><h3>분석 결과</h3><p>텍스트를 기준으로 찾아낸 표기입니다.</p></div><span class="result-chip">참고용</span></div><div id="analysisEmpty" class="analysis-empty"><div class="empty-icon">⌕</div><b>아직 분석 결과가 없어요</b><p>도면을 올리거나 텍스트를 입력한 뒤<br>분석하기를 눌러 주세요.</p></div><div id="analysisResult" hidden><div id="analysisSummary" class="result-summary"></div><div id="analysisFields"></div><div id="analysisChecks" class="checks-panel"></div><div class="drawing-actions"><button type="button" class="small-button" id="copyReport">결과 복사</button><button type="button" class="small-button" id="downloadReport">텍스트 저장</button></div></div></div><div class="side-tip"><b>더 정확하게 보려면</b><p>글씨가 선명한 원본 PDF를 권장해요. 스캔 도면은 현재 페이지 OCR을 실행하고 추출된 글자를 꼭 수정해 주세요.</p></div></div></div>
+<div class="share-grid">
+<div class="card"><div class="card-heading"><div><p class="overline">04 / LOCATION</p><h3>도면 위치 · 3D 지도</h3><p>텍스트 분석에서 찾은 주소 표기로 지역을 짚어 3D 지도에 세워 보여 줍니다. 지도를 누르면 그 자리에 핀을 꽂아요.</p></div><span class="outline-icon">⌖</span></div>
+<p class="loc-now" id="locNow">아직 위치를 정하지 않았어요</p><p class="hint" id="locHint">텍스트 분석을 하면 지역 후보가 여기에 나타나요. 직접 고르거나 지도를 눌러도 됩니다.</p>
+<div class="cand" id="locCand"></div>
+<div class="f juso-field"><label for="locAddr">주소 검색</label><div class="addr-row"><input id="locAddr" type="text" autocomplete="off" aria-controls="jusoList" aria-expanded="false" placeholder="도로명·지번·건물명 (예: 광교중앙로 140)"><button type="button" class="btn" id="locFind">주소 검색</button></div>
+<div class="juso-box" id="jusoBox" hidden><p class="juso-meta" id="jusoMeta"></p><ul class="juso-list" id="jusoList" aria-label="주소 검색 결과"></ul><button type="button" class="small-button" id="jusoMore" hidden>다음 10개 더 보기</button></div>
+<p class="hint">주소 검색을 누르면 주소정보누리집에서 정확한 주소를 찾아요. 결과를 고르면 시·도부터 읍·면·동, 지도 위치까지 자동으로 맞춰집니다. 입력하는 동안에도 지역 이름이 보이면 지도가 그 지역으로 이동해요.</p></div>
+<div class="loc-row"><div class="f"><label for="locProv">시·도</label><select id="locProv"><option value="">지도 데이터를 불러오는 중…</option></select></div><div class="f"><label for="locMuni">시·군·구</label><select id="locMuni"><option value="">시·도를 먼저 고르세요</option></select></div><div class="f"><label for="locDong">읍·면·동</label><select id="locDong"><option value="">시·군·구를 먼저 고르세요</option></select></div></div>
+
+
+<div class="map3d" id="editMap"><p class="map-msg">지도를 준비하는 중입니다…</p></div>
+<div class="map-links" id="locLinks"></div><p class="hint">드래그로 이동, 오른쪽 버튼 드래그나 두 손가락으로 회전·기울이기. 왼쪽 위 버튼으로 2D·3D를 바꿉니다. 행정구역(2018, 행정동)과 Natural Earth의 고속도로·주요 도로·철도·하천·시가지를 그린 지도라 골목길과 건물은 없습니다. 빨간 핀은 직접 누르거나 주소 검색 좌표로 정한 지점, 회색 핀은 동 중심 추정 위치입니다. 건물 단위 확인과 길찾기는 카카오맵·네이버지도 버튼으로 엽니다.</p>
+</div>
+<div class="card"><div class="card-heading"><div><p class="overline">05 / QR CODE</p><h3>등록하고 QR코드 만들기</h3><p>담을 페이지와 내용을 고르면 이 위치에 등록하고, 휴대폰으로 찍었을 때 그 도면이 바로 열리는 QR코드를 만듭니다. 도면 없이 위치만 등록할 수도 있어요.</p></div><span class="outline-icon">▦</span></div>
+<div class="f"><label for="qrTitle">도면 이름</label><input id="qrTitle" type="text" maxlength="80" placeholder="예: 광교 상가 1층 전등 평면도"></div>
+<div class="opt-head"><b>QR에 담을 페이지</b><button type="button" class="small-button" id="qrAll">전체 선택</button></div>
+<div class="opt-list" id="qrPages"><p class="hint" style="margin:8px 0">도면을 올리면 페이지를 고를 수 있어요.</p></div>
+<div class="opt-head"><b>함께 담을 내용</b></div>
+<label class="opt"><input type="checkbox" id="qrIncLoc" checked> 위치와 3D 지도</label>
+<label class="opt"><input type="checkbox" id="qrIncAna" checked> 텍스트 분석 결과</label>
+<label class="opt"><input type="checkbox" id="qrIncOrig"> 원본 파일 (휴대폰에서 내려받기)</label>
+<button class="btn" id="qrMake" type="button" style="width:100%;margin-top:12px">QR코드 만들기</button>
+<p class="draw-status" id="qrStatus" role="status" aria-live="polite"></p>
+<div class="qr-box" id="qrBox" hidden><div id="qrSvg"></div><b id="qrName"></b><p class="qr-link" id="qrLink"></p><div class="drawing-actions" style="justify-content:center"><button type="button" class="small-button" id="qrCopy">링크 복사</button><button type="button" class="small-button" id="qrSave">QR 이미지 저장</button><button type="button" class="small-button" id="qrOpen">휴대폰 화면 미리 보기</button></div></div>
+<p class="privacy-note">QR코드를 만들면 고른 페이지 이미지와 내용이 저장소에 올라갑니다. 배포 버전에서는 저장 서버를 연결한 뒤에 사용할 수 있어요.</p>
+</div></div>
+<div class="card edit-card" id="regEdit" hidden style="margin-top:16px"><div class="card-heading"><div><p class="overline">EDIT</p><h3>등록된 곳 수정 · <span id="edName"></span></h3><p>QR코드는 바뀌지 않습니다. 위치는 위의 상세 주소·선택 칸·지도 핀으로 바꾸면 여기에 반영됩니다.</p></div></div>
+<div class="f"><label for="edTitle">이름</label><input id="edTitle" type="text" maxlength="80"></div>
+<p class="grp" style="margin-top:4px">위치</p><p class="loc-now" id="edLoc" style="font-size:13px"></p>
+<p class="grp">담긴 페이지</p><ul class="recent ed-pages" id="edPages"></ul>
+<label class="opt" style="margin-top:6px"><input type="checkbox" id="edAdd"> <span id="edAddLabel"></span></label>
+<div class="drawing-actions"><button type="button" class="btn" id="edSave">수정 저장</button><button type="button" class="btn ghost" id="edCancel">취소</button></div>
+<p class="draw-status" id="edStatus" role="status" aria-live="polite"></p></div>
+<div class="card" style="margin-top:16px"><div class="card-heading"><div><p class="overline">06 / PLACES</p><h3>등록된 곳</h3><p>등록한 곳은 위 지도에 파란 핀으로 표시됩니다. 핀이나 목록에서 QR 보기·수정·삭제를 할 수 있어요. 새로 추가하려면 위에서 도면이나 위치를 정하고 QR코드 만들기를 누르세요.</p></div></div><ul class="recent" id="qrRecent"><li><small>불러오는 중…</small></li></ul></div>
+</section>
+<section id="shared" class="view" hidden><div class="page-eyebrow">QR 공유 <span> / </span> 도면 보기</div><div class="page-head"><div><h2 id="shTitle">도면을 불러오는 중…</h2><p class="lead" id="shMeta"></p></div><span class="page-pill">참고용</span></div>
+<p class="draw-status" id="shStatus" role="status" aria-live="polite"></p>
+<div class="drawing-grid"><div id="shPages"></div><div class="drawing-side">
+<div class="card" id="shLocCard" hidden><div class="card-heading"><div><p class="overline">LOCATION</p><h3>도면 위치</h3></div></div><p class="loc-now" id="shLoc"></p><p class="hint" id="shAddr"></p><div class="map3d small" id="viewMap" style="margin-top:10px"><p class="map-msg">지도를 준비하는 중입니다…</p></div><div class="map-links" id="shLinks"></div></div>
+<div class="card" id="shAnaCard" hidden><div class="card-heading"><div><p class="overline">REVIEW</p><h3>텍스트 분석 결과</h3></div><span class="result-chip">참고용</span></div><div id="shSum" class="result-summary"></div><div id="shAna"></div></div>
+<div class="card" id="shOrigCard" hidden><p class="hint" id="shOrigName" style="margin:0 0 10px"></p><button type="button" class="btn" id="shOrig">원본 파일 받기</button></div>
+<a class="home-link" href="#drawing">VoltMate에서 새 도면 분석하기 →</a>
+</div></div>
+</section>
+
+
+<section id="power"><h2>전력·전류·전압·저항 계산기</h2>
+<p class="lead">알고 있는 값 두 가지 이상을 입력하면 나머지를 계산합니다. 모터·에어컨은 제품 명판의 역률을 확인하세요. 단상 또는 평형 삼상 가정이며 저항 입력은 등가 임피던스입니다.</p>
+<div class="grid"><div class="card">
+<div class="seg" id="ph"><button aria-pressed="true" data-v="1">단상 220V</button><button aria-pressed="false" data-v="3">삼상 380V</button></div>
+<div class="row">
+<div class="f"><label for="pW">소비전력</label><div class="row" style="grid-template-columns:1fr 90px;gap:8px"><input id="pW" type="number" inputmode="decimal" min="0" step="any"><select id="pU"><option value="1">W</option><option value="1000">kW</option></select></div><p class="hint">제품 라벨 기준 (1kW = 1,000W)</p></div>
+<div class="f"><label for="pV">전압 (V)</label><input id="pV" type="number" inputmode="decimal" value="220" min="0" step="any"></div>
+<div class="f"><label for="pI">전류 (A)</label><input id="pI" type="number" inputmode="decimal" min="0" step="any"></div>
+<div class="f"><label for="pR">등가 임피던스 (Ω)</label><input id="pR" type="number" inputmode="decimal" min="0" step="any"><p class="hint">모르면 비워두세요</p></div>
+</div>
+<div class="f"><label for="pF">역률 (cos θ)</label><input id="pF" type="number" value="1" min="0.1" max="1" step="0.01"><div class="chips" style="margin:8px 0 0"><button class="chip" data-pf="1">전열·조명 1.0</button><button class="chip" data-pf="0.9">에어컨 0.9</button><button class="chip" data-pf="0.85">모터 0.85</button></div></div>
+<div class="btns"><button class="btn" id="pGo">계산하기</button><button class="btn ghost" id="pClr">초기화</button></div>
+<p class="msg" id="pMsg"></p>
+</div>
+<div class="meter" id="pOut"><h3>계산 결과</h3>
+<div class="m"><span>소비전력</span><em id="oP">–</em></div>
+<div class="m"><span>전압</span><em id="oV">–</em></div>
+<div class="m"><span>전류</span><em id="oI">–</em></div>
+<div class="m"><span>피상전력</span><em id="oS">–</em></div>
+<div class="m"><span>등가 임피던스</span><em id="oR">–</em></div>
+<div class="btns"><button class="btn" id="pCopy" style="background:var(--amber);border-color:var(--amber);color:#0f1b26">결과 복사</button><button class="btn ghost" id="pToWire" style="color:#fff;border-color:#2c4054">전선·차단기로 보내기</button></div>
+</div></div></section>
+
+<section id="drop"><h2>전압강하 계산기</h2>
+<p class="lead">배선이 길어지면 끝단 전압이 떨어집니다. 선로 길이와 전선 굵기로 강하율을 확인하세요. 선택한 3% 또는 5%는 비교용 가정이며, 적용 기준은 설비 조건과 최신 규정을 별도로 확인해야 합니다.</p>
+<div class="grid"><div class="card">
+<div class="row">
+<div class="f"><label for="dPh">방식</label><select id="dPh"><option value="1">단상 2선식</option><option value="3">삼상 3선식</option></select></div>
+<div class="f"><label for="dV">전압 (V)</label><input id="dV" type="number" value="220" min="1"></div>
+<div class="f"><label for="dI">부하 전류 (A)</label><input id="dI" type="number" value="20" min="0" step="any"></div>
+<div class="f"><label for="dL">편도 길이 (m)</label><input id="dL" type="number" value="50" min="0" step="any"></div>
+<div class="f"><label for="dS">전선 굵기 (SQ)</label><select id="dS"></select></div>
+<div class="f"><label for="dLim">허용 강하율</label><select id="dLim"><option value="3">3% (조명)</option><option value="5" selected>5% (기타)</option></select></div>
+</div>
+<div class="btns"><button class="btn" id="dGo">계산하기</button></div>
+</div>
+<div class="meter"><h3>계산 결과</h3>
+<div class="m"><span>전압강하</span><em id="dE">–</em></div>
+<div class="m"><span>강하율</span><em id="dP">–</em></div>
+<div class="m"><span>선택 기준 대비</span><em id="dJ">–</em></div>
+<div class="m"><span>전선 선정</span><em id="dMin">–</em></div>
+<p class="note">약식 공식: 단상 e = 35.6·L·I / (1000·A), 삼상 e = 30.8·L·I / (1000·A). 강하율 비교만으로 전선의 허용전류나 시공 적합성을 판정할 수 없습니다.</p>
+</div></div></section>
+
+<section id="bill"><h2>가정용 전기요금 간이 계산기</h2>
+<p class="lead">가전을 추가하면 월 사용량과 누진제를 반영한 요금을 추정합니다.</p>
+<div class="grid"><div class="card">
+<div class="chips" id="quick"></div><div class="f"><label for="bExisting">가전 목록 외 기존 월 사용량 (kWh)</label><input id="bExisting" type="number" min="0" step="any" value="0"><p class="hint">전체 가구 요금을 추정하려면 목록에 없는 나머지 사용량을 입력하세요.</p></div>
+<div class="row">
+<div class="f"><label for="bN">가전 이름</label><input id="bN" type="text" placeholder="예: 에어컨"></div>
+<div class="f"><label for="bW">소비전력 (W)</label><input id="bW" type="number" min="0" step="any"></div>
+<div class="f"><label for="bH">하루 사용시간 (h)</label><input id="bH" type="number" min="0" max="24" step="any"></div>
+<div class="f"><label for="bD">월 사용일수</label><input id="bD" type="number" value="30" min="1" max="31"></div>
+</div>
+<div class="btns"><button class="btn" id="bAdd">목록에 추가</button><button class="btn ghost" id="bClr">전체 초기화</button></div>
+<p class="msg" id="bMsg"></p>
+<ul class="list" id="bList"></ul>
+</div>
+<div class="meter"><h3>월간 예상 결과</h3>
+<div class="m"><span>월 사용량</span><em id="kWh">–</em></div>
+<div class="m"><span>적용 구간</span><em id="tier">–</em></div>
+<div class="m"><span>전력량요금</span><em id="eFee">–</em></div>
+<div class="m"><span>기본요금 포함</span><em id="base">–</em></div>
+<div class="m"><span>세금·기금 포함 추정</span><em id="tot">–</em></div>
+<p class="note">단가(원/kWh): 1단계 200kWh 이하 120 · 2단계 201~400 214.6 · 3단계 400 초과 307.3. 기본요금 910/1,600/7,300원, 기후환경 9원, 연료비조정 5원/kWh, 부가세 10%, 기반기금 3.7%를 가정했습니다. 계절별 구간·슈퍼유저 요금·할인 등은 반영하지 않은 과거 예시 단가이므로 실제 요금은 최신 한전 공시 기준으로 확인하세요.</p>
+</div></div></section>
+
+<section id="wire"><h2>전선 굵기·차단기 용량 가이드</h2>
+<p class="lead">전류나 부하 용량을 입력하면 PVC 절연 구리전선 기준 참고 규격을 안내합니다. 단순 수치 비교용일 뿐 실제 규격 선정이 아닙니다. 배선 방식, 온도, 보호협조, 단락전류와 제조사 자료 등은 별도 검토가 필요합니다.</p>
+<div class="grid"><div class="card">
+<div class="row">
+<div class="f"><label for="wM">입력 기준</label><select id="wM"><option value="A">전류 (A) 직접 입력</option><option value="1">단상 220V 부하 (kW)</option><option value="3">삼상 380V 부하 (kW)</option></select></div>
+<div class="f"><label for="wX" id="wXl">전류 값 (A)</label><input id="wX" type="number" min="0" step="any"></div>
+<div class="f"><label for="wF">역률 (kW 입력 시)</label><input id="wF" type="number" value="1" min="0.1" max="1" step="0.01"></div>
+</div>
+<div class="btns"><button class="btn" id="wGo">권장 규격 확인</button><button class="btn ghost" id="wClr">초기화</button></div>
+<p class="msg" id="wMsg"></p>
+</div>
+<div class="meter"><h3>단순 비교 결과 · 선정 아님</h3>
+<div class="m"><span>부하 전류</span><em id="wI">–</em></div>
+<div class="m"><span>차단기 후보 (단순 계산)</span><em id="wB">–</em></div>
+<div class="m"><span>전선 후보 (단순 비교)</span><em id="wS">–</em></div>
+<div class="m"><span>누전차단기</span><em id="wE">–</em></div>
+</div></div>
+<div class="card scroll" style="margin-top:20px"><table><thead><tr><th>굵기 (SQ)</th><th>참고 허용전류</th><th>선정 조건</th><th>주요 사용처</th></tr></thead><tbody id="wT"></tbody></table>
+<p class="hint">실제 허용전류는 배선 방식(전선관·트레이·노출), 주위 온도, 다회로 포설, 전압강하에 따라 달라집니다. 35·50SQ는 참고용 근삿값입니다.</p></div></section>
+
+<section id="xfmr"><h2>변압기·발전기 용량 산정</h2>
+<p class="lead">설비 총 부하에서 수용률과 여유율을 반영해 필요한 kVA를 구하고, 가까운 표준 용량과 2차 측 전류를 안내합니다.</p>
+<div class="grid"><div class="card">
+<div class="row">
+<div class="f"><label for="tPh">2차 측 방식</label><select id="tPh"><option value="3">삼상 380V</option><option value="1">단상 220V</option></select></div>
+<div class="f"><label for="tX">설비 총 부하 (kW)</label><input id="tX" type="number" min="0" step="any"></div>
+<div class="f"><label for="tD">수용률 (%)</label><input id="tD" type="number" value="70" min="1" max="100"><p class="hint">동시에 쓰는 부하의 비율</p></div>
+<div class="f"><label for="tF">역률</label><input id="tF" type="number" value="0.9" min="0.1" max="1" step="0.01"></div>
+<div class="f"><label for="tM">여유율 (%)</label><input id="tM" type="number" value="20" min="0" max="100"><p class="hint">증설 대비 여유</p></div>
+</div>
+<div class="btns"><button class="btn" id="tGo">용량 산정</button></div>
+</div>
+<div class="meter"><h3>산정 결과</h3>
+<div class="m"><span>필요 용량</span><em id="tN">–</em></div>
+<div class="m"><span>권장 표준 용량</span><em id="tS">–</em></div>
+<div class="m"><span>2차 정격전류</span><em id="tI">–</em></div>
+<div class="m"><span>2차 측 차단기</span><em id="tB">–</em></div>
+<p class="note">필요 kVA = 부하 kW × 수용률 ÷ 역률 × (1 + 여유율). 발전기도 같은 방식으로 산정하되 모터 기동전류는 별도 검토가 필요합니다.</p>
+</div></div></section>
+
+<section id="safety"><h2>단계별 안전 점검</h2>
+<p class="lead">KEC, 산업안전보건기준에 관한 규칙, 전기안전관리법의 기본 원칙을 바탕으로 한 사전 점검표입니다.</p>
+<div class="card">
+<div class="seg" id="sf"><button aria-pressed="true" data-v="all">전체</button><button aria-pressed="false" data-v="h">가정용 필수</button><button aria-pressed="false" data-v="s">현장 작업용</button></div>
+<div><b id="sTxt">0 / 0 완료 (0%)</b></div><div class="bar"><i id="sBar"></i></div>
+<div id="sList"></div>
+<div class="btns" style="margin-top:16px"><button class="btn" id="sCopy">점검 결과 복사</button><button class="btn ghost" id="sClr">체크 초기화</button></div>
+<p class="hint" style="margin-top:12px">모든 항목을 체크해도 사전 검토 완료를 뜻할 뿐입니다. 활선 작업, 분전반 시공, 절연저항 측정은 유자격자가 수행해야 합니다. 인쇄 기능에서 PDF로 저장할 수 있습니다.</p>
+</div></section>
+
+<section id="lookup"><h2>제품 전기 사양 찾기</h2>
+<p class="lead">자주 쓰는 설비를 선택하면 참고 소비전력, 예상 전류와 단순 비교 결과를 보여주고 각 계산기로 넘겨줍니다. 값은 일반적인 예시이므로 제품 명판으로 확인하세요.</p>
+<div class="card">
+<div class="row"><div class="f"><label for="lQ">제품명 검색</label><input id="lQ" type="search" placeholder="예: 에어컨, 인덕션, 냉동고"></div></div>
+<div class="chips" id="lChips"></div>
+<div id="lRes"></div>
+</div></section>
+
+<section id="ref"><h2>공식과 용어</h2>
+<p class="lead">현장에서 자주 쓰는 계산식과 기본 용어입니다.</p>
+<div class="card scroll"><table class="fm"><tbody>
+<tr><td>옴의 법칙</td><td>V = I × R</td></tr>
+<tr><td>단상 전력</td><td>P = V × I × cosθ</td></tr>
+<tr><td>삼상 전력</td><td>P = √3 × V × I × cosθ</td></tr>
+<tr><td>전력량</td><td>kWh = kW × 사용시간(h)</td></tr>
+<tr><td>피상전력</td><td>S(VA) = V × I (삼상은 √3 × V × I)</td></tr>
+</tbody></table></div>
+<details style="margin-top:16px"><summary>초보자를 위한 전기 용어 (수도관 비유)</summary><div class="terms">
+<p><b>전압 (V)</b>전기를 밀어주는 힘, 수압에 해당합니다. 가정은 220V, 공장 동력은 주로 380V입니다.</p>
+<p><b>전류 (A)</b>흐르는 전기의 양, 유량에 해당합니다. 클수록 굵은 전선과 큰 차단기가 필요합니다.</p>
+<p><b>전력 (W)</b>실제로 하는 일의 크기입니다. 전기요금의 기준이 됩니다.</p>
+<p><b>저항 (Ω)</b>전기 흐름을 방해하는 정도, 관의 좁은 정도입니다.</p>
+<p><b>전선 굵기 (SQ)</b>구리심의 단면적(mm²)입니다. 클수록 더 많은 전류를 안전하게 흘립니다.</p>
+<p><b>차단기 (MCB/MCCB)</b>과부하·합선 시 전원을 끊어 화재를 막습니다.</p>
+<p><b>누전차단기 (ELB/RCCB)</b>전기가 새면 즉시 차단해 감전을 막습니다.</p>
+<p><b>접지</b>누전 시 전기를 땅으로 흘려보내는 길입니다.</p>
+<p><b>역률 (cosθ)</b>공급된 전기를 얼마나 유효하게 쓰는지 나타냅니다. 모터는 낮고 히터는 1입니다.</p>
+</div></details>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 VoltMate – 전기 계산 & 안전 점검 도우미. 참고용 도구이며 실제 시공과 안전 확인은 전문가의 검토가 필요합니다.</div><div class="wrap crec"><span id="cInfo"></span><button type="button" id="cView">약관 다시 보기</button><button type="button" id="cOff">동의 철회</button></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id),num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
+const fmt=(n,d=2)=>Number(n.toFixed(d)).toLocaleString('ko-KR');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('복사했습니다'),()=>toast('복사하지 못했습니다'))}catch(e){toast('복사하지 못했습니다')}}
+function seg(id,cb){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
+function jump(h){location.hash=h}
+
+/* 데이터 */
+const W=[[1.5,13,17,15,'전등·조명 회로'],[2.5,18,24,20,'일반 콘센트, 소형 가전'],[4,25,32,30,'에어컨, 인덕션 등 전용회로'],[6,32,41,40,'고용량 단독부하, 소형 분전반'],[10,44,57,50,'주택·상가 메인 간선'],[16,59,76,75,'중형 부하, 분전반 간선'],[25,78,101,100,'대형 분전반 메인 간선'],[35,97,125,125,'소규모 공장·건물 간선'],[50,120,155,150,'대형 부하 간선']];
+const BR=[10,15,20,30,40,50,60,75,100,125,150,200,250];
+$('wT').innerHTML=W.map(w=>`<tr><td>${w[0]} SQ</td><td>약 ${w[1]} ~ ${w[2]} A</td><td>배선 조건별 확인</td><td>${w[4]}</td></tr>`).join('');
+$('dS').innerHTML=W.map(w=>`<option value="${w[0]}"${w[0]==4?' selected':''}>${w[0]} SQ</option>`).join('');
+
+/* 전력 */
+let phase=1;
+seg('ph',v=>{phase=+v;$('pV').value=phase==3?380:220});
+document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>$('pF').value=b.dataset.pf);
+let last=null;
+$('pGo').onclick=()=>{
+  const k=phase==3?Math.sqrt(3):1,pf=num('pF');let P=num('pW'),V=num('pV'),I=num('pI'),R=num('pR');
+  if(P!==null)P*=+$('pU').value;
+  const m=$('pMsg');m.className='msg bad';
+  if(pf===null||pf<0.1||pf>1||[P,V,I,R].some(x=>x!==null&&x<=0)){m.textContent='입력값은 0보다 커야 하며 역률은 0.1~1이어야 합니다.';return}
+  if(P!==null&&R!==null&&V===null&&I===null){I=Math.sqrt(P/(k*k*R*pf));V=I*R*k}
+  if(V!==null&&R!==null&&I===null)I=V/(k*R);
+  if(I!==null&&R!==null&&V===null)V=I*R*k;
+  if(P!==null&&V!==null&&I===null)I=P/(k*V*pf);
+  else if(V!==null&&I!==null&&P===null)P=k*V*I*pf;
+  else if(P!==null&&I!==null&&V===null)V=P/(k*I*pf);
+  if(P===null||V===null||I===null){m.textContent='값이 부족합니다. 소비전력, 전압, 전류, 저항 중 두 가지 이상을 입력하세요.';return}
+  if(P<0||V<=0||I<=0){m.textContent='0보다 큰 값을 입력하세요.';return}
+  if(!Number.isFinite(P)||!Number.isFinite(V)||!Number.isFinite(I)||Math.abs(P-k*V*I*pf)>Math.max(0.01,P*0.02)||(R!==null&&Math.abs(R-V/(k*I))>Math.max(0.01,R*0.02))){m.textContent='입력값이 서로 맞지 않습니다. 두 값만 입력하거나 입력한 수치를 확인하세요.';return}
+  const S=k*V*I;R=V/(k*I);last={P,V,I,S,R,phase};
+  $('oP').innerHTML=P>=1000?fmt(P/1000)+'<small>kW</small>':fmt(P)+'<small>W</small>';
+  $('oV').innerHTML=fmt(V)+'<small>V</small>';$('oI').innerHTML=fmt(I)+'<small>A</small>';
+  $('oS').innerHTML=fmt(S/1000)+'<small>kVA</small>';$('oR').innerHTML=fmt(R)+'<small>Ω</small>';
+  m.className='msg ok';m.textContent='계산을 마쳤습니다.';
+};
+$('pClr').onclick=()=>{['pW','pI','pR'].forEach(i=>$(i).value='');$('pF').value=1;$('pMsg').textContent='';['oP','oV','oI','oS','oR'].forEach(i=>$(i).textContent='–');last=null};
+$('pCopy').onclick=()=>last?copy(`[VoltMate] ${last.phase==3?'삼상':'단상'} P=${fmt(last.P)}W, V=${fmt(last.V)}V, I=${fmt(last.I)}A, S=${fmt(last.S/1000)}kVA, R=${fmt(last.R)}Ω`):toast('먼저 계산하세요');
+$('pToWire').onclick=()=>{if(!last)return toast('먼저 계산하세요');$('wM').value='A';wMode();$('wX').value=fmt(last.I,2).replace(/,/g,'');$('wGo').click();jump('wire')};
+
+/* 전압강하 */
+$('dPh').onchange=()=>{$('dV').value=$('dPh').value==='3'?380:220};
+function drop(S,k,I,L){return (k==3?30.8:35.6)*L*I/(1000*S)}
+$('dGo').onclick=()=>{
+  const k=+$('dPh').value,V=num('dV'),I=num('dI'),L=num('dL'),S=+$('dS').value,lim=+$('dLim').value;
+  if(!V||V<=0||I===null||I<=0||L===null||L<=0)return toast('전압, 전류, 편도 길이를 0보다 크게 입력하세요');
+  const e=drop(S,k,I,L),p=e/V*100;
+  $('dE').innerHTML=fmt(e)+'<small>V</small>';$('dP').innerHTML=fmt(p)+'<small>%</small>';
+  $('dJ').textContent=p<=lim?'강하율 이내':'강하율 초과';$('dJ').style.color=p<=lim?'#5fd89a':'#ff8a7a';
+  $('dMin').textContent='별도 검토';
+};
+
+/* 전기요금 */
+const items=[];
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const Q=[['에어컨',1500,6],['전기장판',150,6],['전자레인지',1000,0.3],['드라이기',1800,0.3],['인덕션',3300,1.5],['제습기',300,6],['컴퓨터',350,6]];
+$('quick').innerHTML=Q.map((q,i)=>`<button class="chip" data-i="${i}">${q[0]} (${q[1]}W)</button>`).join('');
+$('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.i];$('bN').value=q[0];$('bW').value=q[1];$('bH').value=q[2]};
+function renderBill(){
+  $('bList').innerHTML=items.map((x,i)=>`<li><span>${escapeHtml(x.n)} · ${fmt(x.w,0)}W × ${x.h}h × ${x.d}일 = <b>${fmt(x.w*x.h*x.d/1000,1)}kWh</b></span><button data-i="${i}" aria-label="${escapeHtml(x.n)} 삭제">삭제</button></li>`).join('');
+  const existing=num('bExisting'); const k=Math.max(0,existing||0)+items.reduce((s,x)=>s+x.w*x.h*x.d/1000,0);
+  if(!items.length&&!k){['kWh','tier','eFee','base','tot'].forEach(i=>$(i).textContent='–');return}
+  const e=Math.min(k,200)*120+Math.max(0,Math.min(k,400)-200)*214.6+Math.max(0,k-400)*307.3;
+  const b=k<=200?910:k<=400?1600:7300,sub=e+b+k*14,tot=sub*1.1+Math.floor(sub*0.037/10)*10;
+  $('kWh').innerHTML=fmt(k,1)+'<small>kWh</small>';$('tier').textContent=k<=200?'1단계':k<=400?'2단계':'3단계';
+  $('eFee').innerHTML=fmt(e,0)+'<small>원</small>';$('base').innerHTML=fmt(e+b,0)+'<small>원</small>';$('tot').innerHTML=fmt(Math.round(tot/10)*10,0)+'<small>원</small>';
+}
+$('bList').onclick=e=>{const b=e.target.closest('button');if(b){items.splice(+b.dataset.i,1);renderBill()}};
+function addItem(n,w,h,d){items.push({n,w,h,d});renderBill()}
+$('bAdd').onclick=()=>{const w=num('bW'),h=num('bH'),d=num('bD'),m=$('bMsg');
+  if(w===null||w<=0||h===null||h<=0||d===null||d<1||h>24||d>31){m.className='msg bad';m.textContent='소비전력, 하루 사용시간(24h 이하), 월 사용일수를 확인하세요.';return}
+  m.textContent='';addItem($('bN').value||'가전',w,h,d);$('bN').value=$('bW').value=$('bH').value=''};
+$('bClr').onclick=()=>{items.length=0;$('bExisting').value=0;renderBill()};$('bExisting').oninput=renderBill;
+
+/* 전선·차단기 */
+function wMode(){const a=$('wM').value=='A';$('wXl').textContent=a?'전류 값 (A)':'부하 용량 (kW)';$('wF').disabled=a}
+$('wM').onchange=wMode;wMode();
+function pick(I){const need=I*1.25,br=BR.find(b=>b>=need)||null;if(!br)return null;const w=W.find(x=>x[1]>=br);return{br,w}}
+$('wGo').onclick=()=>{
+  const x=num('wX'),m=$('wM').value,f=num('wF'),g=$('wMsg');
+  if(m!=='A'&&(f===null||f<0.1||f>1)){g.className='msg bad';g.textContent='역률은 0.1~1 범위로 입력하세요.';return}
+  if(!x||x<=0){g.className='msg bad';g.textContent='0보다 큰 값을 입력하세요.';return}
+  const I=m=='A'?x:m=='1'?x*1000/(220*f):x*1000/(Math.sqrt(3)*380*f);
+  const r=pick(I);$('wI').innerHTML=fmt(I)+'<small>A</small>';
+  if(!r||!r.w){g.className='msg bad';g.textContent='이 범위는 전문가 설계가 필요합니다. 규격표 범위를 초과했습니다.';['wB','wS','wE'].forEach(i=>$(i).textContent='–');return}
+  g.className='msg bad';g.textContent='이 값은 단순 비교 예시입니다. 실제 선정에 사용하지 마세요. 배선 조건과 보호협조 등 전문가 검토가 필요합니다.';
+  $('wB').innerHTML=r.br+'<small>A</small>';$('wS').innerHTML=r.w[0]+'<small>SQ</small>';
+  $('wE').textContent='용도별 별도 검토';
+};
+$('wClr').onclick=()=>{$('wX').value='';$('wMsg').textContent='';['wI','wB','wS','wE'].forEach(i=>$(i).textContent='–')};
+
+/* 변압기·발전기 */
+$('tGo').onclick=()=>{
+  const kw=num('tX'),d=num('tD'),f=num('tF'),m=num('tM'),k=+$('tPh').value;
+  if(kw===null||kw<=0||d===null||d<=0||d>100||f===null||f<0.1||f>1||m===null||m<0||m>100)return toast('부하, 수용률, 역률 및 여유율 범위를 확인하세요');
+  const need=kw*d/100/f*(1+m/100),S=[5,10,15,20,30,50,75,100,150,200,300,500,750,1000],std=S.find(x=>x>=need);
+  $('tN').innerHTML=fmt(need)+'<small>kVA</small>';
+  if(!std){$('tS').textContent='1,000kVA 초과';['tI','tB'].forEach(i=>$(i).textContent='전문가 설계');return}
+  const V=k==3?380:220,I=std*1000/((k==3?Math.sqrt(3):1)*V),r=pick(I);
+  $('tS').innerHTML=std+'<small>kVA</small>';$('tI').innerHTML=fmt(I)+'<small>A</small>';
+  $('tB').textContent='별도 전문가 검토';
+};
+
+/* 안전 점검 */
+const C=[['작업 전',[['h s','작업할 회로의 차단기를 내리고 잠금·표지(LOTO)를 부착했다'],['h s','검전기로 무전압을 직접 확인했다 (차단기 OFF만 믿지 않는다)'],['s','작업 범위·인원·비상연락망을 확인하고 작업계획서를 작성했다'],['s','절연장갑·절연화·보안경 등 보호구 상태를 점검하고 착용했다']]],
+['설비 점검',[['h','누전차단기 시험버튼을 눌러 정상 동작을 확인했다 (월 1회)'],['h','멀티탭·문어발 연결로 한 콘센트에 과부하가 걸리지 않는다'],['h s','전선 피복 손상, 변색, 접속부 발열 흔적이 없다'],['h s','세탁기·에어컨·냉장고 등의 접지단자가 연결되어 있다'],['s','부하 전류에 맞는 전선 굵기와 차단기 용량을 계산해 확인했다'],['s','적용 회로와 규정에 맞는 시험 조건을 확인하고 유자격자가 절연저항을 측정했다'],['s','전압강하가 해당 설비에 적용되는 기준 이내인지 확인했다']]],
+['마무리',[['h s','욕실·옥외 등 습기 있는 곳의 콘센트와 가연물 거리를 확인했다'],['s','공구를 회수하고 인원을 확인한 뒤 잠금을 해제했다'],['h s','타는 냄새·스파크·잦은 차단 등 이상 징후는 사용을 중지하고 전문가에게 연락한다']]]];
+const done=new Set();let filt='all';
+function renderSafety(){
+  let n=0,d=0,html='';
+  C.forEach((g,gi)=>{const rows=g[1].map((it,ii)=>[it,`${gi}-${ii}`]).filter(([it])=>filt=='all'||it[0].includes(filt));
+    if(!rows.length)return;html+=`<div class="grp">${g[0]}</div>`;
+    rows.forEach(([it,id])=>{n++;const c=done.has(id);if(c)d++;html+=`<label class="ck"><input type="checkbox" data-id="${id}"${c?' checked':''}><span>${it[1]}</span></label>`})});
+  $('sList').innerHTML=html;const p=n?Math.round(d/n*100):0;
+  $('sTxt').textContent=`${d} / ${n} 완료 (${p}%)`;$('sBar').style.width=p+'%';
+}
+$('sList').onchange=e=>{const i=e.target.dataset.id;e.target.checked?done.add(i):done.delete(i);renderSafety()};
+seg('sf',v=>{filt=v;renderSafety()});
+$('sClr').onclick=()=>{done.clear();renderSafety()};
+$('sCopy').onclick=()=>{let t='[VoltMate 안전 점검 결과]\n';C.forEach((g,gi)=>g[1].forEach((it,ii)=>{if(filt=='all'||it[0].includes(filt))t+=`${done.has(gi+'-'+ii)?'[v]':'[ ]'} ${it[1]}\n`}));copy(t)};
+renderSafety();
+
+/* 제품 찾기 (이름, 전력W, 전압, 상, 역률, 하루시간) */
+const P=[['스탠드 에어컨 (18평형)',2200,220,1,0.9,6],['벽걸이 에어컨 (6평형)',700,220,1,0.9,6],['드럼세탁기',2000,220,1,0.95,1],['전기식 건조기',2600,220,1,1,1],['업소용 냉동고',1500,380,3,0.8,12],['인덕션 3구',6000,220,1,1,1.5],['전기밥솥',1200,220,1,1,1],['전기온수기',3000,220,1,1,2],['전기히터',1500,220,1,1,4],['산업용 모터 7.5kW',7500,380,3,0.85,8],['냉장고 (양문형)',150,220,1,0.9,24],['TV (65인치)',150,220,1,1,5],['전자레인지',1000,220,1,1,0.3],['에어프라이어',1500,220,1,1,0.5],['식기세척기',1800,220,1,1,1],['전기보일러',3500,220,1,1,3],['전기차 완속충전기 7kW',7000,220,1,1,5],['업소용 오븐',9000,380,3,1,4],['컴프레서 5HP',3700,380,3,0.85,6],['용접기 (아크)',6000,380,3,0.7,3]];
+$('lChips').innerHTML=P.map((p,i)=>`<button class="chip" data-i="${i}">${p[0]}</button>`).join('');
+function showP(i){
+  const p=P[i],k=p[3]==3?Math.sqrt(3):1,I=p[1]/(k*p[2]*p[4]),r=pick(I);
+  $('lRes').innerHTML=`<div class="meter" style="margin-top:8px"><h3>${p[0]}</h3>
+  <div class="m"><span>참고 소비전력</span><em>${fmt(p[1]/1000)}<small>kW</small></em></div>
+  <div class="m"><span>정격 전압 · 방식</span><em>${p[2]}<small>V · ${p[3]==3?'삼상':'단상'}</small></em></div>
+  <div class="m"><span>예상 전류 (역률 ${p[4]})</span><em>${fmt(I)}<small>A</small></em></div>
+  <div class="m"><span>차단기 · 전선 단순 비교</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
+  <p class="note">전용회로와 접지가 필요하며 습기 있는 곳은 누전차단기를 설치하세요. 값은 일반 예시이므로 명판을 확인하세요.</p>
+  <div class="btns"><button class="btn" id="lA" style="background:var(--amber);border-color:var(--amber);color:#0f1b26">전력 계산기로</button><button class="btn ghost" id="lB" style="color:#fff;border-color:#2c4054">요금 목록에 추가</button></div></div>`;
+  $('lA').onclick=()=>{phase=p[3];document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==phase));$('pW').value=p[1];$('pU').value=1;$('pV').value=p[2];$('pI').value=$('pR').value='';$('pF').value=p[4];$('pGo').click();jump('power')};
+  $('lB').onclick=()=>{addItem(p[0],p[1],p[5],30);jump('bill')};
+}
+$('lChips').onclick=e=>{const b=e.target.closest('button');if(b)showP(b.dataset.i)};
+$('lQ').oninput=e=>{const q=e.target.value.trim();const i=P.findIndex(p=>q&&p[0].includes(q));if(i>=0)showP(i);else if(q)$('lRes').innerHTML='<p class="hint">일치하는 제품이 없습니다. 칩에서 선택하거나 다른 이름으로 검색하세요.</p>';else $('lRes').innerHTML=''};
+/* 약관 동의 */
+const TVER='v1.2',CKEY='voltmate-consent-v1';
+const TERMS=[
+{id:'t1',req:true,title:'이용약관 동의',text:'VoltMate는 전력·전류, 전압강하, 전선·차단기 선정, 전기요금 추정 등을 계산해 보여 주는 참고용 도구입니다. 한국전기설비규정(KEC) 등 공개 기준을 바탕으로 하지만, 관련 법령에 따른 전기설비의 설계, 감리, 시공, 검사를 대체하지 않습니다. 운영자의 고의 또는 중대한 과실이 없는 한, 이용자의 입력 오류나 안내된 범위를 벗어난 사용으로 생긴 손해에 대해서는 책임을 지지 않습니다.'},
+{id:'t2',req:true,title:'계산 결과는 참고용이며 최종 판단은 전기 전문가에게 있음을 확인',text:'계산 결과, 권장 규격, 안전 점검표는 사전 확인용 참고 정보입니다. 활선 작업, 분전반 시공, 절연저항 측정 등 실제 전기 작업과 설비의 설계·시공에 대한 최종 판단과 책임은 자격을 갖춘 전기 전문가(전기공사기술자 등)에게 있습니다. 전기요금 단가와 허용전류 값은 변경될 수 있으므로 한전 공시, 제품 명판, 제조사 사양서로 반드시 확인하세요.'},
+{id:'t3',req:true,title:'개인정보처리방침 동의',text:'VoltMate는 회원가입 없이 사용할 수 있으며, 입력한 전력·전류·가전 목록 등의 값을 별도로 수집하거나 서버로 전송하지 않습니다. 계산과 도면의 텍스트 추출은 브라우저 안에서 이루어지며, 도면 파일은 이 도구에서 서버로 전송하지 않습니다. 다만 도면 분석 화면에서 QR코드 만들기를 누른 경우에는 이용자가 고른 도면 페이지 이미지, 도면 이름, 위치, 분석 결과(선택 시 원본 파일)가 이 페이지의 저장소에 저장되며, 이 페이지를 볼 수 있는 사람은 QR코드나 링크로 그 내용을 열람할 수 있습니다. 저장한 도면은 만든 QR코드 목록에서 언제든 삭제할 수 있습니다. 도면 위치 카드에서 주소 검색을 누르면 입력한 검색어가, 검색 결과를 고르면 그 주소의 건물 식별 정보가 이 사이트의 서버를 거쳐 행정안전부 주소정보누리집 API로 전송됩니다. 이 사이트는 검색어를 따로 저장하지 않지만, 호스팅 서비스의 접속 기록에 일시적으로 남을 수 있습니다. 글꼴은 외부 서비스에서 내려받으므로 해당 서비스에 접속 정보가 전달될 수 있습니다. 아래 선택 항목에 동의한 경우에만 약관 버전과 동의 시각이 이 기기의 브라우저 저장소에 남으며, 페이지 하단에서 언제든 철회할 수 있습니다.'},
+{id:'t4',req:false,title:'이 기기에 동의 기록 저장 (다음 방문부터 이 화면 건너뛰기)',text:'선택하면 약관 버전과 동의 시각이 이 브라우저에만 저장되어 다음 방문부터 동의 화면이 나타나지 않습니다. 선택하지 않아도 모든 기능을 사용할 수 있으며, 이 경우 페이지를 새로 열 때마다 동의 화면이 나타납니다.'}
+];
+let consent=null;
+try{consent=JSON.parse(localStorage.getItem(CKEY))}catch(e){consent=null}
+$('tVer').textContent=TVER;
+$('terms').innerHTML=TERMS.map(t=>`<div class="term"><div style="display:flex;align-items:flex-start;gap:4px"><label class="trow"><input type="checkbox" class="cb tc" data-id="${t.id}" data-req="${t.req}"><span><b class="${t.req?'rq':'op'}">[${t.req?'필수':'선택'}]</b> ${t.title}</span></label><button type="button" class="more" data-more="${t.id}" aria-expanded="false">전문 보기</button></div><p class="ttext" id="x-${t.id}" hidden>${t.text}</p></div>`).join('');
+const tcs=[...document.querySelectorAll('.tc')],shell=[...document.querySelectorAll('nav,header.topbar,main,footer')];
+function lock(on){shell.forEach(e=>e.inert=on);document.body.style.overflow=on?'hidden':''}
+function tUpdate(){
+  const ok=tcs.filter(c=>c.dataset.req==='true').every(c=>c.checked);
+  $('consentGo').disabled=!ok;$('tAll').checked=tcs.every(c=>c.checked);
+  $('tHint').textContent=ok?'준비됐습니다. 동의하고 시작하기를 눌러 주세요.':'필수 항목 3개에 모두 동의해야 시작할 수 있습니다.';
+}
+$('tAll').onchange=e=>{tcs.forEach(c=>c.checked=e.target.checked);tUpdate()};
+tcs.forEach(c=>c.onchange=tUpdate);
+$('terms').onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=$('x-'+b.dataset.more),open=p.hidden;p.hidden=!open;b.textContent=open?'접기':'전문 보기';b.setAttribute('aria-expanded',open)};
+function showGate(pre){
+  tcs.forEach(c=>c.checked=!!pre&&(c.dataset.req==='true'||(c.dataset.id==='t4'&&pre.saved)));
+  tUpdate();$('gate').hidden=false;lock(true);$('gate').scrollTop=0;$('tAll').focus({preventScroll:true});
+}
+function hideGate(){$('gate').hidden=true;lock(false)}
+function cInfo(){$('cInfo').textContent=consent?`약관 ${consent.version} 동의 · ${consent.at} · 기기 저장 ${consent.saved?'사용':'안 함'}`:''}
+$('consentGo').onclick=()=>{
+  consent={version:TVER,at:new Date().toLocaleString('ko-KR'),saved:tcs.find(c=>c.dataset.id==='t4').checked};
+  try{consent.saved?localStorage.setItem(CKEY,JSON.stringify(consent)):localStorage.removeItem(CKEY)}catch(e){}
+  cInfo();hideGate();window.scrollTo(0,0);
+};
+$('cView').onclick=()=>showGate(consent);
+$('cOff').onclick=()=>{consent=null;try{localStorage.removeItem(CKEY)}catch(e){}cInfo();showGate(null)};
+cInfo();
+const isViewer=()=>/^#d-/.test(location.hash);
+if(consent&&consent.version===TVER)hideGate();else{consent=null;if(isViewer())hideGate();else showGate(null)}
+window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hidden)showGate(null)});
+
+/* Avoid showing stale calculations after changing input. */
+(function(){
+ function invalidate(fields,outputs,message,onClear){fields.forEach(id=>{const node=document.getElementById(id);['input','change'].forEach(type=>node.addEventListener(type,()=>{outputs.forEach(key=>document.getElementById(key).textContent='–');if(message)document.getElementById(message).textContent='';if(onClear)onClear()}))})}
+ const clearPower=()=>{['oP','oV','oI','oS','oR'].forEach(id=>$(id).textContent='–');$('pMsg').textContent='';last=null};
+ invalidate(['pW','pV','pI','pR','pF','pU'],['oP','oV','oI','oS','oR'],'pMsg',()=>last=null);
+ document.querySelectorAll('#ph button,[data-pf]').forEach(node=>node.addEventListener('click',clearPower));
+ invalidate(['dPh','dV','dI','dL','dS','dLim'],['dE','dP','dJ','dMin']);
+ invalidate(['wM','wX','wF'],['wI','wB','wS','wE'],'wMsg');
+ invalidate(['tPh','tX','tD','tF','tM'],['tN','tS','tI','tB']);
+})();
+/* QR 공유 · 3D 위치 지도 */
+(function(){
+ const el=id=>document.getElementById(id);
+ const SHARE_BASE='https://claude.ai/artifact/DYFhcrn2iuE6VqqvSN5brd';
+ const shareBase=()=>/^https:\/\//.test(SHARE_BASE)?SHARE_BASE.split('#')[0]:location.href.split('#')[0];
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const safeId=s=>typeof s==='string'&&/^[\w-]{1,128}$/.test(s);
+ const loaded={};
+ function lib(url,key){if(window[key])return Promise.resolve(window[key]);if(loaded[url])return loaded[url];return loaded[url]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=url;s.onload=()=>window[key]?ok(window[key]):no(new Error('라이브러리를 불러오지 못했습니다.'));s.onerror=()=>{delete loaded[url];no(new Error('라이브러리를 불러오지 못했습니다.'))};document.head.appendChild(s)})}
+ function css(url){if(document.querySelector(`link[href="${url}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=url;document.head.appendChild(l)}
+ function cap(name){return window.claude&&claude.use?Promise.race([claude.use(name),new Promise(r=>setTimeout(()=>r(null),15000))]).catch(()=>null):Promise.resolve(null)}
+ function timeout(p,ms,msg){return Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error(msg)),ms))])}
+ function say(node,msg,err){node.textContent=msg;node.classList.toggle('error',!!err)}
+ const getJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('지도 데이터를 불러오지 못했습니다.');return r.json()});
+
+ /* ---------- 행정구역 데이터 (시도 · 시군구 · 읍면동, 2018) ---------- */
+ const SHORT={'11':['서울'],'21':['부산'],'22':['대구'],'23':['인천'],'24':['광주광역시'],'25':['대전'],'26':['울산'],'29':['세종'],'31':['경기'],'32':['강원','강원특별자치도'],'33':['충북','충청북도'],'34':['충남','충청남도'],'35':['전북','전라북도','전북특별자치도'],'36':['전남','전라남도'],'37':['경북','경상북도'],'38':['경남','경상남도'],'39':['제주']};
+ const G={ready:null,dongReady:null,prov:null,muni:null,dong:null,P:{},M:{},D:{},byMuni:{}};
+ function geomInfo(geom){let best=null,bA=-1,b=[180,90,-180,-90];const polys=geom.type==='Polygon'?[geom.coordinates]:geom.coordinates;
+  for(const poly of polys){const ring=poly[0];let a=0,cx=0,cy=0;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [x1,y1]=ring[j],[x2,y2]=ring[i],f=x1*y2-x2*y1;a+=f;cx+=(x1+x2)*f;cy+=(y1+y2)*f;b[0]=Math.min(b[0],x2);b[1]=Math.min(b[1],y2);b[2]=Math.max(b[2],x2);b[3]=Math.max(b[3],y2)}
+   if(Math.abs(a)>bA&&a){bA=Math.abs(a);best=[cx/(3*a),cy/(3*a)]}}
+  return{center:best||[(b[0]+b[2])/2,(b[1]+b[3])/2],bbox:b}}
+ function nice(n){const m=n.match(/^(.+시)(.+구)$/);return m&&n.length>3?m[1]+' '+m[2]:n}
+ function loadGeo(){if(G.ready)return G.ready;G.ready=(async()=>{const topo=await lib('lib/topojson-client.min.js','topojson');
+  const [p,m]=await Promise.all(['geo/prov.json','geo/muni.json'].map(getJson));
+  G.prov=topo.feature(p,Object.values(p.objects)[0]);G.muni=topo.feature(m,Object.values(m.objects)[0]);
+  G.prov.features.forEach(f=>{const c=f.properties.code;G.P[c]={code:c,name:f.properties.name,...geomInfo(f.geometry),alias:[f.properties.name,...(SHORT[c]||[])]}});
+  G.muni.features.forEach(f=>{const c=f.properties.code,n=f.properties.name,mm=n.match(/^(.+시)(.+구)$/);G.M[c]={code:c,name:n,label:nice(n),prov:c.slice(0,2),city:mm&&n.length>3?mm[1]:null,gu:mm&&n.length>3?mm[2]:null,...geomInfo(f.geometry)}});
+  fillProv()})().catch(e=>{G.ready=null;throw e});return G.ready}
+ function loadDong(){if(G.dongReady)return G.dongReady;G.dongReady=(async()=>{await loadGeo();const d=await getJson('geo/dong.json');G.dong=window.topojson.feature(d,Object.values(d.objects)[0]);
+  G.dong.features.forEach(f=>{const c=f.properties.code,n=f.properties.name,mu=c.slice(0,5);G.D[c]={code:c,name:n,muni:mu,base:n.replace(/제?\d+(?:\.\d+)?가?동$/,'동'),...geomInfo(f.geometry)};(G.byMuni[mu]=G.byMuni[mu]||[]).push(c)});
+  syncSelects()})().catch(e=>{G.dongReady=null;throw e});return G.dongReady}
+
+ /* ---------- 주소 → 지역 ---------- */
+ const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const has=(t,w)=>new RegExp('(^|[^가-힣])'+w).test(t);
+ function detect(text){const t=text.replace(/\s+/g,' '),provHit={};
+  Object.values(G.P).forEach(p=>{if(p.alias.some(a=>has(t,reEsc(a))))provHit[p.code]=1});
+  if(has(t,'광주(?!시)'))provHit['24']=1;
+  const out=[];Object.values(G.M).forEach(m=>{let s=0;
+   if(m.city){const cb=reEsc(m.city.slice(0,-1)),g=reEsc(m.gu);if(has(t,cb+'시?\\s*'+g))s=6;else if(m.gu.length>2&&has(t,g))s=3;else if(has(t,cb+'시'))s=1.5}
+   else if(has(t,reEsc(m.name)))s=m.name.length<=2?2:4;
+   if(!s)return;if(provHit[m.prov])s+=4;else if(m.name.length<=2&&!m.city)s-=1.5;
+   if(s>0)out.push({m,s})});
+  out.sort((a,b)=>b.s-a.s);
+  const munis=out.slice(0,6),provs=Object.keys(provHit).filter(c=>!munis.some(x=>x.m.prov===c));
+  return{munis,provs}}
+ function findDong(text,mu){const t=text.replace(/\s+/g,' '),list=(G.byMuni[mu]||[]).map(c=>G.D[c]);let best=null,bs=0;
+  for(const d of list){let s=0;if(has(t,reEsc(d.name)))s=3;else if(d.base!==d.name&&has(t,reEsc(d.base)+(d.base.length>2?'':'(?![가-힣])')))s=2;else if(/[읍면]$/.test(d.name)&&has(t,reEsc(d.name.slice(0,-1))+'\\s*'+d.name.slice(-1)))s=2.5;if(s>bs){bs=s;best=d}}
+  return best}
+ function findAddr(text){const t=text.replace(/\s+/g,' ');
+  const a=t.match(/(?:[가-힣]+(?:특별시|광역시|특별자치시|특별자치도|도|시|군|구)\s){1,3}[가-힣0-9·]+(?:로|길)\s?\d+(?:-\d+)?(?:\s?번길\s?\d+(?:-\d+)?)?(?:\s?\([가-힣0-9,\s]+\))?/)||t.match(/(?:[가-힣]+(?:시|군|구)\s){1,2}[가-힣0-9]+(?:동|읍|면|리|가)\s?\d+(?:-\d+)?(?:\s?번지)?/);
+  return a?a[0].trim().slice(0,100):''}
+
+ /* ---------- 지도 (밝은 생활지도 스타일 + 선택 지역 3D) ---------- */
+ const C={sea:'#b3d4ee',land:'#f6f5f0',other:'#eeece5',urban:'#ece7de',water:'#a8cdea',road:'#ffffff',roadCase:'#d5d0c8',hw:'#ffcb45',hwCase:'#e39a2e',rail:'#9ba1a8',bound:'#b6a3cc',muniLine:'#d8d1c9',sel:'#2f7de1',selSoft:'#8fb9f2',dongLine:'#a99f94'};
+ const NONE=['==',['literal',1],0];
+ let baseP=null;const loadBase=()=>baseP||(baseP=getJson('geo/base.json').catch(e=>{baseP=null;throw e}));
+ async function makeMap(box,onPick){
+  await loadGeo();css('lib/maplibre-gl.css');const [gl,base]=await Promise.all([lib('lib/maplibre-gl.js','maplibregl'),loadBase().catch(()=>null)]);
+  box.querySelector('.map-msg')?.remove();
+  const fc=a=>({type:'FeatureCollection',features:a||[]}),B=base||{};
+  const zw=(a,b)=>['interpolate',['exponential',1.6],['zoom'],6,a,14,b];
+  const map=new gl.Map({container:box,attributionControl:false,center:[127.75,36.1],zoom:5.6,pitch:45,bearing:-10,maxPitch:80,
+   style:{version:8,
+    sky:{'sky-color':'#8cc0ea','horizon-color':'#eef4f8','fog-color':'#eef2f4','sky-horizon-blend':.55,'horizon-fog-blend':.7,'fog-ground-blend':.3,'atmosphere-blend':['interpolate',['linear'],['zoom'],5,1,12,.5]},
+    light:{anchor:'map',position:[1.3,210,35],color:'#ffffff',intensity:.35},
+    sources:{prov:{type:'geojson',data:G.prov},muni:{type:'geojson',data:G.muni},near:{type:'geojson',data:fc(B.land)},urban:{type:'geojson',data:fc(B.urban)},
+     lake:{type:'geojson',data:fc(B.lake)},river:{type:'geojson',data:fc(B.river)},rail:{type:'geojson',data:fc(B.rail)},road:{type:'geojson',data:fc(B.road)}},
+    layers:[
+    {id:'bg',type:'background',paint:{'background-color':C.sea}},
+    {id:'near',type:'fill',source:'near',paint:{'fill-color':C.other}},
+    {id:'near-line',type:'line',source:'near',paint:{'line-color':C.bound,'line-width':1,'line-dasharray':[3,2]}},
+    {id:'land',type:'fill',source:'prov',paint:{'fill-color':C.land}},
+    {id:'urban',type:'fill',source:'urban',paint:{'fill-color':C.urban}},
+    {id:'lake',type:'fill',source:'lake',paint:{'fill-color':C.water}},
+    {id:'river',type:'line',source:'river',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.water,'line-width':zw(1.2,9)}},
+    {id:'muni-sel-fill',type:'fill',source:'muni',filter:NONE,paint:{'fill-color':C.sel,'fill-opacity':.07}},
+    {id:'muni-line',type:'line',source:'muni',minzoom:7.5,paint:{'line-color':C.muniLine,'line-width':1,'line-dasharray':[2,1.5]}},
+    {id:'prov-line',type:'line',source:'prov',paint:{'line-color':C.bound,'line-width':['interpolate',['linear'],['zoom'],6,1,12,2.2],'line-dasharray':[3,1.6]}},
+    {id:'rail',type:'line',source:'rail',minzoom:6.5,paint:{'line-color':C.rail,'line-width':zw(1,3.5)}},
+    {id:'rail-dash',type:'line',source:'rail',minzoom:8,paint:{'line-color':'#fff','line-width':zw(.5,2),'line-dasharray':[3,3]}},
+    {id:'road-case',type:'line',source:'road',filter:['!=',['get','t'],'Major Highway'],minzoom:7,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.roadCase,'line-width':zw(2,12)}},
+    {id:'road',type:'line',source:'road',filter:['!=',['get','t'],'Major Highway'],minzoom:7,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.road,'line-width':zw(1.2,9)}},
+    {id:'hw-case',type:'line',source:'road',filter:['==',['get','t'],'Major Highway'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.hwCase,'line-width':zw(2,15)}},
+    {id:'hw',type:'line',source:'road',filter:['==',['get','t'],'Major Highway'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.hw,'line-width':zw(1.2,11)}},
+    {id:'muni-sel-line',type:'line',source:'muni',filter:NONE,paint:{'line-color':C.sel,'line-width':2.5}},
+    {id:'muni-3d',type:'fill-extrusion',source:'muni',filter:NONE,paint:{'fill-extrusion-color':C.sel,'fill-extrusion-height':0,'fill-extrusion-opacity':.55,'fill-extrusion-vertical-gradient':true}}]}});
+  map.addControl(new gl.NavigationControl({visualizePitch:true}),'top-right');
+  const tog=document.createElement('div');tog.className='maplibregl-ctrl maplibregl-ctrl-group';tog.innerHTML='<button type="button" class="dim-btn" aria-label="2D와 3D 전환">2D</button>';
+  map.addControl({onAdd:()=>tog,onRemove:()=>tog.remove()},'top-left');
+  tog.firstChild.addEventListener('click',()=>{const flat=map.getPitch()>5;map.easeTo({pitch:flat?0:58,bearing:flat?0:-18,duration:700});tog.firstChild.textContent=flat?'3D':'2D'});
+  map.on('pitchend',()=>{tog.firstChild.textContent=map.getPitch()>5?'2D':'3D'});
+  const cities=(B.place||[]).map(c=>{const d=document.createElement('div');d.className='city-label'+(c.p>2e6?' big':'')+(c.k==='PRK'?' far':'');d.textContent=c.n;const m=new gl.Marker({element:d}).setLngLat([c.x,c.y]).addTo(map);m.pop=c.p;return m});
+  const labels=Object.values(G.P).filter(p=>!/(특별시|광역시)$/.test(p.name)).map(p=>{const d=document.createElement('div');d.className='prov-label';d.textContent=(SHORT[p.code]||[p.name])[0].replace('광역시','');return new gl.Marker({element:d}).setLngLat(p.code==='31'?[127.45,37.18]:p.center).addTo(map)});
+  let dongLabels=[],muniLabels=[],labelMuni=null,labelProv=null;
+  const zoomLabels=()=>{const z=map.getZoom();labels.forEach(l=>l.getElement().style.display=z<7?'':'none');
+   cities.forEach(c=>c.getElement().style.display=(z>=6.4||c.pop>3e6)&&z<10.5?'':'none');
+   muniLabels.forEach(l=>l.getElement().style.display=z>=8&&z<11.4?'':'none');dongLabels.forEach(l=>l.getElement().style.display=z>=11.4?'':'none')};map.on('zoom',zoomLabels);zoomLabels();
+  const ready=new Promise(r=>map.loaded()?r():map.once('load',r));
+  let hasDong=false,last=null;
+  ready.then(()=>loadDong()).then(()=>{map.addSource('dong',{type:'geojson',data:G.dong});
+   map.addLayer({id:'dong-line',type:'line',source:'dong',filter:NONE,minzoom:10,paint:{'line-color':C.dongLine,'line-width':1.3,'line-dasharray':[3,2]}},'rail');
+   map.addLayer({id:'dong-sel-line',type:'line',source:'dong',filter:NONE,paint:{'line-color':C.sel,'line-width':3}});
+   map.addLayer({id:'dong-3d',type:'fill-extrusion',source:'dong',filter:NONE,paint:{'fill-extrusion-color':C.sel,'fill-extrusion-height':0,'fill-extrusion-opacity':.55,'fill-extrusion-vertical-gradient':true}});
+   hasDong=true;if(last)show(last.loc,last.fly)}).catch(()=>{});
+  if(onPick)map.on('click',e=>{const tg=e.originalEvent&&e.originalEvent.target;if(tg&&tg.closest&&tg.closest('.reg-pin,.maplibregl-popup'))return;const pt=[e.lngLat.lng,e.lngLat.lat];let c='',d='';
+   const inPoly=(g)=>{const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;return polys.some(poly=>{let ins=false;for(const ring of poly){for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(yi>pt[1]!==yj>pt[1]&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)ins=!ins}}return ins})};
+   const near=(ref)=>ref&&pt[0]>=ref.bbox[0]&&pt[0]<=ref.bbox[2]&&pt[1]>=ref.bbox[1]&&pt[1]<=ref.bbox[3];
+   const mf=G.muni.features.find(f=>near(G.M[f.properties.code])&&inPoly(f.geometry));if(!mf)return;c=mf.properties.code;
+   if(hasDong){const df=(G.byMuni[c]||[]).map(k=>G.dong.features.find(f=>f.properties.code===k)).find(f=>f&&near(G.D[f.properties.code])&&inPoly(f.geometry));if(df)d=df.properties.code}
+   onPick({code:c,dong:d,lng:+pt[0].toFixed(6),lat:+pt[1].toFixed(6)})});
+  new ResizeObserver(()=>map.resize()).observe(box);
+  let pin=null,tag=null;
+  async function show(loc,fly=true){last={loc,fly};await ready;const P=loc&&loc.prov||'',M=loc&&loc.muni||'',D=hasDong&&loc&&loc.dong||'',ref=G.D[D]||G.M[M]||G.P[P];
+   const b=ref?ref.bbox:[124.6,33.1,131.9,38.6],diag=Math.hypot((b[2]-b[0])*88000,(b[3]-b[1])*111000),h=Math.max(D?120:600,diag*(D?.05:.04));
+   const isM=['==',['get','code'],M];
+   map.setFilter('muni-sel-fill',M?isM:P?['==',['slice',['get','code'],0,2],P]:NONE);
+   map.setFilter('muni-sel-line',M?isM:NONE);
+   map.setFilter('muni-3d',M&&!D?isM:NONE);map.setPaintProperty('muni-3d','fill-extrusion-height',h);
+   if(hasDong){const inM=['==',['slice',['get','code'],0,5],M],isD=['==',['get','code'],D];
+    map.setFilter('dong-line',M?inM:NONE);map.setFilter('dong-sel-line',D?isD:NONE);map.setFilter('dong-3d',D?isD:NONE);map.setPaintProperty('dong-3d','fill-extrusion-height',h);
+    if(labelMuni!==M){dongLabels.forEach(l=>l.remove());dongLabels=[];labelMuni=M;if(M)(G.byMuni[M]||[]).forEach(c=>{const d=G.D[c],n=document.createElement('div');n.className='prov-label';n.textContent=d.name;dongLabels.push(new gl.Marker({element:n}).setLngLat(d.center).addTo(map))})}
+    dongLabels.forEach(l=>l.getElement().classList.toggle('is-sel',l.getElement().textContent===(G.D[D]||{}).name))}
+   if(labelProv!==P){muniLabels.forEach(l=>l.remove());muniLabels=[];labelProv=P;if(P)Object.values(G.M).filter(m=>m.prov===P).forEach(m=>{const n=document.createElement('div');n.className='muni-label';n.textContent=m.label;muniLabels.push(new gl.Marker({element:n}).setLngLat(m.center).addTo(map))})}
+   zoomLabels();
+   pin&&pin.remove();tag&&tag.remove();pin=tag=null;
+   if(ref){const at=loc.lng!=null&&loc.lat!=null?[loc.lng,loc.lat]:ref.center,mark=loc.pinned||!!D;
+    if(mark){const d=document.createElement('div');d.className='map-pin'+(loc.pinned?'':' approx');pin=new gl.Marker({element:d,anchor:'bottom',offset:[0,-4]}).setLngLat(at).addTo(map)}
+    const t=document.createElement('div');t.className='map-label';t.textContent=placeName(loc);tag=new gl.Marker({element:t,anchor:'bottom',offset:[0,mark?-30:-6]}).setLngLat(at).addTo(map)}
+   if(fly){const k=D?.35:M?.35:.12,dx=(b[2]-b[0])*k,dy=(b[3]-b[1])*k,flat=map.getPitch()<=5;
+    if(ref)map.fitBounds([[b[0]-dx,b[1]-dy],[b[2]+dx,b[3]+dy]],{padding:{top:60,bottom:20,left:20,right:20},pitch:flat?0:D?55:M?50:40,bearing:flat?0:-15,duration:1500,maxZoom:D?14.5:12});
+    else map.easeTo({center:[127.75,36.1],zoom:5.6,pitch:flat?0:45,bearing:flat?0:-10,duration:900})}}
+  let regMarks=[];
+  function setPlaces(list,act,activeId){regMarks.forEach(m=>m.remove());regMarks=[];
+   (list||[]).forEach(d=>{const at=docPoint(d);if(!at)return;const e=document.createElement('button');e.type='button';e.className='reg-pin'+(d.id===activeId?' on':'');e.title=d.title||'도면';e.setAttribute('aria-label',(d.title||'도면')+' 등록 위치');
+    const pop=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),row=document.createElement('div');pop.className='reg-pop';row.className='reg-act';
+    b.textContent=d.title||'도면';sm.textContent=[d.loc.name,(d.pages||[]).length?(d.pages.length+'페이지'):'위치만 등록'].filter(Boolean).join(' · ');
+    [['보기','view'],['QR','qr'],['수정','edit']].forEach(([t,k])=>{const x=document.createElement('button');x.type='button';x.className='small-button';x.textContent=t;x.addEventListener('click',ev=>{ev.stopPropagation();act(k,d)});row.appendChild(x)});pop.append(b,sm,row);
+    regMarks.push(new gl.Marker({element:e,anchor:'bottom'}).setLngLat(at).setPopup(new gl.Popup({offset:22,maxWidth:'250px'}).setDOMContent(pop)).addTo(map));e.setAttribute('aria-label',(d.title||'도면')+' 등록 위치')})}
+  return{map,show,setPlaces}}
+ function docPoint(d){const l=d&&d.loc;if(!l||!l.prov)return null;if(l.lng!=null&&l.lat!=null&&isFinite(+l.lng)&&isFinite(+l.lat))return[+l.lng,+l.lat];const r=G.D[l.dong]||G.M[l.muni]||G.P[l.prov];return r?r.center:null}
+ function placeName(loc){if(!loc||!loc.prov)return'';const p=G.P[loc.prov],m=G.M[loc.muni],d=G.D[loc.dong];return (p?p.name:'')+(m?' '+m.label:'')+(d?' '+d.name:loc.dongName?' '+loc.dongName:'')}
+ function mapLinks(l){const name=(placeName(l)||'도면 위치').replace(/[,/]/g,' '),q=(l.addr||placeName(l)).replace(/\s*\([^)]*\)/g,'').trim()||placeName(l),ok=l.lat!=null&&l.lng!=null&&l.pinned,e=encodeURIComponent,out=[];
+  out.push(['카카오맵에서 보기',ok?`https://map.kakao.com/link/map/${e(name)},${+l.lat},${+l.lng}`:`https://map.kakao.com/link/search/${e(q)}`]);
+  if(ok)out.push(['카카오맵 길찾기',`https://map.kakao.com/link/to/${e(name)},${+l.lat},${+l.lng}`]);
+  out.push(['네이버지도에서 보기',`https://map.naver.com/p/search/${e(q)}`]);
+  return out.map(([t,u])=>`<a class="small-button maplink" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}
+
+ /* ---------- 편집 화면 상태 ---------- */
+ let loc=null,file=null,analysis=null,editMap=null,editMapP=null,current=null,recentLoaded=false;
+ const prov=el('locProv'),muni=el('locMuni'),dong=el('locDong');
+ function fillProv(){prov.innerHTML='<option value="">시·도 선택</option>'+Object.values(G.P).map(p=>`<option value="${p.code}">${esc(p.name)}</option>`).join('');syncSelects()}
+ function fillMuni(pc){const list=Object.values(G.M).filter(m=>m.prov===pc).sort((a,b)=>a.label.localeCompare(b.label,'ko'));muni.innerHTML=(pc?'<option value="">시·도 전체</option>':'<option value="">시·도를 먼저 고르세요</option>')+list.map(m=>`<option value="${m.code}">${esc(m.label)}</option>`).join('')}
+ function fillDong(mc){const list=(G.byMuni[mc]||[]).map(c=>G.D[c]).sort((a,b)=>a.name.localeCompare(b.name,'ko'));dong.innerHTML=mc?(list.length?'<option value="">시·군·구 전체</option>'+list.map(d=>`<option value="${d.code}">${esc(d.name)}</option>`).join(''):'<option value="">읍·면·동 불러오는 중…</option>'):'<option value="">시·군·구를 먼저 고르세요</option>'}
+ function syncSelects(){if(!G.ready||!prov.options.length)return;prov.value=loc&&loc.prov||'';fillMuni(prov.value);muni.value=loc&&loc.muni||'';fillDong(muni.value);dong.value=loc&&loc.dong||''}
+ function renderLoc(fly=true){syncSelects();if(!loc||loc.dong||!loc.muni)dong.classList.remove('need');const d=loc&&G.D[loc.dong];
+  el('locNow').textContent=loc&&loc.prov?placeName(loc)+(loc.pinned?' · 핀 지정됨':''):'아직 위치를 정하지 않았어요';
+  el('locHint').textContent=loc&&loc.pinned?`핀 좌표 ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)} · 지도를 다시 누르면 핀을 옮깁니다.`:d?`${d.name} 중심을 추정 위치로 표시했어요. 정확한 건물 위치는 지도를 눌러 핀을 옮기거나 카카오맵에서 확인하세요.`:loc&&loc.prov?'상세 주소를 넣고 위치 찾기를 누르면 읍·면·동까지 확대합니다. 지도를 눌러 핀을 꽂을 수도 있어요.':'텍스트 분석을 하면 지역 후보가 여기에 나타나요. 직접 고르거나 지도를 눌러도 됩니다.';
+  el('locCand').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!!loc&&(b.dataset.code===loc.muni&&!loc.dong||b.dataset.code===loc.prov&&!loc.muni))));
+  el('locLinks').innerHTML=loc&&loc.prov?mapLinks({...loc,addr:el('locAddr').value}):'';
+  if(editMap)editMap.show(loc,fly);updEdit()}
+ function setLoc(code,extra){if(!code){loc=null;renderLoc();return}const d=G.D[code],m=d?G.M[d.muni]:G.M[code],p=m?G.P[m.prov]:G.P[code];if(!p)return;
+  loc={prov:p.code,muni:m?m.code:'',dong:d?d.code:'',lng:d?+d.center[0].toFixed(6):null,lat:d?+d.center[1].toFixed(6):null,pinned:false,...extra};renderLoc();if(m)loadDong().then(()=>{syncSelects()}).catch(()=>{})}
+ prov.addEventListener('change',()=>setLoc(prov.value));
+ muni.addEventListener('change',()=>setLoc(muni.value||prov.value));
+ dong.addEventListener('change',()=>setLoc(dong.value||muni.value));
+ el('locCand').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLoc(b.dataset.code)});
+ let locSeq=0;
+ async function locate(silent){const v=el('locAddr').value.trim(),st=el('locHint'),seq=++locSeq,stale=()=>seq!==locSeq||v!==el('locAddr').value.trim();
+  if(!v){if(!silent){say(st,'상세 주소를 입력해 주세요. 예: 경기도 수원시 영통구 광교중앙로 140 (하동)');el('locAddr').focus()}return}
+  if(v.length<2)return;
+  say(st,'주소에서 지역을 찾는 중…');
+  try{await loadGeo()}catch(e){say(st,'지도 데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.',true);return}
+  if(stale())return;
+  const r=detect(v);let mu=r.munis[0]?r.munis[0].m.code:null;
+  const samePin=c=>loc&&loc.pinned&&loc.muni===c;
+  if(mu&&!(loc&&loc.muni===mu))setLoc(mu);
+  let dongOk=true;try{await loadDong()}catch(e){dongOk=false}
+  if(stale())return;
+  let d=dongOk&&mu?findDong(v,mu):null;
+  if(!mu&&dongOk){d=findDongAny(v,r.provs);if(d)mu=d.muni}
+  if(!mu){if(r.provs[0]){if(!(loc&&loc.prov===r.provs[0]&&!loc.muni))setLoc(r.provs[0]);say(st,`${G.P[r.provs[0]].name}까지 찾았어요. "영통구"·"해운대구"처럼 시·군·구 이름을 이어서 입력해 주세요.`)}
+   else say(st,silent?'시·도나 시·군·구 이름(예: 수원시 영통구)을 넣으면 지도가 자동으로 그 지역으로 이동합니다.':'주소에서 지역을 찾지 못했어요. "수원시 영통구"처럼 시·군·구 이름을 넣어 주세요.',!silent);return}
+  if(samePin(mu)&&(!d||loc.dong===d.code)){say(st,`핀 위치(${placeName(loc)})를 그대로 둡니다. 다른 곳을 고르려면 지도를 다시 누르세요.`);return}
+  if(!(loc&&loc.muni===mu&&loc.dong===(d?d.code:'')&&!loc.pinned))setLoc(d?d.code:mu);
+  if(!d)dong.classList.add('need');
+  say(st,d?`${placeName(loc)}(으)로 이동했어요. 동 중심이 추정 위치이니, 정확한 건물은 지도를 눌러 핀을 옮겨 주세요.`:`${placeName(loc)}까지 찾았어요. 도로명·번지만으로는 읍·면·동을 알 수 없어요. 읍·면·동 칸에서 직접 고르거나, 지도에서 건물 자리를 누르면 읍·면·동이 자동으로 채워집니다.`)}
+ function findDongAny(v,provs){const t=v.replace(/\s+/g,' ');let best=null,bs=0;
+  for(const d of Object.values(G.D)){let sc=0;if(d.name.length>=3&&has(t,reEsc(d.name)))sc=3;else if(d.base!==d.name&&d.base.length>2&&has(t,reEsc(d.base)))sc=2;if(!sc)continue;if(provs.includes(d.muni.slice(0,2)))sc+=2;if(sc>bs){bs=sc;best=d}}
+  return best}
+ let addrT=0;
+ /* ---------- 주소정보누리집 주소 검색 (배포 서버의 /api/juso, /api/coord) ---------- */
+ const JUSO={ok:null,coord:null,q:'',page:1,items:[],total:0};let pickSeq=0;
+ const jusoBox=el('jusoBox'),jusoList=el('jusoList'),jusoMeta=el('jusoMeta'),jusoMore=el('jusoMore');
+ function closeJuso(){jusoBox.hidden=true;el('locAddr').setAttribute('aria-expanded','false')}
+ async function getApi(path){const r=await fetch(path,{headers:{accept:'application/json'}});let body=null;try{body=await r.json()}catch(e){}return{status:r.status,ok:r.ok,body}}
+ async function findAddress(more){const v=el('locAddr').value.trim(),st=el('locHint');clearTimeout(addrT);
+  if(JUSO.ok===false){locate(false);return}
+  if(v.length<2){say(st,'주소를 2자 이상 입력해 주세요. 예: 광교중앙로 140');el('locAddr').focus();return}
+  const page=more?JUSO.page+1:1;say(st,'주소정보누리집에서 주소를 찾는 중…');el('locFind').disabled=true;jusoMore.disabled=true;
+  try{const r=await getApi('/api/juso?'+new URLSearchParams({q:v,page:String(page)}));
+   if(!r.body||r.status===404||r.status===405||r.body.code==='NO_KEY'){JUSO.ok=false;closeJuso();locate(false);return}
+   if(!r.ok){say(st,(r.body.error||'주소를 검색하지 못했어요.')+' 지역 이름으로 찾을게요.',true);locate(true);return}
+   JUSO.ok=true;JUSO.q=v;JUSO.page=page;JUSO.total=r.body.total;JUSO.items=more?JUSO.items.concat(r.body.items||[]):(r.body.items||[]);renderJuso()
+  }catch(e){closeJuso();locate(false)}finally{el('locFind').disabled=false;jusoMore.disabled=false}}
+ function renderJuso(){const n=JUSO.items.length,total=JUSO.total;
+  jusoList.innerHTML=n?JUSO.items.map((j,i)=>'<li><button type="button" class="juso-item" data-i="'+i+'"><b>'+esc(j.road)+(j.ref?' <span>'+esc(j.ref)+'</span>':'')+'</b><small>'+(j.zip?'['+esc(j.zip)+'] ':'')+'지번 '+esc(j.jibun||'-')+'</small></button></li>').join(''):'<li class="juso-empty">검색 결과가 없어요. 도로명과 건물번호(예: 광교중앙로 140)나 동 이름과 번지(예: 하동 1015)로 검색해 보세요.</li>';
+  jusoMeta.textContent=total?'검색 결과 '+total.toLocaleString('ko-KR')+'건'+(total>n?' · '+n+'건 표시':''):'';
+  jusoMore.hidden=!(total>n);jusoBox.hidden=false;el('locAddr').setAttribute('aria-expanded','true');
+  say(el('locHint'),n?'목록에서 주소를 고르세요.':'검색 결과가 없어요.')}
+ function regionAt(lng,lat){if(!G.muni)return null;const pt=[lng,lat];
+  const inPoly=g=>{const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;return polys.some(poly=>{let ins=false;for(const ring of poly){for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(yi>pt[1]!==yj>pt[1]&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)ins=!ins}}return ins})};
+  const near=ref=>ref&&pt[0]>=ref.bbox[0]&&pt[0]<=ref.bbox[2]&&pt[1]>=ref.bbox[1]&&pt[1]<=ref.bbox[3];
+  const mf=G.muni.features.find(f=>near(G.M[f.properties.code])&&inPoly(f.geometry));if(!mf)return null;const c=mf.properties.code;let d='';
+  if(G.dong){const df=(G.byMuni[c]||[]).map(k=>G.dong.features.find(f=>f.properties.code===k)).find(f=>f&&near(G.D[f.properties.code])&&inPoly(f.geometry));if(df)d=df.properties.code}
+  return{muni:c,dong:d}}
+ async function pickJuso(j){if(!j)return;const seq=++pickSeq,st=el('locHint');closeJuso();
+  const dn=j.hemd||j.emd||'',extra=[dn,j.bd].filter(Boolean).join(', ');
+  el('locAddr').value=j.road+(extra?' ('+extra+')':'');if(loc&&loc.pinned)loc={...loc,pinned:false};
+  await locate(false);if(seq!==pickSeq||JUSO.coord===false)return;
+  try{const r=await getApi('/api/coord?'+new URLSearchParams({admCd:j.admCd,rnMgtSn:j.rnMgtSn,udrtYn:j.udrtYn,buldMnnm:j.buldMnnm,buldSlno:j.buldSlno||'0'}));
+   if(!r.body||r.status===404||r.body.code==='NO_KEY'){JUSO.coord=false;return}
+   if(!r.ok||!isFinite(r.body.lat)||!isFinite(r.body.lng))return;JUSO.coord=true;
+   try{await loadDong()}catch(e){}if(seq!==pickSeq)return;
+   const hit=regionAt(r.body.lng,r.body.lat);if(!hit)return;
+   loc={prov:G.M[hit.muni].prov,muni:hit.muni,dong:hit.dong||'',lng:r.body.lng,lat:r.body.lat,pinned:true};renderLoc(true);
+   say(st,placeName(loc)+' · 주소정보누리집 좌표로 건물 위치에 핀을 꽂았어요. 위치가 다르면 지도를 눌러 옮기세요.')}catch(e){}}
+ jusoList.addEventListener('mousedown',e=>{if(e.target.closest('.juso-item'))e.preventDefault()});
+ jusoList.addEventListener('click',e=>{const b=e.target.closest('.juso-item');if(b){clearTimeout(addrT);pickJuso(JUSO.items[+b.dataset.i])}});
+ jusoMore.addEventListener('click',()=>findAddress(true));
+ el('locAddr').addEventListener('keydown',e=>{if(e.key==='Escape')closeJuso();else if(e.key==='ArrowDown'&&!jusoBox.hidden){const f=jusoList.querySelector('.juso-item');if(f){e.preventDefault();f.focus()}}});
+ jusoList.addEventListener('keydown',e=>{const items=[...jusoList.querySelectorAll('.juso-item')],i=items.indexOf(document.activeElement);if(e.key==='Escape'){closeJuso();el('locAddr').focus()}else if(e.key==='ArrowDown'&&i>-1&&items[i+1]){e.preventDefault();items[i+1].focus()}else if(e.key==='ArrowUp'&&i>-1){e.preventDefault();(items[i-1]||el('locAddr')).focus()}});
+ el('locAddr').addEventListener('input',()=>{if(!jusoBox.hidden)closeJuso()});
+ document.addEventListener('click',e=>{if(!jusoBox.hidden&&!e.target.closest('.juso-field'))closeJuso()});
+ el('locFind').addEventListener('click',()=>findAddress(false));
+ el('locAddr').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();clearTimeout(addrT);findAddress(false)}});
+ const addrChanged=()=>{if(loc&&loc.prov)el('locLinks').innerHTML=mapLinks({...loc,addr:el('locAddr').value});updEdit();clearTimeout(addrT);addrT=setTimeout(()=>locate(true),400)};
+ ['input','compositionend','change','paste','keyup'].forEach(t=>el('locAddr').addEventListener(t,e=>{if(t==='keyup'&&!e.isComposing&&e.key!=='Process'&&e.key.length>1&&e.key!=='Backspace')return;addrChanged()}));
+ el('locAddr').addEventListener('blur',e=>{if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.juso-field'))return;clearTimeout(addrT);if(el('locAddr').value.trim())locate(true)});
+ async function showEditor(){if(!recentLoaded){recentLoaded=true;loadRecent()}if(editMapP)return editMapP;
+  await new Promise(r=>requestAnimationFrame(r));
+  editMapP=makeMap(el('editMap'),pick=>{const m=G.M[pick.code];if(!m)return;loc={prov:m.prov,muni:m.code,dong:pick.dong||'',lng:pick.lng,lat:pick.lat,pinned:true};renderLoc(false)})
+   .then(m=>{editMap=m;renderLoc(!!loc);drawPlaces()}).catch(err=>{editMapP=null;el('editMap').innerHTML='';const p=document.createElement('p');p.className='map-msg';p.textContent='지도를 표시하지 못했습니다. '+(err.message||'');el('editMap').appendChild(p);loadGeo().catch(()=>{})});
+  return editMapP}
+
+ /* ---------- 페이지 선택 ---------- */
+ function onFile(info){file=info;const box=el('qrPages'),n=info.pages,cur=window.VMDraw?VMDraw.page():1;
+  box.innerHTML=Array.from({length:n},(_,i)=>`<label class="opt"><input type="checkbox" class="qrp" value="${i+1}"${i===0||i+1===cur?' checked':''}> ${info.kind==='pdf'?(i+1)+' 페이지':'이미지 (1장)'}</label>`).join('');
+  if(!el('qrTitle').value.trim())el('qrTitle').value=info.name.replace(/\.[^.]+$/,'').slice(0,80);
+  el('qrAll').textContent='전체 선택'}
+ el('qrAll').addEventListener('click',()=>{const c=[...document.querySelectorAll('.qrp')];if(!c.length)return;const on=!c.every(x=>x.checked);c.forEach(x=>x.checked=on);el('qrAll').textContent=on?'선택 해제':'전체 선택'});
+ function onReset(full){file=null;analysis=null;el('qrPages').innerHTML='<p class="hint" style="margin:8px 0">도면을 올리면 페이지를 고를 수 있어요.</p>';el('qrTitle').value='';if(full&&!editing)el('locAddr').value='';if(full)el('locCand').replaceChildren();el('qrBox').hidden=true;say(el('qrStatus'),'');if(editing||!full){updEdit();return}loc=null;renderLoc()}
+ async function onAnalyze(raw,lines,summary){analysis={summary,lines:lines.map(l=>{const i=l.indexOf(': ');return{t:l.slice(0,i),v:l.slice(i+2)}})};
+  if(!el('locAddr').value.trim()){const a=findAddr(raw);if(a)el('locAddr').value=a}
+  try{await loadGeo()}catch(e){return}
+  const r=detect(raw+' '+el('locAddr').value),cand=el('locCand');
+  cand.innerHTML=r.munis.map(x=>`<button type="button" class="chip" data-code="${x.m.code}" aria-pressed="false">${esc(G.P[x.m.prov].name.replace(/(특별시|광역시|특별자치시|특별자치도)$/,''))} ${esc(x.m.label)}</button>`).join('')+r.provs.slice(0,3).map(c=>`<button type="button" class="chip" data-code="${c}" aria-pressed="false">${esc(G.P[c].name)} 전체</button>`).join('');
+  if(!(loc&&loc.pinned)){const best=r.munis[0];if(best){let d=null;try{await loadDong();d=findDong(raw+' '+el('locAddr').value,best.m.code)}catch(e){}setLoc(d?d.code:best.m.code)}else if(r.provs[0])setLoc(r.provs[0])}
+  if(!r.munis.length&&!r.provs.length)el('locHint').textContent='텍스트에서 주소 표기를 찾지 못했어요. 상세 주소를 입력하고 위치 찾기를 누르거나 지도를 눌러 주세요.'}
+
+ /* ---------- QR ---------- */
+ const newId=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return [...a].map(x=>(x%36).toString(36)).join('')+Date.now().toString(36).slice(-4)};
+ const linkFor=id=>shareBase()+'#d-'+id;
+ async function qrMatrix(text){const q=await lib('lib/qrcode.js','qrcode'),qr=q(0,'M');qr.addData(text);qr.make();const n=qr.getModuleCount();return{n,dark:(r,c)=>qr.isDark(r,c)}}
+ async function qrSvg(text){const{n,dark}=await qrMatrix(text),m=4;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(dark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="도면 QR코드"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#1d2833"/></svg>`}
+ async function qrPng(text,title){const{n,dark}=await qrMatrix(text),cell=Math.floor(760/(n+8)),size=cell*(n+8),cv=document.createElement('canvas');cv.width=size;cv.height=size+110;const g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#1d2833';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(dark(r,c))g.fillRect((c+4)*cell,(r+4)*cell,cell,cell);
+  g.textAlign='center';g.font='700 30px "Noto Sans KR",sans-serif';g.fillText(title.length>28?title.slice(0,27)+'…':title,size/2,size+30);g.fillStyle='#77838e';g.font='20px "Noto Sans KR",sans-serif';g.fillText('VoltMate · 휴대폰 카메라로 찍으면 도면이 열립니다',size/2,size+72);
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
+ async function showQR(doc){current=doc;const url=linkFor(doc.id);el('qrSvg').innerHTML=await qrSvg(url);el('qrName').textContent=doc.title;el('qrLink').textContent=url;el('qrBox').hidden=false;el('qrBox').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ el('qrCopy').addEventListener('click',()=>current&&copy(linkFor(current.id)));
+ el('qrOpen').addEventListener('click',()=>{if(current)location.hash='d-'+current.id});
+ el('qrSave').addEventListener('click',async()=>{if(!current)return;const d=await cap('downloads');if(!d){toast('이 화면에서는 저장할 수 없어요. 링크 복사를 이용하세요.');return}
+  try{await d.save({filename:'VoltMate_QR_'+current.title.replace(/[^\w가-힣 .-]/g,'').trim().slice(0,40)+'.png',data:await qrPng(linkFor(current.id),current.title)})}catch(e){if(e&&e.code!=='declined')toast('QR 이미지를 저장하지 못했습니다')}});
+
+ async function pageBlob(n){const V=window.VMDraw,pdf=V&&V.pdf(),f=V&&V.file();
+  if(!pdf){if(f&&f.size<=15*1024*1024&&/^image\/(png|jpeg|webp)$/.test(f.type)){const b=await createImageBitmap(f),w=b.width,h=b.height;b.close();return{blob:f,w,h}}
+   const c=V.canvas;return{blob:await new Promise(r=>c.toBlob(r,'image/png')),w:c.width,h:c.height}}
+  const p=await pdf.getPage(n),v0=p.getViewport({scale:1}),s=Math.min(3,2400/Math.max(v0.width,v0.height)),v=p.getViewport({scale:s}),c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await p.render({canvasContext:g,viewport:v}).promise;
+  let blob=await new Promise(r=>c.toBlob(r,'image/png'));if(blob&&blob.size>6*1024*1024)blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));c.width=c.height=0;return{blob,w:v.width|0,h:v.height|0}}
+ let making=false;
+ el('qrMake').addEventListener('click',async()=>{if(making)return;const st=el('qrStatus'),f=window.VMDraw&&VMDraw.file(),sel=[...document.querySelectorAll('.qrp:checked')].map(x=>+x.value);
+  if(!f||!file){if(!(loc&&loc.prov)){say(st,'도면 파일을 올리거나, 위에서 위치를 먼저 정해 주세요.',true);return}}
+  else if(!sel.length){say(st,'QR에 담을 페이지를 하나 이상 고르세요.',true);return}
+  if(sel.length>20){say(st,'한 번에 20페이지까지 담을 수 있어요.',true);return}
+  const title=(el('qrTitle').value.trim()||(file?file.name:'')||el('locAddr').value.trim()||placeName(loc)).slice(0,80);
+  making=true;el('qrMake').disabled=true;say(st,'저장소에 연결하는 중…');
+  try{const [assets,db]=await Promise.all([cap('assets'),cap('db')]);
+   if(!assets||!db)throw new Error('이 화면에서는 도면을 저장할 수 없어요. claude.ai에 로그인한 뒤 이 페이지의 소유자나 편집자로 열어 주세요.');
+   const id=newId(),pages=[];
+   for(let i=0;f&&file&&i<sel.length;i++){say(st,`페이지 이미지를 올리는 중… (${i+1}/${sel.length})`);const r=await pageBlob(sel[i]);if(!r.blob)throw new Error('페이지 이미지를 만들지 못했습니다.');const a=await assets.upload(r.blob);pages.push({n:sel[i],asset:a.id,w:r.w,h:r.h})}
+   let orig=null;if(f&&file&&el('qrIncOrig').checked){say(st,'원본 파일을 올리는 중…');const a=await assets.upload(f);orig={asset:a.id,name:f.name.slice(0,120),size:f.size}}
+   const doc={v:1,id,title,fileName:file?file.name.slice(0,120):'',kind:file?file.kind:null,totalPages:file?file.pages:0,createdAt:Date.now(),pages,orig,
+    loc:(el('qrIncLoc').checked||!file)?locDoc():null,
+    analysis:el('qrIncAna').checked&&analysis?analysis:null};
+   say(st,'QR 정보를 저장하는 중…');await timeout(db.doc('drawings/'+id).set(doc),20000,'저장 시간이 초과되었습니다.');
+   await showQR(doc);say(st,'등록하고 QR코드를 만들었습니다. 지도에 핀으로 표시됩니다.');loadRecent()
+  }catch(e){say(st,'QR코드를 만들지 못했습니다. '+(e&&e.message||''),true)}finally{making=false;el('qrMake').disabled=false}});
+
+ /* ---------- 만든 QR 목록 ---------- */
+ let recent=[];
+ async function loadRecent(){const ul=el('qrRecent'),db=await cap('db');if(!db){ul.innerHTML='<li><small>이 버전에서는 QR 등록 목록을 아직 지원하지 않아요.</small></li>';return}
+  try{const s=await timeout(db.collection('drawings').orderBy('createdAt','desc').limit(300).get(),10000,'시간 초과');recent=s.docs.map(d=>d.data()).filter(d=>d&&/^[a-z0-9]{6,24}$/.test(d.id));
+   ul.innerHTML=recent.length?recent.map((d,i)=>`<li><div><b>${esc(d.title||'도면')}</b><small>${esc(new Date(d.createdAt).toLocaleString('ko-KR'))} · ${(d.pages||[]).length?(d.pages.length+'페이지'):'위치만 등록'}${d.loc&&d.loc.name?' · '+esc(d.loc.name):''}</small></div><button type="button" class="small-button" data-show="${i}">QR 보기</button><button type="button" class="small-button" data-edit="${i}">수정</button><button type="button" class="small-button" data-del="${i}">삭제</button></li>`).join(''):'<li><small>아직 등록된 곳이 없어요. 위에서 도면을 올리거나 위치를 정한 뒤 QR코드 만들기를 누르면 여기에 쌓입니다.</small></li>';drawPlaces()}
+  catch(e){ul.innerHTML='<li><small>목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</small></li>'}}
+ el('qrRecent').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.show){showQR(recent[+b.dataset.show]);return}
+  if(b.dataset.edit){startEdit(recent[+b.dataset.edit]);return}
+  const d=recent[+b.dataset.del];if(!d)return;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{b.dataset.armed='';b.textContent='삭제'},4000);return}
+  b.disabled=true;try{const db=await cap('db'),as=await cap('assets');await db.doc('drawings/'+d.id).delete();if(as)for(const a of[...(d.pages||[]).map(p=>p.asset),d.orig&&d.orig.asset].filter(safeId))await as.delete(a).catch(()=>{});
+   if(current&&current.id===d.id){el('qrBox').hidden=true;current=null}if(editing&&editing.doc.id===d.id)stopEdit();toast('삭제했습니다. 이 QR코드는 더 이상 열리지 않습니다.');loadRecent()}catch(err){b.disabled=false;toast('삭제하지 못했습니다')}});
+
+ /* ---------- 등록된 곳: 지도 표시 · 수정 ---------- */
+ function locDoc(){return loc&&loc.prov?{prov:loc.prov,muni:loc.muni||'',dong:loc.dong||'',name:placeName(loc),lng:loc.lng,lat:loc.lat,pinned:!!loc.pinned,addr:el('locAddr').value.trim().slice(0,120)}:null}
+ function placeAct(k,d){if(k==='view')location.hash='d-'+d.id;else if(k==='qr')showQR(d);else if(k==='edit')startEdit(d)}
+ async function drawPlaces(){if(!editMap)return;try{await loadDong()}catch(e){}editMap.setPlaces(recent.filter(d=>d.loc&&d.loc.prov),placeAct,editing&&editing.doc.id)}
+ let editing=null;
+ function startEdit(d){if(!d)return;editing={doc:JSON.parse(JSON.stringify(d)),removed:new Set()};
+  el('edTitle').value=d.title||'';el('locAddr').value=d.loc&&d.loc.addr||'';
+  loc=d.loc&&d.loc.prov?{prov:String(d.loc.prov),muni:String(d.loc.muni||''),dong:String(d.loc.dong||''),lng:d.loc.lng==null?null:+d.loc.lng,lat:d.loc.lat==null?null:+d.loc.lat,pinned:!!d.loc.pinned}:null;
+  el('regEdit').hidden=false;say(el('edStatus'),'');renderLoc();drawPlaces();el('locNow').scrollIntoView({behavior:'smooth',block:'start'})}
+ function stopEdit(){editing=null;el('regEdit').hidden=true;drawPlaces()}
+ function updEdit(){if(!editing)return;const d=editing.doc;el('edName').textContent=d.title||'도면';
+  el('edLoc').textContent=loc&&loc.prov?placeName(loc)+(loc.pinned?' · 핀 지정':'')+(el('locAddr').value.trim()?' · '+el('locAddr').value.trim():''):'위치 없음';
+  const pages=(d.pages||[]);el('edPages').innerHTML=pages.length?pages.map((p,i)=>`<li><span${editing.removed.has(i)?' class="gone"':''}>${d.kind==='pdf'?(+p.n)+' 페이지':'도면 이미지'}</span><button type="button" class="small-button" data-pg="${i}">${editing.removed.has(i)?'되살리기':'빼기'}</button></li>`).join(''):'<li><small>담긴 페이지가 없습니다 (위치만 등록).</small></li>';
+  const sel=document.querySelectorAll('.qrp:checked').length,f=window.VMDraw&&VMDraw.file();el('edAdd').disabled=!(f&&file&&sel);if(!(f&&file&&sel))el('edAdd').checked=false;
+  el('edAddLabel').textContent=f&&file?`지금 올린 도면(${file.name})에서 QR 카드에 고른 페이지 ${sel}개 추가`:'페이지를 추가하려면 위에서 도면을 올리고 QR 카드에서 페이지를 고르세요'}
+ el('edPages').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||!editing)return;const i=+b.dataset.pg;editing.removed.has(i)?editing.removed.delete(i):editing.removed.add(i);updEdit()});
+ el('qrPages').addEventListener('change',updEdit);
+ el('edCancel').addEventListener('click',stopEdit);
+ let saving=false;
+ el('edSave').addEventListener('click',async()=>{if(!editing||saving)return;const st=el('edStatus'),d=editing.doc;
+  const title=el('edTitle').value.trim().slice(0,80);if(!title){say(st,'이름을 입력해 주세요.',true);el('edTitle').focus();return}
+  const kept=(d.pages||[]).filter((_,i)=>!editing.removed.has(i)),add=el('edAdd').checked?[...document.querySelectorAll('.qrp:checked')].map(x=>+x.value):[],L=locDoc();
+  if(!kept.length&&!add.length&&!L){say(st,'페이지나 위치 중 하나는 남아 있어야 합니다.',true);return}
+  if(kept.length+add.length>30){say(st,'한 곳에 30페이지까지 담을 수 있어요.',true);return}
+  saving=true;el('edSave').disabled=true;
+  try{const [assets,db]=await Promise.all([cap('assets'),cap('db')]);if(!assets||!db)throw new Error('이 화면에서는 저장할 수 없어요. 이 페이지의 소유자나 편집자로 열어 주세요.');
+   const added=[];for(let i=0;i<add.length;i++){say(st,`페이지를 올리는 중… (${i+1}/${add.length})`);const r=await pageBlob(add[i]);if(!r.blob)throw new Error('페이지 이미지를 만들지 못했습니다.');const a=await assets.upload(r.blob);added.push({n:add[i],asset:a.id,w:r.w,h:r.h})}
+   const gone=(d.pages||[]).filter((_,i)=>editing.removed.has(i)).map(p=>p.asset).filter(safeId);
+   const next={...d,title,loc:L,pages:kept.concat(added),updatedAt:Date.now()};
+   if(added.length&&(!d.fileName||!kept.length)){next.fileName=file.name.slice(0,120);next.kind=file.kind;next.totalPages=file.pages}else if(added.length&&next.fileName!==file.name){next.fileName=next.fileName+' 외';next.totalPages=0}
+   say(st,'저장하는 중…');await timeout(db.doc('drawings/'+d.id).set(next),20000,'저장 시간이 초과되었습니다.');
+   for(const a of gone)await assets.delete(a).catch(()=>{});
+   toast('수정했습니다. QR코드는 그대로 쓸 수 있어요.');if(current&&current.id===d.id)showQR(next);stopEdit();loadRecent()
+  }catch(e){say(st,'저장하지 못했습니다. '+(e&&e.message||''),true)}finally{saving=false;el('edSave').disabled=false}});
+
+ /* ---------- 휴대폰 보기 화면 ---------- */
+ let viewMap=null,openId=null;
+ async function openShared(id){if(openId===id)return;openId=id;const st=el('shStatus');
+  ['shLocCard','shAnaCard','shOrigCard'].forEach(k=>el(k).hidden=true);el('shPages').replaceChildren();el('shTitle').textContent='도면을 불러오는 중…';el('shMeta').textContent='';say(st,'잠시만 기다려 주세요.');
+  try{const db=await cap('db');if(!db)throw new Error('이 QR은 Claude 아티팩트 버전에서 만든 것이라 이 사이트에서는 열 수 없어요.');
+   const snap=await timeout(db.doc('drawings/'+id).get(),12000,'연결 시간이 초과되었습니다. 잠시 뒤 다시 시도해 주세요.');if(openId!==id)return;
+   if(!snap.exists){el('shTitle').textContent='도면을 찾을 수 없어요';say(st,'삭제되었거나 잘못된 QR코드입니다.',true);return}
+   const d=snap.data();el('shTitle').textContent=d.title||'공유된 도면';document.title=(d.title||'공유된 도면')+' | VoltMate';
+   el('shMeta').textContent=`${d.fileName?d.fileName+' · ':''}${d.totalPages>1?'전체 '+d.totalPages+'페이지 중 '+(d.pages||[]).length+'페이지 · ':''}${new Date(d.updatedAt||d.createdAt).toLocaleString('ko-KR')} ${d.updatedAt?'수정':'공유'}`;say(st,'');
+   const pg=el('shPages');if(!(d.pages||[]).length){const n=document.createElement('p');n.className='hint';n.textContent='이 QR에는 도면 페이지 없이 위치만 등록되어 있습니다.';pg.appendChild(n)}(d.pages||[]).filter(p=>safeId(p.asset)).forEach(p=>{const fig=document.createElement('figure'),z=document.createElement('div'),img=document.createElement('img'),cap2=document.createElement('figcaption');
+    fig.className='sheet';z.className='zoomer';img.src='/_blob/'+p.asset;img.alt=(d.kind==='pdf'?p.n+' 페이지':'도면')+' 이미지';img.loading='lazy';if(p.w&&p.h){img.width=p.w;img.height=p.h}
+    const a=document.createElement('span'),b=document.createElement('span');a.textContent=d.kind==='pdf'?p.n+' 페이지':'도면';b.textContent='눌러서 확대';cap2.append(a,b);img.onerror=()=>{a.textContent='이미지를 불러오지 못했습니다'};
+    z.addEventListener('click',()=>{const on=fig.classList.toggle('zoom');b.textContent=on?'눌러서 화면에 맞추기':'눌러서 확대'});z.appendChild(img);fig.append(z,cap2);pg.appendChild(fig)});
+   if(d.analysis&&Array.isArray(d.analysis.lines)){el('shSum').textContent=d.analysis.summary||'';el('shAna').replaceChildren(...d.analysis.lines.map(l=>{const r=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');r.className='result-line';b.textContent=l.t;p.textContent=l.v;r.append(b,p);return r}));el('shAnaCard').hidden=false}
+   if(d.orig&&safeId(d.orig.asset)){el('shOrigName').textContent=d.orig.name+' · '+(d.orig.size/1048576).toFixed(2)+' MB';el('shOrig').onclick=async()=>{const dl=await cap('downloads');if(!dl){toast('이 화면에서는 내려받을 수 없어요');return}try{const r=await fetch('/_blob/'+d.orig.asset);if(!r.ok)throw 0;await dl.save({filename:d.orig.name,data:await r.blob()})}catch(e){if(!e||e.code!=='declined')toast('원본 파일을 받지 못했습니다')}};el('shOrigCard').hidden=false}
+   if(d.loc&&d.loc.prov){const L={prov:String(d.loc.prov),muni:String(d.loc.muni||''),dong:/^\d{7}$/.test(d.loc.dong||'')?d.loc.dong:'',lng:d.loc.lng==null?null:+d.loc.lng,lat:d.loc.lat==null?null:+d.loc.lat,pinned:!!d.loc.pinned,addr:String(d.loc.addr||'')};
+    el('shLocCard').hidden=false;el('shLoc').textContent=d.loc.name||'';el('shAddr').textContent=L.addr||(L.pinned?`핀 좌표 ${L.lat.toFixed(5)}, ${L.lng.toFixed(5)}`:'');
+    try{await loadGeo()}catch(e){}el('shLinks').innerHTML=mapLinks({...L,dongName:''});
+    await new Promise(r=>requestAnimationFrame(r));try{if(!viewMap)viewMap=await makeMap(el('viewMap'));if(openId===id)viewMap.show(L)}catch(e){el('viewMap').textContent='지도를 표시하지 못했습니다.'}}
+  }catch(e){if(openId===id){el('shTitle').textContent='도면을 열지 못했어요';say(st,e&&e.message||'다시 시도해 주세요.',true);openId=null}}}
+ window.addEventListener('hashchange',()=>{if(!/^#d-/.test(location.hash))openId=null});
+
+ if(!(window.claude&&claude.use)){el('qrMake').disabled=true;const n=document.createElement('p');n.className='qr-off';n.textContent='QR 공유는 도면을 저장할 서버가 필요해서 이 배포 버전에서는 아직 쓸 수 없어요. 주소 검색과 3D 지도는 그대로 쓸 수 있습니다.';el('qrMake').insertAdjacentElement('afterend',n)}
+ window.VMShare={onFile,onReset,onAnalyze,openShared,showEditor};
+})();
+
+/* Workspace navigation */
+(function(){
+ const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',power:'전력 · 전류',drop:'전압강하',bill:'전기요금',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',safety:'안전 점검',lookup:'제품 사양 찾기',ref:'공식과 용어'};
+ const pages=[...document.querySelectorAll('main > section')], menu=document.getElementById('sidebar'), scrim=document.getElementById('scrim'), menuButton=document.getElementById('menuButton');
+ function closeMenu(){menu.classList.remove('open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
+ function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+name;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | VoltMate';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}}
+ window.addEventListener('hashchange',route);menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');scrim.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open))});document.getElementById('closeMenu').addEventListener('click',closeMenu);scrim.addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});route();
+})();
+
+/* Document extraction runs locally. Libraries and OCR language data load only when needed. */
+(function(){
+ const el=id=>document.getElementById(id), input=el('drawingFile'), zone=el('dropzone'), status=el('drawStatus'), canvas=el('drawingCanvas'), ctx=canvas.getContext('2d'), text=el('drawingText');
+ let pdf=null, currentFile=null, report='', busy=false, runId=0;
+ const abs=p=>new URL(p,location.href).href, pdfUrl='lib/pdf.min.js', workerUrl=abs('lib/pdf.worker.min.js'), ocrUrl='lib/tesseract.min.js';
+ let cmapJson=null;
+ class KoCMaps{constructor(){}async fetch({name}){if(!cmapJson)cmapJson=fetch('lib/cmaps-ko.json').then(r=>{if(!r.ok)throw new Error('CMap');return r.json()});const all=await cmapJson,b=all[name];if(!b)throw new Error('지원하지 않는 글꼴 인코딩입니다: '+name);return{cMapData:Uint8Array.from(atob(b),c=>c.charCodeAt(0)),compressionType:1}}}
+ let ocrWorkerUrl=null;
+ function ocrWorker(){if(!ocrWorkerUrl){const src=`const B=${JSON.stringify(abs('./'))},F=self.fetch.bind(self);self.fetch=async(u,o)=>{const m=String(u).match(/\\/(kor|eng)\\.traineddata(\\.gz)?$/);if(!m)return F(u,o);const r=await F(B+'lang/'+m[1]+'.b64.txt');if(!r.ok)return r;const t=await r.text(),a=new Uint8Array(t.length*3/4|0),bin=atob(t);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Response(a.subarray(0,bin.length))};importScripts(B+'lib/worker.min.js');`;ocrWorkerUrl=URL.createObjectURL(new Blob([src],{type:'text/javascript'}))}return ocrWorkerUrl}
+ window.VMDraw={pdf:()=>pdf,file:()=>currentFile,canvas,page:()=>+el('pageSelect').value||1};
+ function say(message,error=false){status.textContent=message;status.classList.toggle('error',error)}
+ function setBusy(value){busy=value;el('ocrButton').disabled=value;input.disabled=value;el('pageSelect').disabled=value;el('analyzeDrawing').disabled=value}
+ function loadScript(url,key){if(window[key])return Promise.resolve(window[key]);return new Promise((resolve,reject)=>{let script=document.createElement('script'),timer=setTimeout(()=>{script.remove();reject(new Error('라이브러리 연결 시간이 초과되었습니다.'))},25000);script.src=url;script.onload=()=>{clearTimeout(timer);window[key]?resolve(window[key]):reject(new Error('라이브러리를 불러오지 못했습니다.'))};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'))};document.head.appendChild(script)})}
+ function clearResults(){report='';el('analysisEmpty').hidden=false;el('analysisResult').hidden=true;el('analysisFields').replaceChildren();el('analysisChecks').replaceChildren()}
+ function reset(){runId++;pdf=null;currentFile=null;input.value='';text.value='';el('fileMeta').hidden=true;el('previewControls').hidden=true;el('previewWrap').hidden=true;ctx.clearRect(0,0,canvas.width,canvas.height);clearResults();window.VMShare&&VMShare.onReset(true);say('파일을 올리면 여기에서 진행 상태를 확인할 수 있습니다.')}
+ async function renderPage(number,token){const p=await pdf.getPage(number);if(token!==runId)return;const view=p.getViewport({scale:1}),scale=Math.min(2,2000/Math.max(view.width,view.height)),v=p.getViewport({scale});canvas.width=Math.floor(v.width);canvas.height=Math.floor(v.height);await p.render({canvasContext:ctx,viewport:v}).promise;if(token===runId)el('previewWrap').hidden=false}
+ async function loadFile(file){if(busy)return;const token=++runId;pdf=null;currentFile=null;clearResults();text.value='';el('fileMeta').hidden=true;el('previewControls').hidden=true;el('previewWrap').hidden=true;
+  window.VMShare&&VMShare.onReset();if(!file)return;const name=file.name.toLowerCase(),isPdf=name.endsWith('.pdf')||file.type==='application/pdf',isImage=/\.(png|jpe?g|webp)$/.test(name)||['image/png','image/jpeg','image/webp'].includes(file.type);
+  if(!isPdf&&!isImage){say('지원하지 않는 파일입니다. PDF, PNG, JPG 또는 WEBP를 선택해 주세요.',true);input.value='';return}if(file.size>20*1024*1024){say('파일이 20MB를 초과합니다. 더 작은 파일을 선택해 주세요.',true);input.value='';return}
+  currentFile=file;el('fileMeta').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';el('fileMeta').hidden=false;setBusy(true);
+  try{if(isPdf){say('PDF 읽기 도구를 불러오는 중입니다…');const lib=await loadScript(pdfUrl,'pdfjsLib');lib.GlobalWorkerOptions.workerSrc=workerUrl;const bytes=await file.arrayBuffer();pdf=await lib.getDocument({data:bytes,CMapReaderFactory:KoCMaps}).promise;if(token!==runId)return;const total=pdf.numPages;el('fileMeta').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB · '+total+'페이지';const select=el('pageSelect');select.replaceChildren();for(let i=1;i<=total;i++){let opt=document.createElement('option');opt.value=i;opt.textContent=i+' / '+total+' 페이지';select.appendChild(opt)}el('previewControls').hidden=false;say('PDF 텍스트를 추출하는 중입니다…');let chunks=[];for(let i=1;i<=Math.min(total,20);i++){const page=await pdf.getPage(i),content=await page.getTextContent();const lines=content.items.map(x=>x.str).filter(Boolean).join(' ');if(lines.trim())chunks.push('[페이지 '+i+']\n'+lines)}if(token!==runId)return;text.value=chunks.join('\n\n');await renderPage(1,token);if(token!==runId)return;window.VMShare&&VMShare.onFile({kind:'pdf',pages:total,name:file.name});say((chunks.length?'텍스트 추출 완료. 분석하기를 누르거나 내용을 수정하세요.':'추출된 텍스트가 없습니다. 스캔 도면이라면 현재 페이지 OCR을 실행하세요.')+(total>20?' 자동 텍스트 추출은 처음 20페이지만 진행했습니다.':''));
+  }else{say('이미지를 여는 중입니다…');const img=await createImageBitmap(file);if(token!==runId){img.close();return}const s=Math.min(1,2000/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*s));canvas.height=Math.max(1,Math.round(img.height*s));ctx.drawImage(img,0,0,canvas.width,canvas.height);img.close();el('pageSelect').replaceChildren(new Option('1 / 1 페이지','1'));el('previewControls').hidden=false;el('previewWrap').hidden=false;window.VMShare&&VMShare.onFile({kind:'image',pages:1,name:file.name});say('이미지를 열었습니다. 현재 페이지 OCR을 실행해 텍스트를 추출하세요.')}
+  }catch(err){if(token===runId)say('파일을 처리하지 못했습니다. '+(err.message||'파일 형식을 확인해 주세요.'),true)}finally{if(token===runId)setBusy(false)}
+ }
+ input.addEventListener('change',()=>loadFile(input.files[0]));['dragenter','dragover'].forEach(type=>zone.addEventListener(type,e=>{e.preventDefault();zone.classList.add('dragging')}));['dragleave','drop'].forEach(type=>zone.addEventListener(type,e=>{e.preventDefault();zone.classList.remove('dragging')}));zone.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+ el('pageSelect').addEventListener('change',async e=>{if(!pdf||busy)return;setBusy(true);let token=runId;try{say('페이지 미리보기를 불러오는 중입니다…');await renderPage(+e.target.value,token);if(token===runId)say('미리보기 준비 완료. 필요하면 현재 페이지 OCR을 실행하세요.')}catch(err){say('페이지를 표시하지 못했습니다. '+err.message,true)}finally{if(token===runId)setBusy(false)}});
+ el('ocrButton').addEventListener('click',async()=>{if(!currentFile||busy)return;const token=runId;setBusy(true);let worker;try{say('OCR 도구와 한국어·영어 언어 데이터를 불러오는 중입니다. 처음에는 시간이 걸릴 수 있습니다…');const tess=await loadScript(ocrUrl,'Tesseract');worker=await tess.createWorker('kor+eng',1,{workerPath:ocrWorker(),corePath:abs('core'),langPath:abs('lang'),workerBlobURL:false,cacheMethod:'none',logger:m=>{if(token===runId&&m.status==='recognizing text')say('텍스트 인식 중… '+Math.round((m.progress||0)*100)+'%')}});const result=await worker.recognize(canvas);if(token!==runId)return;const found=(result.data.text||'').trim();if(!found){say('텍스트를 인식하지 못했습니다. 선명한 원본을 사용하거나 직접 입력해 주세요.',true);return}text.value+=(text.value.trim()?'\n\n':'')+'[OCR 페이지 '+el('pageSelect').value+']\n'+found;clearResults();say('OCR 완료. 기존 텍스트 뒤에 추가했습니다. 원본과 비교해 수정한 뒤 분석해 주세요.')}catch(err){if(token===runId)say('OCR을 실행하지 못했습니다. 인터넷 연결을 확인하거나 텍스트를 직접 입력해 주세요. '+(err.message||''),true)}finally{if(worker)await worker.terminate();if(token===runId)setBusy(false)}});
+ function uniqMatches(source,re){return [...new Set((source.match(re)||[]).map(s=>s.replace(/\s+/g,' ').trim()))].slice(0,20)}
+ const categories=[['전압 표기',/\b\d+(?:[.,]\d+)?\s*(?:kV|V)(?![A-Za-z])/gi],['전류 표기',/\b\d+(?:[.,]\d+)?\s*(?:kA|mA|A)(?![A-Za-z])/gi],['전력 · 용량 표기',/\b\d+(?:[.,]\d+)?\s*(?:kVA|MVA|kW|MW|W)(?![A-Za-z])/gi],['전선 단면적 표기',/\b\d+(?:[.,]\d+)?\s*(?:mm\s*[²2]|SQ)(?![A-Za-z])/gi],['차단기 관련 표기',/\b(?:MCCB|MCB|ELB|RCCB|RCBO|ACB)\b/gi],['접지 관련 표기',/(?:접지|\b(?:GROUND|GND|EARTH|PE)\b)/gi]];
+ text.addEventListener('input',clearResults);
+ el('analyzeDrawing').addEventListener('click',()=>{const raw=text.value.trim();if(!raw){say('분석할 텍스트를 먼저 추출하거나 입력해 주세요.',true);text.focus();return}clearResults();let lines=[],found=0;for(const [title,re] of categories){const matches=uniqMatches(raw,re);found+=matches.length;const row=document.createElement('div'),label=document.createElement('b'),value=document.createElement('p');row.className='result-line';label.textContent=title;value.textContent=matches.length?matches.join(' · '):'발견되지 않음';row.append(label,value);el('analysisFields').appendChild(row);lines.push(title+': '+(matches.length?matches.join(', '):'발견되지 않음'))}
+ const checks=['추출 누락·오인식 가능성이 있으므로 모든 표기를 원본과 대조하세요.','회로 연결, 분기별 부하, 보호장치 정격·차단용량과 전선 허용전류를 별도로 검토하세요.','접지 방식, 도면 번호·개정일, 범례와 적용 기준을 원본에서 확인하세요.','최신 KEC 및 제조사 사양을 기준으로 유자격 전문가가 최종 검토해야 합니다.'];
+ const checkPanel=el('analysisChecks'),title=document.createElement('b'),ul=document.createElement('ul');title.textContent='추가로 확인할 항목';checks.forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li)});checkPanel.append(title,ul);el('analysisSummary').textContent='텍스트에서 '+found+'개 표기를 찾았습니다. 발견되지 않았다는 것은 도면에 없다는 뜻이 아닙니다.';el('analysisEmpty').hidden=true;el('analysisResult').hidden=false;report='[VoltMate 도면 텍스트 분석]\n파일: '+(currentFile?currentFile.name:'직접 입력')+'\n분석 시각: '+new Date().toLocaleString('ko-KR')+'\n\n'+lines.join('\n')+'\n\n[추가 확인]\n- '+checks.join('\n- ')+'\n\n참고용 텍스트 패턴 검색 결과이며 도면 판독이나 안전·법규 적합성 판정이 아닙니다.';say('텍스트 분석을 마쳤습니다. 모든 항목을 원본 도면과 대조해 주세요.');window.VMShare&&VMShare.onAnalyze(raw,lines,el('analysisSummary').textContent)});
+ el('clearDrawing').addEventListener('click',()=>{if(!busy)reset()});el('copyReport').addEventListener('click',()=>{if(report)copy(report)});el('downloadReport').addEventListener('click',async()=>{if(!report)return;const d=window.claude&&claude.use?await claude.use('downloads').catch(()=>null):null;if(!d){const u=URL.createObjectURL(new Blob(['\ufeff'+report],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='VoltMate_도면_검토.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return}try{await d.save({filename:'VoltMate_도면_검토.txt',data:'\ufeff'+report})}catch(e){if(e&&e.code!=='declined')toast('파일로 저장하지 못했습니다')}});
+})();
+
+</script>
+
+</body>
+</html>
