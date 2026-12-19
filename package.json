@@ -2,5 +2,10 @@
   "name": "voltmate",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
 }

@@ -1,12 +1,27 @@
 {
-  "regions": ["icn1"],
+  "regions": [
+    "icn1"
+  ],
   "functions": {
-    "api/*.js": { "maxDuration": 10 }
+    "api/*.js": {
+      "maxDuration": 20
+    }
   },
+  "rewrites": [
+    {
+      "source": "/_blob/:id",
+      "destination": "https://jgzyvot0u6canyg6.public.blob.vercel-storage.com/a/:id"
+    }
+  ],
   "headers": [
     {
       "source": "/(lib|geo|lang|core)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

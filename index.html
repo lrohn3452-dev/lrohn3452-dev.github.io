@@ -151,6 +151,28 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 #jusoMore{margin:6px 4px 4px}
 .qr-off{font-size:12px;color:#8a6b52;background:#fdf6ef;border:1px solid #f3e4d6;border-radius:8px;padding:10px 12px;margin:10px 0 0;line-height:1.7}
 </style>
+<script>
+/* VoltMate 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
+(()=>{if(window.claude&&window.claude.use)return;
+ const K='voltmate-owner';let sec='';try{sec=localStorage.getItem(K)||''}catch(e){}
+ if(!/^[a-f0-9]{64}$/.test(sec)){const a=new Uint8Array(32);crypto.getRandomValues(a);sec=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(K,sec)}catch(e){}}
+ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const ownerP=crypto.subtle.digest('SHA-256',new TextEncoder().encode(sec)).then(b=>hex(b).slice(0,16));
+ async function api(method,q,body){const r=await fetch('/api/share?'+new URLSearchParams(q),{method,headers:Object.assign({'x-owner':sec},body?{'content-type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('서버 오류 ('+r.status+')'));return j}
+ const snap=d=>({exists:!!d,data:()=>d});
+ const query={orderBy(){return query},limit(){return query},async get(){const j=await api('GET',{mine:'1'});return{docs:(j.docs||[]).map(d=>({data:()=>d}))}}};
+ const db={doc(p){const id=String(p).split('/').pop();return{get:async()=>snap((await api('GET',{id})).doc),set:d=>api('PUT',{id},d),delete:()=>api('DELETE',{id})}},collection(){return query}};
+ let lib=null;
+ const assets={async upload(blob){const o=await ownerP,a=new Uint8Array(12);crypto.getRandomValues(a);const id=o+'_'+[...a].map(x=>(x%36).toString(36)).join('')+Date.now().toString(36).slice(-6);
+   lib=lib||import('/lib/blob-client.js');const {upload}=await lib;
+   await upload('a/'+id,blob,{access:'public',handleUploadUrl:'/api/upload',clientPayload:sec,contentType:blob.type||'application/octet-stream',multipart:blob.size>8*1024*1024});return{id}},
+  delete:id=>api('DELETE',{asset:id})};
+ const downloads={async save({filename,data}){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename||'download';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
+ const caps={db,assets,downloads};
+ window.claude={use:async n=>{if(!caps[n])throw new Error('unsupported');return caps[n]}};
+})();
+</script>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle">
@@ -575,7 +597,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 /* QR 공유 · 3D 위치 지도 */
 (function(){
  const el=id=>document.getElementById(id);
- const SHARE_BASE='https://claude.ai/artifact/DYFhcrn2iuE6VqqvSN5brd';
+ const SHARE_BASE='https://voltmate-one.vercel.app/';
  const shareBase=()=>/^https:\/\//.test(SHARE_BASE)?SHARE_BASE.split('#')[0]:location.href.split('#')[0];
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeId=s=>typeof s==='string'&&/^[\w-]{1,128}$/.test(s);
@@ -863,7 +885,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
   const title=(el('qrTitle').value.trim()||(file?file.name:'')||el('locAddr').value.trim()||placeName(loc)).slice(0,80);
   making=true;el('qrMake').disabled=true;say(st,'저장소에 연결하는 중…');
   try{const [assets,db]=await Promise.all([cap('assets'),cap('db')]);
-   if(!assets||!db)throw new Error('이 화면에서는 도면을 저장할 수 없어요. claude.ai에 로그인한 뒤 이 페이지의 소유자나 편집자로 열어 주세요.');
+   if(!assets||!db)throw new Error('저장소에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
    const id=newId(),pages=[];
    for(let i=0;f&&file&&i<sel.length;i++){say(st,`페이지 이미지를 올리는 중… (${i+1}/${sel.length})`);const r=await pageBlob(sel[i]);if(!r.blob)throw new Error('페이지 이미지를 만들지 못했습니다.');const a=await assets.upload(r.blob);pages.push({n:sel[i],asset:a.id,w:r.w,h:r.h})}
    let orig=null;if(f&&file&&el('qrIncOrig').checked){say(st,'원본 파일을 올리는 중…');const a=await assets.upload(f);orig={asset:a.id,name:f.name.slice(0,120),size:f.size}}
@@ -912,7 +934,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
   if(!kept.length&&!add.length&&!L){say(st,'페이지나 위치 중 하나는 남아 있어야 합니다.',true);return}
   if(kept.length+add.length>30){say(st,'한 곳에 30페이지까지 담을 수 있어요.',true);return}
   saving=true;el('edSave').disabled=true;
-  try{const [assets,db]=await Promise.all([cap('assets'),cap('db')]);if(!assets||!db)throw new Error('이 화면에서는 저장할 수 없어요. 이 페이지의 소유자나 편집자로 열어 주세요.');
+  try{const [assets,db]=await Promise.all([cap('assets'),cap('db')]);if(!assets||!db)throw new Error('저장소에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
    const added=[];for(let i=0;i<add.length;i++){say(st,`페이지를 올리는 중… (${i+1}/${add.length})`);const r=await pageBlob(add[i]);if(!r.blob)throw new Error('페이지 이미지를 만들지 못했습니다.');const a=await assets.upload(r.blob);added.push({n:add[i],asset:a.id,w:r.w,h:r.h})}
    const gone=(d.pages||[]).filter((_,i)=>editing.removed.has(i)).map(p=>p.asset).filter(safeId);
    const next={...d,title,loc:L,pages:kept.concat(added),updatedAt:Date.now()};
@@ -926,7 +948,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
  let viewMap=null,openId=null;
  async function openShared(id){if(openId===id)return;openId=id;const st=el('shStatus');
   ['shLocCard','shAnaCard','shOrigCard'].forEach(k=>el(k).hidden=true);el('shPages').replaceChildren();el('shTitle').textContent='도면을 불러오는 중…';el('shMeta').textContent='';say(st,'잠시만 기다려 주세요.');
-  try{const db=await cap('db');if(!db)throw new Error('이 QR은 Claude 아티팩트 버전에서 만든 것이라 이 사이트에서는 열 수 없어요.');
+  try{const db=await cap('db');if(!db)throw new Error('저장소에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
    const snap=await timeout(db.doc('drawings/'+id).get(),12000,'연결 시간이 초과되었습니다. 잠시 뒤 다시 시도해 주세요.');if(openId!==id)return;
    if(!snap.exists){el('shTitle').textContent='도면을 찾을 수 없어요';say(st,'삭제되었거나 잘못된 QR코드입니다.',true);return}
    const d=snap.data();el('shTitle').textContent=d.title||'공유된 도면';document.title=(d.title||'공유된 도면')+' | VoltMate';
