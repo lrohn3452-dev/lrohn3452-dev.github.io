@@ -150,6 +150,18 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 .juso-empty{font-size:12px;color:#7b8691;padding:10px}
 #jusoMore{margin:6px 4px 4px}
 .qr-off{font-size:12px;color:#8a6b52;background:#fdf6ef;border:1px solid #f3e4d6;border-radius:8px;padding:10px 12px;margin:10px 0 0;line-height:1.7}
+
+/* 넓은 화면: 도면 탭 좌우 칸 높이 맞추기 */
+#drawing .drawing-grid,.share-grid{align-items:stretch}
+#drawing .drawing-main,#drawing .drawing-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+#drawing .text-card,#drawing .result-card{flex:1 0 auto;display:flex;flex-direction:column}
+#drawing .text-card textarea{flex:1 0 160px}
+#drawing .analysis-empty:not([hidden]){flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.share-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media(min-width:1101px){
+ .places-card{flex:1 1 0;display:flex;flex-direction:column;min-height:260px}
+ .places-card #qrRecent{flex:1 1 0;min-height:90px;overflow:auto;margin-right:-6px;padding-right:6px}
+}
 </style>
 <script>
 /* VoltMate 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -218,7 +230,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 <div class="map3d" id="editMap"><p class="map-msg">지도를 준비하는 중입니다…</p></div>
 <div class="map-links" id="locLinks"></div><p class="hint">드래그로 이동, 오른쪽 버튼 드래그나 두 손가락으로 회전·기울이기. 왼쪽 위 버튼으로 2D·3D를 바꿉니다. 행정구역(2018, 행정동)과 Natural Earth의 고속도로·주요 도로·철도·하천·시가지를 그린 지도라 골목길과 건물은 없습니다. 빨간 핀은 직접 누르거나 주소 검색 좌표로 정한 지점, 회색 핀은 동 중심 추정 위치입니다. 건물 단위 확인과 길찾기는 카카오맵·네이버지도 버튼으로 엽니다.</p>
 </div>
-<div class="card"><div class="card-heading"><div><p class="overline">05 / QR CODE</p><h3>등록하고 QR코드 만들기</h3><p>담을 페이지와 내용을 고르면 이 위치에 등록하고, 휴대폰으로 찍었을 때 그 도면이 바로 열리는 QR코드를 만듭니다. 도면 없이 위치만 등록할 수도 있어요.</p></div><span class="outline-icon">▦</span></div>
+<div class="share-side"><div class="card"><div class="card-heading"><div><p class="overline">05 / QR CODE</p><h3>등록하고 QR코드 만들기</h3><p>담을 페이지와 내용을 고르면 이 위치에 등록하고, 휴대폰으로 찍었을 때 그 도면이 바로 열리는 QR코드를 만듭니다. 도면 없이 위치만 등록할 수도 있어요.</p></div><span class="outline-icon">▦</span></div>
 <div class="f"><label for="qrTitle">도면 이름</label><input id="qrTitle" type="text" maxlength="80" placeholder="예: 광교 상가 1층 전등 평면도"></div>
 <div class="opt-head"><b>QR에 담을 페이지</b><button type="button" class="small-button" id="qrAll">전체 선택</button></div>
 <div class="opt-list" id="qrPages"><p class="hint" style="margin:8px 0">도면을 올리면 페이지를 고를 수 있어요.</p></div>
@@ -230,15 +242,16 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 <p class="draw-status" id="qrStatus" role="status" aria-live="polite"></p>
 <div class="qr-box" id="qrBox" hidden><div id="qrSvg"></div><b id="qrName"></b><p class="qr-link" id="qrLink"></p><div class="drawing-actions" style="justify-content:center"><button type="button" class="small-button" id="qrCopy">링크 복사</button><button type="button" class="small-button" id="qrSave">QR 이미지 저장</button><button type="button" class="small-button" id="qrOpen">휴대폰 화면 미리 보기</button></div></div>
 <p class="privacy-note">QR코드를 만들면 고른 페이지 이미지와 내용이 저장소에 올라갑니다. 이 기기에서 만든 QR만 아래 목록에서 수정·삭제할 수 있어요.</p>
-</div></div>
-<div class="card edit-card" id="regEdit" hidden style="margin-top:16px"><div class="card-heading"><div><p class="overline">EDIT</p><h3>등록된 곳 수정 · <span id="edName"></span></h3><p>QR코드는 바뀌지 않습니다. 위치는 위의 상세 주소·선택 칸·지도 핀으로 바꾸면 여기에 반영됩니다.</p></div></div>
+</div>
+<div class="card edit-card" id="regEdit" hidden><div class="card-heading"><div><p class="overline">EDIT</p><h3>등록된 곳 수정 · <span id="edName"></span></h3><p>QR코드는 바뀌지 않습니다. 위치는 위의 상세 주소·선택 칸·지도 핀으로 바꾸면 여기에 반영됩니다.</p></div></div>
 <div class="f"><label for="edTitle">이름</label><input id="edTitle" type="text" maxlength="80"></div>
 <p class="grp" style="margin-top:4px">위치</p><p class="loc-now" id="edLoc" style="font-size:13px"></p>
 <p class="grp">담긴 페이지</p><ul class="recent ed-pages" id="edPages"></ul>
 <label class="opt" style="margin-top:6px"><input type="checkbox" id="edAdd"> <span id="edAddLabel"></span></label>
 <div class="drawing-actions"><button type="button" class="btn" id="edSave">수정 저장</button><button type="button" class="btn ghost" id="edCancel">취소</button></div>
 <p class="draw-status" id="edStatus" role="status" aria-live="polite"></p></div>
-<div class="card" style="margin-top:16px"><div class="card-heading"><div><p class="overline">06 / PLACES</p><h3>등록된 곳</h3><p>등록한 곳은 위 지도에 파란 핀으로 표시됩니다. 핀이나 목록에서 QR 보기·수정·삭제를 할 수 있어요. 새로 추가하려면 위에서 도면이나 위치를 정하고 QR코드 만들기를 누르세요.</p></div></div><ul class="recent" id="qrRecent"><li><small>불러오는 중…</small></li></ul></div>
+<div class="card places-card"><div class="card-heading"><div><p class="overline">06 / PLACES</p><h3>등록된 곳</h3><p>등록한 곳은 지도에 파란 핀으로 표시됩니다. 핀이나 목록에서 QR 보기·수정·삭제를 할 수 있어요. 새로 추가하려면 위에서 도면이나 위치를 정하고 QR코드 만들기를 누르세요.</p></div></div><ul class="recent" id="qrRecent"><li><small>불러오는 중…</small></li></ul></div>
+</div></div>
 </section>
 <section id="shared" class="view" hidden><div class="page-eyebrow">QR 공유 <span> / </span> 도면 보기</div><div class="page-head"><div><h2 id="shTitle">도면을 불러오는 중…</h2><p class="lead" id="shMeta"></p></div><span class="page-pill">참고용</span></div>
 <p class="draw-status" id="shStatus" role="status" aria-live="polite"></p>
