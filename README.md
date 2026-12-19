@@ -5,6 +5,8 @@
 index.html        사이트 화면
 api/juso.js       주소 검색 서버 함수 (환경변수 JUSO_KEY 필요)
 api/coord.js      건물 좌표 서버 함수 (선택, 환경변수 JUSO_COORD_KEY)
+api/share.js      QR 공유 문서 저장·목록·삭제 (Vercel Blob)
+api/upload.js     도면 이미지 직접 업로드 토큰 발급 (Vercel Blob)
 vercel.json       서울 리전(icn1) 실행 설정
 package.json      서버 함수 설정
 lib/ geo/ lang/ core/   지도·PDF·OCR에 쓰는 파일 (그대로 두세요)
@@ -39,5 +41,5 @@ Vercel 프로젝트 → Settings → Environment Variables
 
 ## 알아둘 점
 - 승인키는 서버(환경변수)에만 있고 화면 코드에는 들어가지 않습니다.
-- QR 공유는 Claude 아티팩트 저장소를 쓰던 기능이라 이 버전에서는 꺼져 있습니다. 쓰려면 별도 저장 서버를 연결해야 합니다.
+- QR 공유: 도면 이미지와 공유 정보는 Vercel Blob 저장소(voltmate-blob, 서울)에 저장됩니다. 서버 함수 api/share.js, api/upload.js가 처리하며, 목록·수정·삭제는 QR을 만든 브라우저(기기)에서만 됩니다. 브라우저 데이터를 지우면 목록에서는 사라지지만 이미 만든 QR은 계속 열립니다.
 - Vercel 무료(Hobby) 플랜은 개인·비상업용입니다.
