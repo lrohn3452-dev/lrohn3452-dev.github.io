@@ -204,7 +204,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 </div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark">ϟ</span><div><strong>VoltMate</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><a href="#cad"><span class="nav-icon">◫</span> CAD 도면 보기 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 제품 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><a href="#cad"><span class="nav-icon">◫</span> CAD 도면 보기 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -272,7 +272,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 
 
 <section id="power"><h2>전력·전류·전압·저항 계산기</h2>
-<p class="lead">알고 있는 값 두 가지 이상을 입력하면 나머지를 계산합니다. 모터·에어컨은 제품 명판의 역률을 확인하세요. 단상 또는 평형 삼상 가정이며 저항 입력은 등가 임피던스입니다.</p>
+<p class="lead">알고 있는 값 두 가지 이상을 입력하면 나머지를 계산합니다. 전동기·용접기는 명판의 역률과 효율을 확인하세요. 단상 또는 평형 삼상 가정이며 저항 입력은 등가 임피던스입니다.</p>
 <div class="grid"><div class="card">
 <div class="seg" id="ph"><button aria-pressed="true" data-v="1">단상 220V</button><button aria-pressed="false" data-v="3">삼상 380V</button></div>
 <div class="row">
@@ -281,7 +281,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 <div class="f"><label for="pI">전류 (A)</label><input id="pI" type="number" inputmode="decimal" min="0" step="any"></div>
 <div class="f"><label for="pR">등가 임피던스 (Ω)</label><input id="pR" type="number" inputmode="decimal" min="0" step="any"><p class="hint">모르면 비워두세요</p></div>
 </div>
-<div class="f"><label for="pF">역률 (cos θ)</label><input id="pF" type="number" value="1" min="0.1" max="1" step="0.01"><div class="chips" style="margin:8px 0 0"><button class="chip" data-pf="1">전열·조명 1.0</button><button class="chip" data-pf="0.9">에어컨 0.9</button><button class="chip" data-pf="0.85">모터 0.85</button></div></div>
+<div class="f"><label for="pF">역률 (cos θ)</label><input id="pF" type="number" value="1" min="0.1" max="1" step="0.01"><div class="chips" style="margin:8px 0 0"><button class="chip" data-pf="1">히터 1.0</button><button class="chip" data-pf="0.95">인버터·LED 0.95</button><button class="chip" data-pf="0.85">전동기 0.85</button><button class="chip" data-pf="0.7">용접기 0.7</button></div></div>
 <div class="btns"><button class="btn" id="pGo">계산하기</button><button class="btn ghost" id="pClr">초기화</button></div>
 <p class="msg" id="pMsg"></p>
 </div>
@@ -357,19 +357,19 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 </div></div></section>
 
 <section id="safety"><h2>단계별 안전 점검</h2>
-<p class="lead">KEC, 산업안전보건기준에 관한 규칙, 전기안전관리법의 기본 원칙을 바탕으로 한 사전 점검표입니다.</p>
+<p class="lead">KEC, 산업안전보건기준에 관한 규칙, 전기안전관리법의 기본 원칙을 바탕으로 한 공장·플랜트 전기 작업 사전 점검표입니다. 항목은 자체 작성한 요약이며 사업장 안전 규정이 우선합니다.</p>
 <div class="card">
-<div class="seg" id="sf"><button aria-pressed="true" data-v="all">전체</button><button aria-pressed="false" data-v="h">가정용 필수</button><button aria-pressed="false" data-v="s">현장 작업용</button></div>
+<div class="seg" id="sf"><button aria-pressed="true" data-v="all">전체</button><button aria-pressed="false" data-v="p">수배전반·MCC</button><button aria-pressed="false" data-v="s">현장 작업</button></div>
 <div><b id="sTxt">0 / 0 완료 (0%)</b></div><div class="bar"><i id="sBar"></i></div>
 <div id="sList"></div>
 <div class="btns" style="margin-top:16px"><button class="btn" id="sCopy">점검 결과 복사</button><button class="btn ghost" id="sClr">체크 초기화</button></div>
 <p class="hint" style="margin-top:12px">모든 항목을 체크해도 사전 검토 완료를 뜻할 뿐입니다. 활선 작업, 분전반 시공, 절연저항 측정은 유자격자가 수행해야 합니다. 인쇄 기능에서 PDF로 저장할 수 있습니다.</p>
 </div></section>
 
-<section id="lookup"><h2>제품 전기 사양 찾기</h2>
-<p class="lead">자주 쓰는 설비를 선택하면 참고 소비전력, 예상 전류와 단순 비교 결과를 보여주고 각 계산기로 넘겨줍니다. 값은 일반적인 예시이므로 제품 명판으로 확인하세요.</p>
+<section id="lookup"><h2>산업 설비 전기 사양 찾기</h2>
+<p class="lead">공장·플랜트에서 자주 쓰는 전동기, 펌프, 송풍기, 컨베이어 등을 고르면 예상 전류, 기동 전류, 단순 비교 결과를 보여 주고 전력 계산기로 넘겨줍니다. 값은 일반적인 예시이므로 설비 명판과 제조사 자료로 확인하세요.</p>
 <div class="card">
-<div class="row"><div class="f"><label for="lQ">제품명 검색</label><input id="lQ" type="search" placeholder="예: 에어컨, 인덕션, 냉동고"></div></div>
+<div class="row"><div class="f"><label for="lQ">설비 이름 검색</label><input id="lQ" type="search" placeholder="예: 전동기, 펌프, 컨베이어"></div></div>
 <div class="chips" id="lChips"></div>
 <div id="lRes"></div>
 </div></section>
@@ -409,7 +409,7 @@ function seg(id,cb){const el=$(id);el.addEventListener('click',e=>{const b=e.tar
 function jump(h){location.hash=h}
 
 /* 데이터 */
-const W=[[1.5,13,17,15,'전등·조명 회로'],[2.5,18,24,20,'일반 콘센트, 소형 가전'],[4,25,32,30,'에어컨, 인덕션 등 전용회로'],[6,32,41,40,'고용량 단독부하, 소형 분전반'],[10,44,57,50,'주택·상가 메인 간선'],[16,59,76,75,'중형 부하, 분전반 간선'],[25,78,101,100,'대형 분전반 메인 간선'],[35,97,125,125,'소규모 공장·건물 간선'],[50,120,155,150,'대형 부하 간선']];
+const W=[[1.5,13,17,15,'조명·제어 회로'],[2.5,18,24,20,'콘센트, 소형 동력 회로'],[4,25,32,30,'소형 전동기 동력 회로'],[6,32,41,40,'중소형 전동기 동력 회로'],[10,44,57,50,'중형 전동기, 소형 분전반 간선'],[16,59,76,75,'중형 동력, 분전반 간선'],[25,78,101,100,'대형 동력, 분전반 메인 간선'],[35,97,125,125,'MCC·분전반 간선'],[50,120,155,150,'대형 부하·MCC 간선']];
 const BR=[10,15,20,30,40,50,60,75,100,125,150,200,250];
 $('wT').innerHTML=W.map(w=>`<tr><td>${w[0]} SQ</td><td>약 ${w[1]} ~ ${w[2]} A</td><td>배선 조건별 확인</td><td>${w[4]}</td></tr>`).join('');
 $('dS').innerHTML=W.map(w=>`<option value="${w[0]}"${w[0]==4?' selected':''}>${w[0]} SQ</option>`).join('');
@@ -485,9 +485,9 @@ $('tGo').onclick=()=>{
 };
 
 /* 안전 점검 */
-const C=[['작업 전',[['h s','작업할 회로의 차단기를 내리고 잠금·표지(LOTO)를 부착했다'],['h s','검전기로 무전압을 직접 확인했다 (차단기 OFF만 믿지 않는다)'],['s','작업 범위·인원·비상연락망을 확인하고 작업계획서를 작성했다'],['s','절연장갑·절연화·보안경 등 보호구 상태를 점검하고 착용했다']]],
-['설비 점검',[['h','누전차단기 시험버튼을 눌러 정상 동작을 확인했다 (월 1회)'],['h','멀티탭·문어발 연결로 한 콘센트에 과부하가 걸리지 않는다'],['h s','전선 피복 손상, 변색, 접속부 발열 흔적이 없다'],['h s','세탁기·에어컨·냉장고 등의 접지단자가 연결되어 있다'],['s','부하 전류에 맞는 전선 굵기와 차단기 용량을 계산해 확인했다'],['s','적용 회로와 규정에 맞는 시험 조건을 확인하고 유자격자가 절연저항을 측정했다'],['s','전압강하가 해당 설비에 적용되는 기준 이내인지 확인했다']]],
-['마무리',[['h s','욕실·옥외 등 습기 있는 곳의 콘센트와 가연물 거리를 확인했다'],['s','공구를 회수하고 인원을 확인한 뒤 잠금을 해제했다'],['h s','타는 냄새·스파크·잦은 차단 등 이상 징후는 사용을 중지하고 전문가에게 연락한다']]]];
+const C=[['작업 전',[['p s','정전 작업 허가서(PTW)를 받고 작업 범위와 차단 지점을 확인했다'],['p s','차단기·단로기를 열고 작업자별 잠금·표지(LOTO)를 부착했다'],['p s','검전기로 무전압을 직접 확인했다 (검전기 자체 동작도 작업 전후 확인)'],['p','고압·특고압 반은 잔류전하를 방전하고 단락접지기구를 설치했다'],['p','MCC 버킷 인출·투입 작업 시 아크플래시 보호구(난연복·안면 보호구)를 착용했다'],['s','작업계획서와 위험성평가를 작성하고 TBM으로 작업 인원에게 공유했다'],['s','절연장갑·절연화·안전모 등 보호구의 등급과 상태를 점검했다'],['s','케이블 트레이·사다리 등 고소작업은 안전대 체결 지점을 확보했다'],['s','맨홀·피트·지하 전기실 등 밀폐공간은 산소·유해가스 농도를 측정했다']]],
+['설비 점검',[['p','수배전반·MCC 단자 체결 상태와 열화상 점검에서 과열 지점이 없다'],['p','반 내부에 먼지·습기·이물질이 없고 스페이스 히터·환기팬이 동작한다'],['p','차단기 정격과 차단용량이 부하 전류와 예상 단락전류에 맞다'],['p','과부하계전기(EOCR·THR) 설정값이 전동기 정격전류에 맞다'],['p s','외함·케이블 트레이·전동기 프레임의 접지선이 연결되어 있다'],['s','전동기·케이블 절연저항을 유자격자가 적용 기준에 맞는 조건으로 측정했다'],['s','긴 동력 케이블의 굵기와 전압강하를 계산해 확인했다'],['p s','인버터·제어반 등 노이즈에 민감한 설비의 접지와 차폐를 확인했다']]],
+['마무리',[['p s','공구와 접지기구를 회수하고 작업 인원을 확인한 뒤 잠금을 해제했다'],['p','재투입 전 반 문을 닫고 인터록을 정상 상태로 되돌렸다'],['s','시운전 때 회전 방향, 전류값, 이상음, 진동을 확인했다'],['p s','타는 냄새, 아크 흔적, 잦은 트립 등 이상 징후는 즉시 운전을 멈추고 책임자에게 보고한다']]]];
 const done=new Set();let filt='all';
 function renderSafety(){
   let n=0,d=0,html='';
@@ -503,19 +503,21 @@ $('sClr').onclick=()=>{done.clear();renderSafety()};
 $('sCopy').onclick=()=>{let t='[VoltMate 안전 점검 결과]\n';C.forEach((g,gi)=>g[1].forEach((it,ii)=>{if(filt=='all'||it[0].includes(filt))t+=`${done.has(gi+'-'+ii)?'[v]':'[ ]'} ${it[1]}\n`}));copy(t)};
 renderSafety();
 
-/* 제품 찾기 (이름, 전력W, 전압, 상, 역률, 하루시간) */
-const P=[['스탠드 에어컨 (18평형)',2200,220,1,0.9,6],['벽걸이 에어컨 (6평형)',700,220,1,0.9,6],['드럼세탁기',2000,220,1,0.95,1],['전기식 건조기',2600,220,1,1,1],['업소용 냉동고',1500,380,3,0.8,12],['인덕션 3구',6000,220,1,1,1.5],['전기밥솥',1200,220,1,1,1],['전기온수기',3000,220,1,1,2],['전기히터',1500,220,1,1,4],['산업용 모터 7.5kW',7500,380,3,0.85,8],['냉장고 (양문형)',150,220,1,0.9,24],['TV (65인치)',150,220,1,1,5],['전자레인지',1000,220,1,1,0.3],['에어프라이어',1500,220,1,1,0.5],['식기세척기',1800,220,1,1,1],['전기보일러',3500,220,1,1,3],['전기차 완속충전기 7kW',7000,220,1,1,5],['업소용 오븐',9000,380,3,1,4],['컴프레서 5HP',3700,380,3,0.85,6],['용접기 (아크)',6000,380,3,0.7,3]];
+/* 설비 사양 찾기 (이름, 정격출력W, 전압, 상, 역률, 효율, 종류 m=전동기 r=저항 e=기타) */
+const P=[['3상 유도전동기 2.2kW',2200,380,3,0.82,0.87,'m'],['3상 유도전동기 5.5kW',5500,380,3,0.84,0.89,'m'],['3상 유도전동기 11kW',11000,380,3,0.85,0.91,'m'],['3상 유도전동기 22kW',22000,380,3,0.86,0.925,'m'],['3상 유도전동기 37kW',37000,380,3,0.86,0.93,'m'],['3상 유도전동기 55kW',55000,380,3,0.87,0.94,'m'],['원심 펌프 15kW',15000,380,3,0.86,0.915,'m'],['배기 송풍기 18.5kW',18500,380,3,0.86,0.92,'m'],['벨트 컨베이어 7.5kW',7500,380,3,0.84,0.9,'m'],['공기압축기 37kW',37000,380,3,0.86,0.93,'m'],['냉각탑 팬 7.5kW',7500,380,3,0.84,0.9,'m'],['천장 크레인 권상 15kW',15000,380,3,0.8,0.88,'m'],['인버터 구동 전동기 30kW',30000,380,3,0.95,0.93,'m'],['공정용 전기 히터 30kW',30000,380,3,1,1,'r'],['아크 용접기 (정격입력 15kW)',15000,380,3,0.7,1,'e'],['제어반 전원 (PLC·계장) 2kW',2000,220,1,0.9,1,'e'],['UPS 10kVA (출력 9kW)',9000,380,3,0.9,0.93,'e'],['공장 LED 투광등 30개 (4.5kW)',4500,220,1,0.95,1,'e']];
 $('lChips').innerHTML=P.map((p,i)=>`<button class="chip" data-i="${i}">${p[0]}</button>`).join('');
 function showP(i){
-  const p=P[i],k=p[3]==3?Math.sqrt(3):1,I=p[1]/(k*p[2]*p[4]),r=pick(I);
+  const p=P[i],k=p[3]==3?Math.sqrt(3):1,inW=p[1]/p[5],I=inW/(k*p[2]*p[4]),r=pick(I),mot=p[6]==='m';
   $('lRes').innerHTML=`<div class="meter" style="margin-top:8px"><h3>${p[0]}</h3>
-  <div class="m"><span>참고 소비전력</span><em>${fmt(p[1]/1000)}<small>kW</small></em></div>
+  <div class="m"><span>${mot?'정격 출력':'정격 전력'}</span><em>${fmt(p[1]/1000)}<small>kW</small></em></div>
+  ${p[5]<1?`<div class="m"><span>입력 전력 (효율 ${p[5]} 가정)</span><em>${fmt(inW/1000)}<small>kW</small></em></div>`:''}
   <div class="m"><span>정격 전압 · 방식</span><em>${p[2]}<small>V · ${p[3]==3?'삼상':'단상'}</small></em></div>
   <div class="m"><span>예상 전류 (역률 ${p[4]})</span><em>${fmt(I)}<small>A</small></em></div>
+  ${mot?`<div class="m"><span>직입 기동 전류 (참고, 6~7배)</span><em>${fmt(I*6)}~${fmt(I*7)}<small>A</small></em></div>`:''}
   <div class="m"><span>차단기 · 전선 단순 비교</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
-  <p class="note">전용회로와 접지가 필요하며 습기 있는 곳은 누전차단기를 설치하세요. 값은 일반 예시이므로 명판을 확인하세요.</p>
+  <p class="note">${mot?'전동기는 정격전류의 125% 이상 허용전류 전선, 전동기 보호용 차단기(MCCB+과부하계전기 또는 MPCB)로 검토하세요. 11kW 이상은 Y-Δ·소프트스타터·인버터 기동을 검토하세요. ':''}동력 케이블은 CV·F-CV 등 케이블 종류, 트레이·덕트 포설 방식, 묶음 감소계수와 전압강하로 별도 선정해야 합니다. 값은 일반 예시이므로 명판을 확인하세요.</p>
   <div class="btns"><button class="btn" id="lA" style="background:var(--amber);border-color:var(--amber);color:#0f1b26">전력 계산기로</button></div></div>`;
-  $('lA').onclick=()=>{phase=p[3];document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==phase));$('pW').value=p[1];$('pU').value=1;$('pV').value=p[2];$('pI').value=$('pR').value='';$('pF').value=p[4];$('pGo').click();jump('power')};
+  $('lA').onclick=()=>{phase=p[3];document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==phase));$('pW').value=Math.round(p[1]/p[5]);$('pU').value=1;$('pV').value=p[2];$('pI').value=$('pR').value='';$('pF').value=p[4];$('pGo').click();jump('power')};
 }
 $('lChips').onclick=e=>{const b=e.target.closest('button');if(b)showP(b.dataset.i)};
 $('lQ').oninput=e=>{const q=e.target.value.trim();const i=P.findIndex(p=>q&&p[0].includes(q));if(i>=0)showP(i);else if(q)$('lRes').innerHTML='<p class="hint">일치하는 제품이 없습니다. 칩에서 선택하거나 다른 이름으로 검색하세요.</p>';else $('lRes').innerHTML=''};
@@ -525,7 +527,7 @@ const TERMS=[
 {id:'t1',req:true,title:'이용약관 동의',text:'VoltMate는 전력·전류, 전압강하, 전선·차단기 선정, 변압기 용량 등을 계산해 보여 주는 참고용 도구입니다. 한국전기설비규정(KEC) 등 공개 기준을 바탕으로 하지만, 관련 법령에 따른 전기설비의 설계, 감리, 시공, 검사를 대체하지 않습니다. 운영자의 고의 또는 중대한 과실이 없는 한, 이용자의 입력 오류나 안내된 범위를 벗어난 사용으로 생긴 손해에 대해서는 책임을 지지 않습니다. KEC는 수시로 개정되므로 이 도구의 안내가 최신 개정 내용과 다를 수 있으며, 적용 전 국가법령정보센터(law.go.kr) 또는 대한전기협회 KEC 사이트(kec.kea.kr)에서 현행 기준을 확인해야 합니다. 이 도구는 KEC 조항 번호와 자체 작성한 요약만 제공하며, 대한전기협회의 KEC 해설서·핸드북 등 별도 저작물의 문장이나 그림을 싣지 않습니다.'},
 {id:'t2',req:true,title:'계산 결과는 참고용이며 최종 판단은 전기 전문가에게 있음을 확인',text:'계산 결과, 권장 규격, 안전 점검표는 사전 확인용 참고 정보입니다. 활선 작업, 분전반 시공, 절연저항 측정 등 실제 전기 작업과 설비의 설계·시공에 대한 최종 판단과 책임은 자격을 갖춘 전기 전문가(전기공사기술자 등)에게 있습니다. 허용전류 등 기준값은 변경될 수 있으므로 현행 KEC, 제품 명판, 제조사 사양서로 반드시 확인하세요.'},
 {id:'t5',req:true,solo:true,title:'최종 판단과 책임은 전기기술자에게 있음을 확인합니다 (직접 체크)',text:'이 도구의 계산·분석 결과를 근거로 한 작업 여부, 설계·시공·검사 내용의 결정은 현장 조건과 현행 KEC, 제조사 자료를 직접 확인한 자격을 갖춘 전기기술자가 내립니다. 이 도구는 그 판단을 돕는 보조 수단일 뿐이며, 결과를 그대로 적용해 생긴 사고나 손해의 책임을 대신하지 않습니다. 이 항목은 전체 동의로 체크되지 않으며, 이용자가 내용을 읽고 직접 체크해야 합니다. 체크한 약관 버전과 시각은 동의 기록에 함께 남습니다.'},
-{id:'t3',req:true,title:'개인정보처리방침 동의',text:'VoltMate는 회원가입 없이 사용할 수 있으며, 입력한 전력·전류·가전 목록 등의 값을 별도로 수집하거나 서버로 전송하지 않습니다. 계산과 도면의 텍스트 추출은 브라우저 안에서 이루어지며, 도면 파일은 이 도구에서 서버로 전송하지 않습니다. 다만 도면 분석 화면에서 QR코드 만들기를 누른 경우에는 이용자가 고른 도면 페이지 이미지, 도면 이름, 위치, 분석 결과(선택 시 원본 파일)가 이 페이지의 저장소에 저장되며, 이 페이지를 볼 수 있는 사람은 QR코드나 링크로 그 내용을 열람할 수 있습니다. 저장한 도면은 만든 QR코드 목록에서 언제든 삭제할 수 있습니다. 도면 위치 카드에서 주소 검색을 누르면 입력한 검색어가, 검색 결과를 고르면 그 주소의 건물 식별 정보가 이 사이트의 서버를 거쳐 행정안전부 주소정보누리집 API로 전송됩니다. 이 사이트는 검색어를 따로 저장하지 않지만, 호스팅 서비스의 접속 기록에 일시적으로 남을 수 있습니다. 글꼴은 외부 서비스에서 내려받으므로 해당 서비스에 접속 정보가 전달될 수 있습니다. 아래 선택 항목에 동의한 경우에만 약관 버전과 동의 시각이 이 기기의 브라우저 저장소에 남으며, 페이지 하단에서 언제든 철회할 수 있습니다.'},
+{id:'t3',req:true,title:'개인정보처리방침 동의',text:'VoltMate는 회원가입 없이 사용할 수 있으며, 입력한 전력·전류·설비 등의 값을 별도로 수집하거나 서버로 전송하지 않습니다. 계산과 도면의 텍스트 추출은 브라우저 안에서 이루어지며, 도면 파일은 이 도구에서 서버로 전송하지 않습니다. 다만 도면 분석 화면에서 QR코드 만들기를 누른 경우에는 이용자가 고른 도면 페이지 이미지, 도면 이름, 위치, 분석 결과(선택 시 원본 파일)가 이 페이지의 저장소에 저장되며, 이 페이지를 볼 수 있는 사람은 QR코드나 링크로 그 내용을 열람할 수 있습니다. 저장한 도면은 만든 QR코드 목록에서 언제든 삭제할 수 있습니다. 도면 위치 카드에서 주소 검색을 누르면 입력한 검색어가, 검색 결과를 고르면 그 주소의 건물 식별 정보가 이 사이트의 서버를 거쳐 행정안전부 주소정보누리집 API로 전송됩니다. 이 사이트는 검색어를 따로 저장하지 않지만, 호스팅 서비스의 접속 기록에 일시적으로 남을 수 있습니다. 글꼴은 외부 서비스에서 내려받으므로 해당 서비스에 접속 정보가 전달될 수 있습니다. 아래 선택 항목에 동의한 경우에만 약관 버전과 동의 시각이 이 기기의 브라우저 저장소에 남으며, 페이지 하단에서 언제든 철회할 수 있습니다.'},
 {id:'t4',req:false,title:'이 기기에 동의 기록 저장 (다음 방문부터 이 화면 건너뛰기)',text:'선택하면 약관 버전과 동의 시각이 이 브라우저에만 저장되어 다음 방문부터 동의 화면이 나타나지 않습니다. 선택하지 않아도 모든 기능을 사용할 수 있으며, 이 경우 페이지를 새로 열 때마다 동의 화면이 나타납니다.'}
 ];
 let consent=null;
@@ -949,10 +951,10 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 /* Workspace navigation */
 (function(){
- const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',cad:'CAD 도면 보기',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',safety:'안전 점검',lookup:'제품 사양 찾기',ref:'공식과 용어'};
+ const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',cad:'CAD 도면 보기',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어'};
  const pages=[...document.querySelectorAll('main > section')], menu=document.getElementById('sidebar'), scrim=document.getElementById('scrim'), menuButton=document.getElementById('menuButton');
  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
- function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+name;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | VoltMate';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}if(name==='cad'&&!window.__cadMounted){window.__cadMounted=true;import('/lib/cad3d.js?v=2').then(m=>m.mountCad3d(document.getElementById('cadRoot'))).catch(()=>{window.__cadMounted=false;document.getElementById('cadRoot').innerHTML='<p class="draw-status error">3D 도구를 불러오지 못했어요. 새로고침해 주세요.</p>'})}}
+ function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+name;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | VoltMate';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}if(name==='cad'&&!window.__cadMounted){window.__cadMounted=true;import('/lib/cad3d.js?v=3').then(m=>m.mountCad3d(document.getElementById('cadRoot'))).catch(()=>{window.__cadMounted=false;document.getElementById('cadRoot').innerHTML='<p class="draw-status error">3D 도구를 불러오지 못했어요. 새로고침해 주세요.</p>'})}}
  window.addEventListener('hashchange',route);menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');scrim.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open))});document.getElementById('closeMenu').addEventListener('click',closeMenu);scrim.addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});route();
 })();
 
