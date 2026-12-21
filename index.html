@@ -253,6 +253,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 .biz-box{margin-top:14px;border:1px solid #f0d9c6;background:#fffaf5;border-radius:12px;padding:14px 16px}.biz-box>b{font-size:15px}.biz-box>p{margin:4px 0 8px;font-size:12.5px;color:#6b7782}
 .biz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #f3e2d4}.biz-row span{flex:1;min-width:140px;font-weight:700;font-size:14px}.biz-row small{font-weight:500;color:#8b949c}
 .biz-note{font-size:11.5px!important;color:#98a2ab!important;margin:8px 0 0!important}
+#wire .w-steps{margin:12px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:inherit;opacity:.9}#wire .w-steps li{margin:3px 0}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -303,7 +304,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
   <div class="law-strip" id="lawHome"><div class="law-strip-head"><span class="law-mark"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span><div><b>이 프로그램이 따르는 법령·기준</b><small id="lawHomeAt">법제처 국가법령정보센터에서 현행 개정본을 확인하는 중…</small></div><a class="law-more" href="#law">적용 법령·기준 자세히 보기 →</a></div><div class="law-items" id="lawHomeItems"></div></div>
   <div class="home-bottom"><div class="info-panel"><span class="info-icon">i</span><div><b>안전을 위한 안내</b><p>모든 결과는 사전 검토용입니다. 실제 설계·시공과 안전 판단은 현장 조건, 최신 KEC 및 제조사 자료를 확인한 유자격 전문가가 수행해야 합니다.</p></div><a href="#safety">안전 점검 보기 →</a></div></div>
   <div class="section-heading"><div><p class="overline">QUICK START</p><h2>도면부터 기록까지</h2><p>필요한 작업을 선택해 바로 시작하세요.</p></div></div>
-  <div class="quick-grid"><a class="quick-card" href="#drawing"><span class="quick-icon peach">▧</span><span class="quick-arrow">↗</span><b>AI 도면 분석</b><p>도면을 올리면 부하·차단기·전선을<br>AI가 검토해 한눈에 보여 줘요.</p><span class="quick-tag">PDF · 이미지</span></a><a class="quick-card" href="#power"><span class="quick-icon blue">ϟ</span><span class="quick-arrow">↗</span><b>전력 · 전류 계산</b><p>전압과 전력 등 알고 있는 값으로<br>필요한 수치를 계산해요.</p><span class="quick-tag">단상 · 삼상</span></a><a class="quick-card" href="#wire"><span class="quick-icon green">⌁</span><span class="quick-arrow">↗</span><b>전선 · 차단기</b><p>부하 전류와 참고 규격을 살펴보고<br>확인해야 할 조건을 알아봐요.</p><span class="quick-tag">규격 참고</span></a><a class="quick-card" href="#safety"><span class="quick-icon purple">✓</span><span class="quick-arrow">↗</span><b>안전 점검</b><p>작업 전부터 마무리까지<br>기본 점검 항목을 확인해요.</p><span class="quick-tag">체크리스트</span></a><a class="quick-card" href="#reports"><span class="quick-icon record">≡</span><span class="quick-arrow">↗</span><b>계산 기록 · 보고서</b><p>저장된 계산과 도면 분석을<br>보고서(PDF)·엑셀로 내보내요.</p><span class="quick-tag">PDF · CSV</span></a></div>  <div class="home-tools"><div class="card home-search"><p class="overline">SEARCH</p><h3>통합 검색</h3><p class="hint">계산기 이름, 기준 번호, 설비 이름으로 찾아보세요.</p><input id="hq" type="search" placeholder="예: 역률, 단락전류, 전압강하, KEC 232" aria-label="통합 검색" autocomplete="off"><ul id="hqList" class="hq-list" hidden></ul></div><div class="card home-recent"><div class="hr-head"><div><p class="overline">RECENT</p><h3>최근 계산</h3></div><a class="law-link" href="#reports">전체 기록 →</a></div><ul id="homeRecent" class="rc-list"></ul></div></div>
+  <div class="quick-grid"><a class="quick-card" href="#drawing"><span class="quick-icon peach">▧</span><span class="quick-arrow">↗</span><b>AI 도면 분석</b><p>도면을 올리면 부하·차단기·전선을<br>AI가 검토해 한눈에 보여 줘요.</p><span class="quick-tag">PDF · 이미지</span></a><a class="quick-card" href="#power"><span class="quick-icon blue">ϟ</span><span class="quick-arrow">↗</span><b>전력 · 전류 계산</b><p>전압과 전력 등 알고 있는 값으로<br>필요한 수치를 계산해요.</p><span class="quick-tag">단상 · 3상</span></a><a class="quick-card" href="#wire"><span class="quick-icon green">⌁</span><span class="quick-arrow">↗</span><b>전선 · 차단기</b><p>부하 전류와 참고 규격을 살펴보고<br>확인해야 할 조건을 알아봐요.</p><span class="quick-tag">규격 참고</span></a><a class="quick-card" href="#safety"><span class="quick-icon purple">✓</span><span class="quick-arrow">↗</span><b>안전 점검</b><p>작업 전부터 마무리까지<br>기본 점검 항목을 확인해요.</p><span class="quick-tag">체크리스트</span></a><a class="quick-card" href="#reports"><span class="quick-icon record">≡</span><span class="quick-arrow">↗</span><b>계산 기록 · 보고서</b><p>저장된 계산과 도면 분석을<br>보고서(PDF)·엑셀로 내보내요.</p><span class="quick-tag">PDF · CSV</span></a></div>  <div class="home-tools"><div class="card home-search"><p class="overline">SEARCH</p><h3>통합 검색</h3><p class="hint">계산기 이름, 기준 번호, 설비 이름으로 찾아보세요.</p><input id="hq" type="search" placeholder="예: 역률, 단락전류, 전압강하, KEC 232" aria-label="통합 검색" autocomplete="off"><ul id="hqList" class="hq-list" hidden></ul></div><div class="card home-recent"><div class="hr-head"><div><p class="overline">RECENT</p><h3>최근 계산</h3></div><a class="law-link" href="#reports">전체 기록 →</a></div><ul id="homeRecent" class="rc-list"></ul></div></div>
 
 </section>
 <section id="drawing" class="view drawing-view" hidden><div class="page-head"><div><h2>AI 전기 도면 분석</h2><p class="lead">도면 하나를 올리면 AI 분석 요약, 2D·3D 도면, 전력 계산, 텍스트 분석, 위치·QR 등록까지 이 화면에서 이어서 <span class="lead-ending">할 수 있어요.</span></p></div></div>
@@ -364,9 +365,9 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 
 
 <section id="power"><a class="back-calcs" href="#calcs">← 계산기 모음</a><h2>전력·전류·전압·저항 계산기</h2>
-<p class="lead">알고 있는 값 두 가지 이상을 입력하면 나머지를 계산합니다. 전동기·용접기는 명판의 역률과 효율을 확인하세요. 단상 또는 평형 삼상 가정이며 저항 입력은 등가 임피던스입니다.</p>
+<p class="lead">알고 있는 값 두 가지 이상을 입력하면 나머지를 계산합니다. 전동기·용접기는 명판의 역률과 효율을 확인하세요. 단상 또는 평형 3상 가정이며 저항 입력은 등가 임피던스입니다.</p>
 <div class="grid"><div class="card">
-<div class="seg" id="ph"><button aria-pressed="true" data-v="1">단상 220V</button><button aria-pressed="false" data-v="3">삼상 380V</button></div>
+<div class="seg" id="ph"><button aria-pressed="true" data-v="1">단상 220V</button><button aria-pressed="false" data-v="3">3상 380V</button></div>
 <div class="row">
 <div class="f"><label for="pW">소비전력</label><div class="row" style="grid-template-columns:1fr 90px;gap:8px"><input id="pW" type="number" inputmode="decimal" min="0" step="any"><select id="pU"><option value="1">W</option><option value="1000">kW</option></select></div><p class="hint">제품 라벨 기준 (1kW = 1,000W)</p></div>
 <div class="f"><label for="pV">전압 (V)</label><input id="pV" type="number" inputmode="decimal" value="220" min="0" step="any"></div>
@@ -390,7 +391,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <p class="lead">배선이 길어지면 끝단 전압이 떨어집니다. 선로 길이와 전선 굵기로 강하율을 확인하세요. 선택한 3% 또는 5%는 비교용 가정이며, 적용 기준은 설비 조건과 최신 규정을 별도로 확인해야 합니다.</p>
 <div class="grid"><div class="card">
 <div class="row">
-<div class="f"><label for="dPh">방식</label><select id="dPh"><option value="1">단상 2선식</option><option value="3">삼상 3선식</option></select></div>
+<div class="f"><label for="dPh">방식</label><select id="dPh"><option value="1">단상 2선식</option><option value="3">3상 3선식</option><option value="4">3상 4선식 (380/220V)</option></select></div>
 <div class="f"><label for="dV">전압 (V)</label><input id="dV" type="number" value="220" min="1"></div>
 <div class="f"><label for="dI">부하 전류 (A)</label><input id="dI" type="number" value="20" min="0" step="any"></div>
 <div class="f"><label for="dL">편도 길이 (m)</label><input id="dL" type="number" value="50" min="0" step="any"></div>
@@ -404,35 +405,31 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <div class="m"><span>강하율</span><em id="dP">–</em></div>
 <div class="m"><span>선택 기준 대비</span><em id="dJ">–</em></div>
 <div class="m"><span>전선 선정</span><em id="dMin">–</em></div>
-<p class="note">약식 공식: 단상 e = 35.6·L·I / (1000·A), 삼상 e = 30.8·L·I / (1000·A). 강하율 비교만으로 전선의 허용전류나 시공 적합성을 판정할 수 없습니다.</p>
+<p class="note">약식 공식: 단상 e = 35.6·L·I / (1000·A), 3상 e = 30.8·L·I / (1000·A). 강하율 비교만으로 전선의 허용전류나 시공 적합성을 판정할 수 없습니다.</p>
 </div></div><div class="basis" id="basis-drop" hidden></div><div class="calc-log" data-sec="drop" hidden></div></section>
 
 
-<section id="wire"><a class="back-calcs" href="#calcs">← 계산기 모음</a><h2>전선 굵기·차단기 용량 가이드</h2>
-<p class="lead">전류나 부하 용량을 입력하면 PVC 절연 구리전선 기준 참고 규격을 안내합니다. 단순 수치 비교용일 뿐 실제 규격 선정이 아닙니다. 배선 방식, 온도, 보호협조, 단락전류와 제조사 자료 등은 별도 검토가 필요합니다.</p>
-<div class="grid"><div class="card">
-<div class="row">
-<div class="f"><label for="wM">입력 기준</label><select id="wM"><option value="A">전류 (A) 직접 입력</option><option value="1">단상 220V 부하 (kW)</option><option value="3">삼상 380V 부하 (kW)</option></select></div>
-<div class="f"><label for="wX" id="wXl">전류 값 (A)</label><input id="wX" type="number" min="0" step="any"></div>
-<div class="f"><label for="wF">역률 (kW 입력 시)</label><input id="wF" type="number" value="1" min="0.1" max="1" step="0.01"></div>
-</div>
-<div class="btns"><button class="btn" id="wGo">권장 규격 확인</button><button class="btn ghost" id="wClr">초기화</button></div>
-<p class="msg" id="wMsg"></p>
-</div>
-<div class="meter"><h3>단순 비교 결과 · 선정 아님</h3>
-<div class="m"><span>부하 전류</span><em id="wI">–</em></div>
-<div class="m"><span>차단기 후보 (단순 계산)</span><em id="wB">–</em></div>
-<div class="m"><span>전선 후보 (단순 비교)</span><em id="wS">–</em></div>
-<div class="m"><span>누전차단기</span><em id="wE">–</em></div>
-</div></div>
-<div class="card scroll" style="margin-top:20px"><table><thead><tr><th>굵기 (SQ)</th><th>참고 허용전류</th><th>선정 조건</th><th>주요 사용처</th></tr></thead><tbody id="wT"></tbody></table>
-<p class="hint">실제 허용전류는 배선 방식(전선관·트레이·노출), 주위 온도, 다회로 포설, 전압강하에 따라 달라집니다. 35·50SQ는 참고용 근삿값입니다.</p></div><div class="basis" id="basis-wire" hidden></div><div class="calc-log" data-sec="wire" hidden></div></section>
+<section id="wire"><a class="back-calcs" href="#calcs">← 계산기 모음</a><h2>전선 굵기·차단기 선정</h2>
+<p class="lead">부하 전류로 차단기 정격과 전선 굵기를 골라요. 조건은 I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>Z</sub>′(KEC 212.4.1)과 최소 2.5㎟(KEC 231.3.1)이고, 허용전류는 IEC 60364-5-52 구리 도체 표에 온도·집합 보정을 곱한 값이에요. 도면 분석의 회로 판정과 같은 기준이에요.</p>
+<div class="grid"><div class="card"><div class="row">
+<div class="f"><label for="wM">입력 기준</label><select id="wM"><option value="A">전류 (A) 직접 입력</option><option value="1">단상 220V 부하 (kW)</option><option value="3">3상 380V 부하 (kW)</option></select></div>
+<div class="f"><label for="wX" id="wXl">전류 값 (A)</label><input id="wX" type="number" min="0" step="any" inputmode="decimal"></div>
+<div class="f"><label for="wF">역률 (kW 입력 시)</label><input id="wF" type="number" value="0.9" min="0.1" max="1" step="0.01" inputmode="decimal"></div>
+<div class="f"><label for="wPh">회로 방식</label><select id="wPh"><option value="3">3상 (부하 도체 3개)</option><option value="1">단상 (부하 도체 2개)</option></select></div>
+<div class="f"><label for="wU">부하 종류</label><select id="wU"><option value="gen">일반 부하 (전열·조명·히터)</option><option value="motor">전동기 (직입 기동)</option></select></div>
+<div class="f"><label for="wMeth">포설 방법</label><select id="wMeth"><option value="B1">전선관 (B1)</option><option value="C">벽 고정 케이블 (C)</option><option value="E">케이블 트레이 (E)</option></select></div>
+<div class="f"><label for="wIns">절연체</label><select id="wIns"><option value="pvc">PVC 70℃ (IV·HFIX·VV)</option><option value="xlpe">XLPE 90℃ (CV·F-CV)</option></select></div>
+<div class="f"><label for="wTemp">주위온도</label><select id="wTemp"><option value="25">25℃</option><option value="30" selected>30℃</option><option value="35">35℃</option><option value="40">40℃</option><option value="45">45℃</option><option value="50">50℃</option><option value="55">55℃</option><option value="60">60℃</option></select></div>
+<div class="f"><label for="wG">같은 경로 회로 수</label><select id="wG"><option value="1">1회로</option><option value="2">2회로</option><option value="3">3회로</option><option value="4">4회로</option><option value="5">5회로</option><option value="6">6회로</option><option value="7">7회로</option><option value="8">8회로</option><option value="9">9회로</option></select></div>
+</div><div class="btns"><button class="btn" id="wGo">선정하기</button><button class="btn ghost" id="wClr">초기화</button></div><p class="msg" id="wMsg"></p></div>
+<div class="meter"><h3>선정 결과</h3><div class="m"><span>부하 전류 I<sub>B</sub></span><em id="wI">–</em></div><div class="m"><span>차단기 정격 I<sub>n</sub></span><em id="wB">–</em></div><div class="m"><span>전선 굵기 (보정 허용전류)</span><em id="wS">–</em></div><div class="m"><span>누전차단기</span><em id="wE">–</em></div><ol class="w-steps" id="wSteps"></ol></div></div>
+<div class="card scroll" style="margin-top:20px"><table><thead><tr><th>굵기 (㎟)</th><th>표 허용전류 2도체 (A)</th><th>표 허용전류 3도체 (A)</th><th>보정 후 · 현재 조건 (A)</th></tr></thead><tbody id="wT"></tbody></table><p class="hint" id="wTh"></p></div><div class="basis" id="basis-wire" hidden></div><div class="calc-log" data-sec="wire" hidden></div></section>
 
 <section id="xfmr"><a class="back-calcs" href="#calcs">← 계산기 모음</a><h2>변압기·발전기 용량 산정</h2>
 <p class="lead">설비 총 부하에서 수용률과 여유율을 반영해 필요한 kVA를 구하고, 가까운 표준 용량과 2차 측 전류를 안내합니다.</p>
 <div class="grid"><div class="card">
 <div class="row">
-<div class="f"><label for="tPh">2차 측 방식</label><select id="tPh"><option value="3">삼상 380V</option><option value="1">단상 220V</option></select></div>
+<div class="f"><label for="tPh">2차 측 방식</label><select id="tPh"><option value="3">3상 380V</option><option value="1">단상 220V</option></select></div>
 <div class="f"><label for="tX">설비 총 부하 (kW)</label><input id="tX" type="number" min="0" step="any"></div>
 <div class="f"><label for="tD">수용률 (%)</label><input id="tD" type="number" value="70" min="1" max="100"><p class="hint">동시에 쓰는 부하의 비율</p></div>
 <div class="f"><label for="tF">역률</label><input id="tF" type="number" value="0.9" min="0.1" max="1" step="0.01"></div>
@@ -455,7 +452,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <section id="pfc"><a class="back-calcs" href="#calcs">← 계산기 모음</a><p class="calc-code">CAL-008</p><h2>역률 개선 · 콘덴서 용량</h2>
 <p class="lead">기존 역률과 목표 역률, 유효전력으로 필요한 콘덴서 용량(kvar)과 개선 전후 전류를 구해요.</p>
 <div class="grid"><div class="card">
-<div class="row"><div class="f"><label for="cPh">방식</label><select id="cPh"><option value="3">삼상</option><option value="1">단상</option></select></div><div class="f"><label for="cV">전압 (V)</label><input id="cV" type="number" value="380" min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="cP">유효전력 (kW)</label><input id="cP" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="cF1">기존 역률</label><input id="cF1" type="number" value="0.8" min="0" step="any" inputmode="decimal" max="1"></div><div class="f"><label for="cF2">목표 역률</label><input id="cF2" type="number" value="0.95" min="0" step="any" inputmode="decimal" max="1"><p class="hint">보통 0.9~0.95</p></div></div>
+<div class="row"><div class="f"><label for="cPh">방식</label><select id="cPh"><option value="3">3상</option><option value="1">단상</option></select></div><div class="f"><label for="cV">전압 (V)</label><input id="cV" type="number" value="380" min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="cP">유효전력 (kW)</label><input id="cP" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="cF1">기존 역률</label><input id="cF1" type="number" value="0.8" min="0" step="any" inputmode="decimal" max="1"></div><div class="f"><label for="cF2">목표 역률</label><input id="cF2" type="number" value="0.95" min="0" step="any" inputmode="decimal" max="1"><p class="hint">보통 0.9~0.95</p></div></div>
 <div class="btns"><button class="btn" id="cGo">계산하기</button><button class="btn ghost" id="cClr">지우기</button></div><p class="msg" id="cMsg" role="status"></p>
 </div>
 <div class="meter"><h3>계산 결과</h3><div class="m"><span>필요 콘덴서 용량</span><em id="cQ">–</em></div><div class="m"><span>개선 전 피상전력</span><em id="cS1">–</em></div><div class="m"><span>개선 후 피상전력</span><em id="cS2">–</em></div><div class="m"><span>선로 전류</span><em id="cI">–</em></div><p class="note">Qc = P × (tanθ₁ − tanθ₂). 고조파가 있는 계통은 직렬 리액터를, 경부하 때는 과보상을 확인하세요.</p></div></div>
@@ -471,7 +468,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <section id="motor"><a class="back-calcs" href="#calcs">← 계산기 모음</a><p class="calc-code">CAL-010</p><h2>전동기 전류</h2>
 <p class="lead">전동기 출력·효율·역률로 정격전류와 기동전류(참고)를 구하고, 전선·차단기 계산으로 넘길 수 있어요.</p>
 <div class="grid"><div class="card">
-<div class="row"><div class="f"><label for="mPh">방식</label><select id="mPh"><option value="3">삼상</option><option value="1">단상</option></select></div><div class="f"><label for="mV">전압 (V)</label><input id="mV" type="number" value="380" min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="mP">정격 출력</label><input id="mP" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="mU">단위</label><select id="mU"><option value="kw">kW</option><option value="hp">HP</option></select></div><div class="f"><label for="mE">효율 η</label><input id="mE" type="number" value="0.9" min="0" step="any" inputmode="decimal" max="1"><p class="hint">명판 값 우선</p></div><div class="f"><label for="mF">역률 cosθ</label><input id="mF" type="number" value="0.85" min="0" step="any" inputmode="decimal" max="1"></div></div>
+<div class="row"><div class="f"><label for="mPh">방식</label><select id="mPh"><option value="3">3상</option><option value="1">단상</option></select></div><div class="f"><label for="mV">전압 (V)</label><input id="mV" type="number" value="380" min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="mP">정격 출력</label><input id="mP" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="mU">단위</label><select id="mU"><option value="kw">kW</option><option value="hp">HP</option></select></div><div class="f"><label for="mE">효율 η</label><input id="mE" type="number" value="0.9" min="0" step="any" inputmode="decimal" max="1"><p class="hint">명판 값 우선</p></div><div class="f"><label for="mF">역률 cosθ</label><input id="mF" type="number" value="0.85" min="0" step="any" inputmode="decimal" max="1"></div></div>
 <div class="btns"><button class="btn" id="mGo">계산하기</button><button class="btn ghost" id="mToWire">전선·차단기로 보내기</button><button class="btn ghost" id="mClr">지우기</button></div><p class="msg" id="mMsg" role="status"></p>
 </div>
 <div class="meter"><h3>계산 결과</h3><div class="m"><span>입력전력</span><em id="mIn">–</em></div><div class="m"><span>정격전류</span><em id="mI">–</em></div><div class="m"><span>직입 기동전류(참고)</span><em id="mSt">–</em></div><p class="note">명판에 정격전류가 있으면 명판 값을 우선하세요. 기동전류는 기동 방식에 따라 달라져요.</p></div></div>
@@ -479,7 +476,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <section id="loss"><a class="back-calcs" href="#calcs">← 계산기 모음</a><p class="calc-code">CAL-011</p><h2>전력 손실</h2>
 <p class="lead">전류·선로 길이·전선 규격으로 선로 손실전력과 연간 손실 전력량을 구해요.</p>
 <div class="grid"><div class="card">
-<div class="row"><div class="f"><label for="lsPh">방식</label><select id="lsPh"><option value="3">삼상 3선식</option><option value="2">단상 2선식</option></select></div><div class="f"><label for="lsI">부하전류 (A)</label><input id="lsI" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="lsL">편도 길이 (m)</label><input id="lsL" type="number" value="50" min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="lsS">전선 굵기</label><select id="lsS"></select></div><div class="f"><label for="lsM">도체</label><select id="lsM"><option value="cu">구리</option><option value="al">알루미늄</option></select></div><div class="f"><label for="lsT">도체 온도</label><select id="lsT"><option value="20">20℃</option><option value="70" selected>70℃ (PVC 최고)</option><option value="90">90℃ (XLPE 최고)</option></select></div><div class="f"><label for="lsLoad">부하 유효전력 (kW, 선택)</label><input id="lsLoad" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="lsH">하루 사용 시간 (h, 선택)</label><input id="lsH" type="number"  min="0" step="any" inputmode="decimal" ></div></div>
+<div class="row"><div class="f"><label for="lsPh">방식</label><select id="lsPh"><option value="3">3상 3선식</option><option value="2">단상 2선식</option></select></div><div class="f"><label for="lsI">부하전류 (A)</label><input id="lsI" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="lsL">편도 길이 (m)</label><input id="lsL" type="number" value="50" min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="lsS">전선 굵기</label><select id="lsS"></select></div><div class="f"><label for="lsM">도체</label><select id="lsM"><option value="cu">구리</option><option value="al">알루미늄</option></select></div><div class="f"><label for="lsT">도체 온도</label><select id="lsT"><option value="20">20℃</option><option value="70" selected>70℃ (PVC 최고)</option><option value="90">90℃ (XLPE 최고)</option></select></div><div class="f"><label for="lsLoad">부하 유효전력 (kW, 선택)</label><input id="lsLoad" type="number"  min="0" step="any" inputmode="decimal" ></div><div class="f"><label for="lsH">하루 사용 시간 (h, 선택)</label><input id="lsH" type="number"  min="0" step="any" inputmode="decimal" ></div></div>
 <div class="btns"><button class="btn" id="lsGo">계산하기</button><button class="btn ghost" id="lsClr">지우기</button></div><p class="msg" id="lsMsg" role="status"></p>
 </div>
 <div class="meter"><h3>계산 결과</h3><div class="m"><span>도체 1가닥 저항</span><em id="lsR">–</em></div><div class="m"><span>손실전력</span><em id="lsW">–</em></div><div class="m"><span>부하 대비 손실률</span><em id="lsP">–</em></div><p class="note">직류 저항 기준 근삿값이에요(표피효과·리액턴스 무시).</p></div></div>
@@ -538,9 +535,9 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <div class="card scroll"><table class="fm"><tbody>
 <tr><td>옴의 법칙</td><td>V = I × R</td></tr>
 <tr><td>단상 전력</td><td>P = V × I × cosθ</td></tr>
-<tr><td>삼상 전력</td><td>P = √3 × V × I × cosθ</td></tr>
+<tr><td>3상 전력</td><td>P = √3 × V × I × cosθ</td></tr>
 <tr><td>전력량</td><td>kWh = kW × 사용시간(h)</td></tr>
-<tr><td>피상전력</td><td>S(VA) = V × I (삼상은 √3 × V × I)</td></tr>
+<tr><td>피상전력</td><td>S(VA) = V × I (3상은 √3 × V × I)</td></tr>
 </tbody></table></div>
 <details style="margin-top:16px"><summary>초보자를 위한 전기 용어 (수도관 비유)</summary><div class="terms">
 <p><b>전압 (V)</b>전기를 밀어주는 힘, 수압에 해당합니다. 가정은 220V, 공장 동력은 주로 380V입니다.</p>
@@ -599,50 +596,84 @@ $('pGo').onclick=()=>{
   m.className='msg ok';m.textContent='계산을 마쳤습니다.';
 };
 $('pClr').onclick=()=>{['pW','pI','pR'].forEach(i=>$(i).value='');$('pF').value=1;$('pMsg').textContent='';['oP','oV','oI','oS','oR'].forEach(i=>$(i).textContent='–');last=null};
-$('pCopy').onclick=()=>last?copy(`[SAEMA-I] ${last.phase==3?'삼상':'단상'} P=${fmt(last.P)}W, V=${fmt(last.V)}V, I=${fmt(last.I)}A, S=${fmt(last.S/1000)}kVA, R=${fmt(last.R)}Ω`):toast('먼저 계산하세요');
-$('pToWire').onclick=()=>{if(!last)return toast('먼저 계산하세요');$('wM').value='A';wMode();$('wX').value=fmt(last.I,2).replace(/,/g,'');$('wGo').click();jump('wire')};
+$('pCopy').onclick=()=>last?copy(`[SAEMA-I] ${last.phase==3?'3상':'단상'} P=${fmt(last.P)}W, V=${fmt(last.V)}V, I=${fmt(last.I)}A, S=${fmt(last.S/1000)}kVA, R=${fmt(last.R)}Ω`):toast('먼저 계산하세요');
+$('pToWire').onclick=()=>{if(!last)return toast('먼저 계산하세요');$('wM').value='A';$('wU').value='gen';wMode();$('wPh').value=String(last.phase);wTable();$('wX').value=fmt(last.I,2).replace(/,/g,'');$('wGo').click();jump('wire')};
 
+/* 전압강하 · 전선·차단기 · 변압기: 도면 분석 엔진과 같은 KEC·IEC 표 */
+const KS=[1.5,2.5,4,6,10,16,25,35,50,70,95,120];
+const KAMP={pvc:{B1:{2:[17.5,24,32,41,57,76,101,125,151,192,232,269],3:[15.5,21,28,36,50,68,89,110,134,171,207,239]},C:{2:[19.5,27,36,46,63,85,112,138,168,213,258,299],3:[17.5,24,32,41,57,76,96,119,144,184,223,259]},E:{2:[22,30,40,51,70,94,119,148,180,232,282,328],3:[18.5,25,34,43,60,80,101,126,153,196,238,276]}},
+ xlpe:{B1:{2:[23,31,42,54,75,100,133,164,198,253,306,354],3:[20,28,37,48,66,88,117,144,175,222,269,312]},C:{2:[24,33,45,58,80,107,138,171,209,269,328,382],3:[22,30,40,52,71,96,119,147,179,229,278,322]},E:{2:[26,36,49,63,86,115,149,185,225,289,352,410],3:[23,32,42,54,75,100,127,158,192,246,298,346]}}};
+const KCT={pvc:{25:1.03,30:1,35:0.94,40:0.87,45:0.79,50:0.71,55:0.61,60:0.5},xlpe:{25:1.04,30:1,35:0.96,40:0.91,45:0.87,50:0.82,55:0.76,60:0.71}},KCG=[1,1,0.8,0.7,0.65,0.6,0.57,0.54,0.52,0.5],KCGE=[1,1,0.88,0.82,0.79,0.78,0.76,0.75,0.74,0.73];
+const KBRK=[6,10,13,16,20,25,30,32,40,50,60,63,75,80,100,125,150,160,200,225,250,315,400,500,630,800],KBIG=[...KBRK,1000,1250,1600,2000,2500,3200];
+const KMETH={B1:'전선관(B1)',C:'벽 고정(C)',E:'케이블 트레이(E)'},KINS={pvc:'PVC 70℃',xlpe:'XLPE 90℃'};
+function kIz(meth,n,ins,temp,grp){const base=KAMP[ins][meth][n],ct=KCT[ins][temp],cg=(meth==='E'?KCGE:KCG)[Math.min(9,Math.max(1,grp))];return{base,ct,cg,tab:base.map(z=>Math.round(z*ct*cg*10)/10)}}
+$('dS').innerHTML=KS.map(x=>`<option value="${x}"${x==4?' selected':''}>${x} SQ</option>`).join('');
 /* 전압강하 */
-$('dPh').onchange=()=>{$('dV').value=$('dPh').value==='3'?380:220};
-function drop(S,k,I,L){return (k==3?30.8:35.6)*L*I/(1000*S)}
+$('dPh').onchange=()=>{$('dV').value=$('dPh').value==='1'?220:380};
+const DK={1:35.6,3:30.8,4:17.8};
+function drop(S,k,I,L){return (DK[k]||35.6)*L*I/(1000*S)}
 $('dGo').onclick=()=>{
-  const k=+$('dPh').value,V=num('dV'),I=num('dI'),L=num('dL'),S=+$('dS').value,lim=+$('dLim').value;
+  const k=+$('dPh').value,V=num('dV'),I=num('dI'),L=num('dL'),S=+$('dS').value,lim0=+$('dLim').value;
   if(!V||V<=0||I===null||I<=0||L===null||L<=0)return toast('전압, 전류, 편도 길이를 0보다 크게 입력하세요');
-  const e=drop(S,k,I,L),p=e/V*100;
+  const ref=k===4?V/Math.sqrt(3):V,add=L>100?Math.min(0.005*(L-100),0.5):0,lim=lim0+add;
+  const e=drop(S,k,I,L),p=e/ref*100,mn=KS.filter(x=>x>=2.5).find(x=>drop(x,k,I,L)/ref*100<=lim);
+  window.__dropLast={k,K:DK[k],V,ref,I,L,S,e,p,lim0,add,lim,mn};
   $('dE').innerHTML=fmt(e)+'<small>V</small>';$('dP').innerHTML=fmt(p)+'<small>%</small>';
-  $('dJ').textContent=p<=lim?'강하율 이내':'강하율 초과';$('dJ').style.color=p<=lim?'#5fd89a':'#ff8a7a';
-  $('dMin').textContent='별도 검토';
+  $('dJ').textContent=(p<=lim?'이내':'초과')+` (허용 ${fmt(lim,3)}%)`;$('dJ').style.color=p<=lim?'#5fd89a':'#ff8a7a';
+  $('dMin').innerHTML=mn?`${mn}<small>SQ 이상</small>`:'120SQ 초과 · 병렬 검토';
 };
-
-/* 전선·차단기 */
-function wMode(){const a=$('wM').value=='A';$('wXl').textContent=a?'전류 값 (A)':'부하 용량 (kW)';$('wF').disabled=a}
+/* 전선·차단기 (KEC 212.4.1) */
+function wMode(){const m=$('wM').value,a=m=='A';$('wXl').textContent=a?'전류 값 (A)':'부하 용량 (kW)';$('wF').disabled=a;$('wPh').disabled=!a;if(!a)$('wPh').value=m;wTable()}
+function wCond(){return{meth:$('wMeth').value,ins:$('wIns').value,temp:+$('wTemp').value,grp:+$('wG').value,n:$('wPh').value==='1'?2:3}}
+function wTable(){const c=wCond(),T=kIz(c.meth,c.n,c.ins,c.temp,c.grp),A2=KAMP[c.ins][c.meth][2],A3=KAMP[c.ins][c.meth][3];
+  $('wT').innerHTML=KS.map((x,i)=>`<tr><td>${x}${x<2.5?' (제어용)':''}</td><td>${A2[i]}</td><td>${A3[i]}</td><td><b>${T.tab[i]}</b></td></tr>`).join('');
+  $('wTh').textContent=`${KINS[c.ins]} · ${KMETH[c.meth]} · 주위 ${c.temp}℃ · ${c.grp}회로 → 보정계수 Ct ${T.ct} × Cg ${T.cg} = ${Math.round(T.ct*T.cg*1000)/1000}. 표: IEC 60364-5-52 B.52.4·B.52.5(트레이 B.52.10·B.52.12), 보정 B.52.14·B.52.17·B.52.20.`}
+['wM','wPh','wMeth','wIns','wTemp','wG'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='wM')return;wTable()}));
 $('wM').onchange=wMode;wMode();
-function pick(I){const need=I*1.25,br=BR.find(b=>b>=need)||null;if(!br)return null;const w=W.find(x=>x[1]>=br);return{br,w}}
+function pick(I){const r=wSel(I,wCond(),$('wU').value==='motor');return r&&r.A?{br:r.In,w:[r.A,r.Iz,r.Iz]}:null}
+function wSel(I,c,mot){
+  const T=kIz(c.meth,c.n,c.ins,c.temp,c.grp),need=mot?(I<=50?1.25:1.1)*I:null,In=KBRK.find(b=>b>=(mot?2.5*I:I));
+  if(!In)return{I,In:null,T,need};
+  const ok=(z,s)=>s>=2.5&&(mot?(z>=need&&In<=2.5*z):z>=In);
+  const ai=T.tab.findIndex((z,i)=>ok(z,KS[i]));
+  if(ai>=0)return{I,In,T,need,A:KS[ai],Iz:T.tab[ai],Iz0:T.base[ai]};
+  for(const k of[2,3,4])for(const sz of[35,50,70,95,120]){const T2=kIz(c.meth,c.n,c.ins,c.temp,Math.min(9,c.grp+k-1)),z=T2.tab[KS.indexOf(sz)];if(mot?(k*z>=need&&In<=2.5*k*z):k*z>=In)return{I,In,T,need,par:k,A:sz,Iz:Math.round(k*z*10)/10,Iz0:T2.base[KS.indexOf(sz)],cg2:T2.cg}}
+  return{I,In,T,need}}
 $('wGo').onclick=()=>{
-  const x=num('wX'),m=$('wM').value,f=num('wF'),g=$('wMsg');
+  const x=num('wX'),m=$('wM').value,f=num('wF'),g=$('wMsg'),mot=$('wU').value==='motor',c=wCond();
+  window.__wireLast=null;
   if(m!=='A'&&(f===null||f<0.1||f>1)){g.className='msg bad';g.textContent='역률은 0.1~1 범위로 입력하세요.';return}
   if(!x||x<=0){g.className='msg bad';g.textContent='0보다 큰 값을 입력하세요.';return}
   const I=m=='A'?x:m=='1'?x*1000/(220*f):x*1000/(Math.sqrt(3)*380*f);
-  const r=pick(I);$('wI').innerHTML=fmt(I)+'<small>A</small>';
-  if(!r||!r.w){g.className='msg bad';g.textContent='이 범위는 전문가 설계가 필요합니다. 규격표 범위를 초과했습니다.';['wB','wS','wE'].forEach(i=>$(i).textContent='–');return}
-  g.className='msg bad';g.textContent='이 값은 단순 비교 예시입니다. 실제 선정에 사용하지 마세요. 배선 조건과 보호협조 등 전문가 검토가 필요합니다.';
-  $('wB').innerHTML=r.br+'<small>A</small>';$('wS').innerHTML=r.w[0]+'<small>SQ</small>';
-  $('wE').textContent='용도별 별도 검토';
+  const r=wSel(I,c,mot);$('wI').innerHTML=fmt(I)+'<small>A</small>';wTable();
+  if(!r.In||!r.A){g.className='msg bad';g.textContent=!r.In?'800A를 넘는 회로예요. 간선·버스덕트 설계로 따로 검토하세요.':'120㎟ 4조 병렬로도 조건을 만족하지 못해요. 버스덕트나 회로 분할을 검토하세요.';['wB','wS','wE'].forEach(i=>$(i).textContent='–');$('wSteps').innerHTML='';return}
+  const st=[`I<sub>B</sub> = ${m=='A'?'입력값':m=='1'?`${x}×1000 ÷ (220×${f})`:`${x}×1000 ÷ (√3×380×${f})`} = ${fmt(I)} A`];
+  if(mot)st.push(`전동기(직입): 차단기는 기동전류에 떨어지지 않게 I × 2.5 = ${fmt(2.5*I)} A 이상 → ${r.In} A`,`전선은 I × ${I<=50?1.25:1.1} = ${fmt(r.need)} A 이상, 차단기 ≤ 허용전류 × 2.5`);
+  else st.push(`차단기: I<sub>B</sub> ${fmt(I)} A 이상인 표준 정격 → ${r.In} A`);
+  st.push(`보정계수 Ct ${r.T.ct} × Cg ${r.par?r.cg2:r.T.cg} (${KINS[c.ins]}, ${KMETH[c.meth]}, ${c.temp}℃, ${c.grp+(r.par?r.par-1:0)}회로)`);
+  st.push(`${r.par?r.A+'㎟ × '+r.par+'조':r.A+'㎟'}: 표 ${r.Iz0} A × 보정 ${r.par?'× '+r.par+'조 ':''}= I<sub>Z</sub>′ ${r.Iz} A`);
+  st.push(mot?`판정: ${fmt(r.Iz)} ≥ ${fmt(r.need)}, ${r.In} ≤ ${fmt(2.5*r.Iz)} → 적합`:`판정: I<sub>B</sub> ${fmt(I)} ≤ I<sub>n</sub> ${r.In} ≤ I<sub>Z</sub>′ ${r.Iz} → 적합 (최소 2.5㎟ 충족)`);
+  window.__wireLast={I,In:r.In,A:r.A,Iz:r.Iz,Iz0:r.Iz0,par:r.par||0,ct:r.T.ct,cg:r.par?r.cg2:r.T.cg,mot,need:r.need,c,m,x,f,steps:st.map(t=>t.replace(/<\/?sub>/g,''))};
+  g.className='msg ok';g.textContent='KEC 212.4.1 조건으로 골랐어요. 전압강하는 전압강하 계산기로 함께 확인하세요.';
+  $('wB').innerHTML=r.In+'<small>A</small>';$('wS').innerHTML=r.par?`${r.A}<small>㎟ × ${r.par}조</small>`:r.A+'<small>㎟</small>';
+  $('wE').innerHTML='<small>사람이 닿는 곳: 정격감도 30mA 이하 고속형</small>';
+  $('wSteps').innerHTML=st.map(t=>`<li>${t}</li>`).join('');
 };
-$('wClr').onclick=()=>{$('wX').value='';$('wMsg').textContent='';['wI','wB','wS','wE'].forEach(i=>$(i).textContent='–')};
+$('wClr').onclick=()=>{$('wX').value='';$('wMsg').textContent='';$('wSteps').innerHTML='';window.__wireLast=null;['wI','wB','wS','wE'].forEach(i=>$(i).textContent='–')};
 
 /* 변압기·발전기 */
 $('tGo').onclick=()=>{
   const kw=num('tX'),d=num('tD'),f=num('tF'),m=num('tM'),k=+$('tPh').value;
+  window.__xfLast=null;
   if(kw===null||kw<=0||d===null||d<=0||d>100||f===null||f<0.1||f>1||m===null||m<0||m>100)return toast('부하, 수용률, 역률 및 여유율 범위를 확인하세요');
-  const need=kw*d/100/f*(1+m/100),S=[5,10,15,20,30,50,75,100,150,200,300,500,750,1000],std=S.find(x=>x>=need);
+  const need=kw*d/100/f*(1+m/100),S=[5,10,15,20,30,50,75,100,150,200,300,500,750,1000,1500,2000],std=S.find(x=>x>=need);
   $('tN').innerHTML=fmt(need)+'<small>kVA</small>';
-  if(!std){$('tS').textContent='1,000kVA 초과';['tI','tB'].forEach(i=>$(i).textContent='전문가 설계');return}
-  const V=k==3?380:220,I=std*1000/((k==3?Math.sqrt(3):1)*V),r=pick(I);
+  if(!std){$('tS').textContent='2,000kVA 초과';['tI','tB'].forEach(i=>$(i).textContent='전문가 설계');window.__xfLast={need};return}
+  const V=k==3?380:220,I=std*1000/((k==3?Math.sqrt(3):1)*V),br=KBIG.find(b=>b>=I);
+  window.__xfLast={need,std,I,br,V,k};
   $('tS').innerHTML=std+'<small>kVA</small>';$('tI').innerHTML=fmt(I)+'<small>A</small>';
-  $('tB').textContent='별도 전문가 검토';
+  $('tB').innerHTML=br?br+'<small>A 이상</small>':'3,200A 초과';
 };
-
 /* 안전 점검 */
 const C=[['작업 전',[['p s','정전 작업 허가서(PTW)를 받고 작업 범위와 차단 지점을 확인했다'],['p s','차단기·단로기를 열고 작업자별 잠금·표지(LOTO)를 부착했다'],['p s','검전기로 무전압을 직접 확인했다 (검전기 자체 동작도 작업 전후 확인)'],['p','고압·특고압 반은 잔류전하를 방전하고 단락접지기구를 설치했다'],['p','MCC 버킷 인출·투입 작업 시 아크플래시 보호구(난연복·안면 보호구)를 착용했다'],['s','작업계획서와 위험성평가를 작성하고 TBM으로 작업 인원에게 공유했다'],['s','절연장갑·절연화·안전모 등 보호구의 등급과 상태를 점검했다'],['s','케이블 트레이·사다리 등 고소작업은 안전대 체결 지점을 확보했다'],['s','맨홀·피트·지하 전기실 등 밀폐공간은 산소·유해가스 농도를 측정했다']]],
 ['설비 점검',[['p','수배전반·MCC 단자 체결 상태와 열화상 점검에서 과열 지점이 없다'],['p','반 내부에 먼지·습기·이물질이 없고 스페이스 히터·환기팬이 동작한다'],['p','차단기 정격과 차단용량이 부하 전류와 예상 단락전류에 맞다'],['p','과부하계전기(EOCR·THR) 설정값이 전동기 정격전류에 맞다'],['p s','외함·케이블 트레이·전동기 프레임의 접지선이 연결되어 있다'],['s','전동기·케이블 절연저항을 유자격자가 적용 기준에 맞는 조건으로 측정했다'],['s','긴 동력 케이블의 굵기와 전압강하를 계산해 확인했다'],['p s','인버터·제어반 등 노이즈에 민감한 설비의 접지와 차폐를 확인했다']]],
@@ -666,13 +697,13 @@ renderSafety();
 const P=[['3상 유도전동기 2.2kW',2200,380,3,0.82,0.87,'m'],['3상 유도전동기 5.5kW',5500,380,3,0.84,0.89,'m'],['3상 유도전동기 11kW',11000,380,3,0.85,0.91,'m'],['3상 유도전동기 22kW',22000,380,3,0.86,0.925,'m'],['3상 유도전동기 37kW',37000,380,3,0.86,0.93,'m'],['3상 유도전동기 55kW',55000,380,3,0.87,0.94,'m'],['원심 펌프 15kW',15000,380,3,0.86,0.915,'m'],['배기 송풍기 18.5kW',18500,380,3,0.86,0.92,'m'],['벨트 컨베이어 7.5kW',7500,380,3,0.84,0.9,'m'],['공기압축기 37kW',37000,380,3,0.86,0.93,'m'],['냉각탑 팬 7.5kW',7500,380,3,0.84,0.9,'m'],['천장 크레인 권상 15kW',15000,380,3,0.8,0.88,'m'],['인버터 구동 전동기 30kW',30000,380,3,0.95,0.93,'m'],['공정용 전기 히터 30kW',30000,380,3,1,1,'r'],['아크 용접기 (정격입력 15kW)',15000,380,3,0.7,1,'e'],['제어반 전원 (PLC·계장) 2kW',2000,220,1,0.9,1,'e'],['UPS 10kVA (출력 9kW)',9000,380,3,0.9,0.93,'e'],['공장 LED 투광등 30개 (4.5kW)',4500,220,1,0.95,1,'e']];
 const LCAT=[['전동기',[0,1,2,3,4,5]],['펌프 · 송풍 · 반송',[6,7,8,9,10,11,12]],['열 · 용접 · 전원 · 조명',[13,14,15,16,17]]];
 const lCur=p=>{const k=p[3]==3?Math.sqrt(3):1;return p[1]/p[5]/(k*p[2]*p[4])};
-$('lChips').innerHTML=LCAT.map(([t,ix])=>`<div class="hub-cat"><h3>${t}</h3><div class="hub-grid">${ix.map(i=>{const p=P[i],I=lCur(p);return `<button type="button" class="hub-card lk-card" data-i="${i}" aria-pressed="false"><span class="hub-code">${p[3]==3?'삼상':'단상'} ${p[2]}V · ${fmt(p[1]/1000)}kW</span><b>${p[0]}</b><p>예상 전류 약 ${+I.toFixed(1)}A${p[6]==='m'?`<br>직입 기동 약 ${Math.round(I*6)}~${Math.round(I*7)}A`:''}</p><span class="quick-arrow">↗</span></button>`}).join('')}</div></div>`).join('');
+$('lChips').innerHTML=LCAT.map(([t,ix])=>`<div class="hub-cat"><h3>${t}</h3><div class="hub-grid">${ix.map(i=>{const p=P[i],I=lCur(p);return `<button type="button" class="hub-card lk-card" data-i="${i}" aria-pressed="false"><span class="hub-code">${p[3]==3?'3상':'단상'} ${p[2]}V · ${fmt(p[1]/1000)}kW</span><b>${p[0]}</b><p>예상 전류 약 ${+I.toFixed(1)}A${p[6]==='m'?`<br>직입 기동 약 ${Math.round(I*6)}~${Math.round(I*7)}A`:''}</p><span class="quick-arrow">↗</span></button>`}).join('')}</div></div>`).join('');
 function showP(i){
   const p=P[i],k=p[3]==3?Math.sqrt(3):1,inW=p[1]/p[5],I=inW/(k*p[2]*p[4]),r=pick(I),mot=p[6]==='m';
   $('lRes').innerHTML=`<div class="meter" style="margin-top:8px"><h3>${p[0]}</h3>
   <div class="m"><span>${mot?'정격 출력':'정격 전력'}</span><em>${fmt(p[1]/1000)}<small>kW</small></em></div>
   ${p[5]<1?`<div class="m"><span>입력 전력 (효율 ${p[5]} 가정)</span><em>${fmt(inW/1000)}<small>kW</small></em></div>`:''}
-  <div class="m"><span>정격 전압 · 방식</span><em>${p[2]}<small>V · ${p[3]==3?'삼상':'단상'}</small></em></div>
+  <div class="m"><span>정격 전압 · 방식</span><em>${p[2]}<small>V · ${p[3]==3?'3상':'단상'}</small></em></div>
   <div class="m"><span>예상 전류 (역률 ${p[4]})</span><em>${fmt(I)}<small>A</small></em></div>
   ${mot?`<div class="m"><span>직입 기동 전류 (참고, 6~7배)</span><em>${fmt(I*6)}~${fmt(I*7)}<small>A</small></em></div>`:''}
   <div class="m"><span>차단기 · 전선 단순 비교</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
@@ -1225,7 +1256,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 })();
 </script>
 
-<script src="/lib/saema-app.js?v=3" defer></script>
+<script src="/lib/saema-app.js?v=4" defer></script>
 <script src="/lib/study.js?v=1" defer></script>
 <script>/* 공식과 용어: 전기기사 과목별 공식 추가분 + 판정 근거 표 (study.js가 읽어 감, 서버 전송 없음) */
 /* SAEMA-I 추가 모듈: 전기기사 5과목별 전기 공식 30개 · 판정 근거 (팀 "전기 공식 도우미"에서 옮김)
