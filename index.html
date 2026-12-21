@@ -578,8 +578,8 @@ function tUpdate(){
 
 tcs.forEach(c=>c.onchange=tUpdate);
 $('terms').onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=$('x-'+b.dataset.more),open=p.hidden;p.hidden=!open;b.textContent=open?'접기':'전문 보기';b.setAttribute('aria-expanded',open)};
-function homeArt(){const a=document.querySelector('#home .welcome-art');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=7').then(m=>{const q=new URLSearchParams(location.search);return m.mountHero(a,{base:q.get('base')||'none',orbit:q.get('orbit')||'trail'})}).then(()=>{if(a.querySelector('.hero3d'))a.classList.add('has3d')}).catch(()=>{})}
-function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=7').then(m=>{const q=new URLSearchParams(location.search);m.mountHero(a,{base:q.get('base')||'none',orbit:q.get('orbit')||'trail'})}).catch(()=>{})}
+function homeArt(){const a=document.querySelector('#home .welcome-art');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=8').then(m=>{const q=new URLSearchParams(location.search);return m.mountHero(a,{base:q.get('base')||'none',orbit:q.get('orbit')||'trail',zoom:1.6})}).then(()=>{if(a.querySelector('.hero3d'))a.classList.add('has3d')}).catch(()=>{})}
+function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=8').then(m=>{const q=new URLSearchParams(location.search);m.mountHero(a,{base:q.get('base')||'none',orbit:q.get('orbit')||'trail'})}).catch(()=>{})}
 function showGate(pre){gateArt();
   tcs.forEach(c=>c.checked=!!pre&&c.dataset.req==='true');
   tUpdate();$('gate').hidden=false;lock(true);$('gate').scrollTop=0;tcs[0].focus({preventScroll:true});
