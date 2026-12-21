@@ -233,6 +233,13 @@ main select:focus,main input[type=text]:focus,main input[type=number]:focus,main
 
 main .primary-link,main .secondary-link,main .law-more,main .law-open,main .law-link,main .chip,main .seg button{min-height:40px!important;height:40px!important;padding-top:0!important;padding-bottom:0!important;position:relative;display:inline-flex;align-items:center;margin-top:8px;margin-bottom:8px}
 main .primary-link::after,main .secondary-link::after,main .law-more::after,main .law-open::after,main .law-link::after,main .chip::after,main .seg button::after{content:'';position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+
+/* 설비 사양 찾기: 카드형 목록 */
+#lChips .hub-cat:first-child h3{margin-top:6px}
+#lChips .lk-card{width:100%;text-align:left;font:inherit;cursor:pointer;padding:16px 18px;min-height:96px;margin:0}
+#lChips .lk-card b{font-size:16px;color:#25313d;margin:6px 0 4px}#lChips .lk-card p{font-size:13px}
+#lChips .lk-card[aria-pressed=true]{border-color:#d98a55;background:#fffaf5;box-shadow:0 0 0 2px #f6dcc7}
+#lRes .meter{margin-top:18px!important}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -492,7 +499,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <p class="lead">공장·플랜트에서 자주 쓰는 전동기, 펌프, 송풍기, 컨베이어 등을 고르면 예상 전류, 기동 전류, 단순 비교 결과를 보여 주고 전력 계산기로 넘겨줍니다. 값은 일반적인 예시이므로 설비 명판과 제조사 자료로 확인하세요.</p>
 <div class="card">
 <div class="row"><div class="f"><label for="lQ">설비 이름 검색</label><input id="lQ" type="search" placeholder="예: 전동기, 펌프, 컨베이어"></div></div>
-<div class="chips" id="lChips"></div>
+<div class="lk-list" id="lChips"></div>
 <div id="lRes"></div>
 </div></section>
 
@@ -643,7 +650,9 @@ renderSafety();
 
 /* 설비 사양 찾기 (이름, 정격출력W, 전압, 상, 역률, 효율, 종류 m=전동기 r=저항 e=기타) */
 const P=[['3상 유도전동기 2.2kW',2200,380,3,0.82,0.87,'m'],['3상 유도전동기 5.5kW',5500,380,3,0.84,0.89,'m'],['3상 유도전동기 11kW',11000,380,3,0.85,0.91,'m'],['3상 유도전동기 22kW',22000,380,3,0.86,0.925,'m'],['3상 유도전동기 37kW',37000,380,3,0.86,0.93,'m'],['3상 유도전동기 55kW',55000,380,3,0.87,0.94,'m'],['원심 펌프 15kW',15000,380,3,0.86,0.915,'m'],['배기 송풍기 18.5kW',18500,380,3,0.86,0.92,'m'],['벨트 컨베이어 7.5kW',7500,380,3,0.84,0.9,'m'],['공기압축기 37kW',37000,380,3,0.86,0.93,'m'],['냉각탑 팬 7.5kW',7500,380,3,0.84,0.9,'m'],['천장 크레인 권상 15kW',15000,380,3,0.8,0.88,'m'],['인버터 구동 전동기 30kW',30000,380,3,0.95,0.93,'m'],['공정용 전기 히터 30kW',30000,380,3,1,1,'r'],['아크 용접기 (정격입력 15kW)',15000,380,3,0.7,1,'e'],['제어반 전원 (PLC·계장) 2kW',2000,220,1,0.9,1,'e'],['UPS 10kVA (출력 9kW)',9000,380,3,0.9,0.93,'e'],['공장 LED 투광등 30개 (4.5kW)',4500,220,1,0.95,1,'e']];
-$('lChips').innerHTML=P.map((p,i)=>`<button class="chip" data-i="${i}">${p[0]}</button>`).join('');
+const LCAT=[['전동기',[0,1,2,3,4,5]],['펌프 · 송풍 · 반송',[6,7,8,9,10,11,12]],['열 · 용접 · 전원 · 조명',[13,14,15,16,17]]];
+const lCur=p=>{const k=p[3]==3?Math.sqrt(3):1;return p[1]/p[5]/(k*p[2]*p[4])};
+$('lChips').innerHTML=LCAT.map(([t,ix])=>`<div class="hub-cat"><h3>${t}</h3><div class="hub-grid">${ix.map(i=>{const p=P[i],I=lCur(p);return `<button type="button" class="hub-card lk-card" data-i="${i}" aria-pressed="false"><span class="hub-code">${p[3]==3?'삼상':'단상'} ${p[2]}V · ${fmt(p[1]/1000)}kW</span><b>${p[0]}</b><p>예상 전류 약 ${fmt(I)}A${p[6]==='m'?` · 직입 기동 ${fmt(I*6)}~${fmt(I*7)}A`:''}</p><span class="quick-arrow">↗</span></button>`}).join('')}</div></div>`).join('');
 function showP(i){
   const p=P[i],k=p[3]==3?Math.sqrt(3):1,inW=p[1]/p[5],I=inW/(k*p[2]*p[4]),r=pick(I),mot=p[6]==='m';
   $('lRes').innerHTML=`<div class="meter" style="margin-top:8px"><h3>${p[0]}</h3>
@@ -657,8 +666,8 @@ function showP(i){
   <div class="btns"><button class="btn" id="lA" style="background:var(--amber);border-color:var(--amber);color:#0f1b26">전력 계산기로</button></div></div>`;
   $('lA').onclick=()=>{phase=p[3];document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==phase));$('pW').value=Math.round(p[1]/p[5]);$('pU').value=1;$('pV').value=p[2];$('pI').value=$('pR').value='';$('pF').value=p[4];$('pGo').click();jump('power')};
 }
-$('lChips').onclick=e=>{const b=e.target.closest('button');if(b)showP(b.dataset.i)};
-$('lQ').oninput=e=>{const q=e.target.value.trim();const i=P.findIndex(p=>q&&p[0].includes(q));if(i>=0)showP(i);else if(q)$('lRes').innerHTML='<p class="hint">일치하는 제품이 없습니다. 칩에서 선택하거나 다른 이름으로 검색하세요.</p>';else $('lRes').innerHTML=''};
+$('lChips').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;document.querySelectorAll('#lChips .lk-card').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));showP(b.dataset.i);$('lRes').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('lQ').oninput=e=>{const q=e.target.value.trim();const i=P.findIndex(p=>q&&p[0].includes(q));if(i>=0)showP(i);else if(q)$('lRes').innerHTML='<p class="hint">일치하는 제품이 없습니다. 위 목록에서 선택하거나 다른 이름으로 검색하세요.</p>';else $('lRes').innerHTML=''};
 /* 약관 동의 */
 const TVER='v1.4',CKEY='voltmate-consent-v1';
 const TERMS=[
