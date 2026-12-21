@@ -567,7 +567,7 @@ function tUpdate(){
 
 tcs.forEach(c=>c.onchange=tUpdate);
 $('terms').onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=$('x-'+b.dataset.more),open=p.hidden;p.hidden=!open;b.textContent=open?'접기':'전문 보기';b.setAttribute('aria-expanded',open)};
-function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=6').then(m=>m.mountHero(a,{base:new URLSearchParams(location.search).get('base')||'glass'})).catch(()=>{})}
+function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=7').then(m=>{const q=new URLSearchParams(location.search);m.mountHero(a,{base:q.get('base')||'none',orbit:q.get('orbit')||'both'})}).catch(()=>{})}
 function showGate(pre){gateArt();
   tcs.forEach(c=>c.checked=!!pre&&c.dataset.req==='true');
   tUpdate();$('gate').hidden=false;lock(true);$('gate').scrollTop=0;tcs[0].focus({preventScroll:true});
