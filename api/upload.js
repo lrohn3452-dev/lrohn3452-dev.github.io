@@ -2,7 +2,7 @@
 import { handleUpload } from '@vercel/blob/client';
 import { ownerOf, ASSET_RE, sameSite } from './_owner.js';
 
-const TYPES = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf'];
+const TYPES = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf', 'application/octet-stream']; // octet-stream: DWG·DXF 도면 원본
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

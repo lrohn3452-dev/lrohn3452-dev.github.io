@@ -21,7 +21,7 @@ async function readDoc(id) {
 const publicDoc = d => { if (!d) return null; const { owner, ...rest } = d; return rest; };
 
 function assetsOf(d) {
-  return [...(d.pages || []).map(p => p && p.asset), d.orig && d.orig.asset].filter(a => typeof a === 'string' && ASSET_RE.test(a));
+  return [...(d.pages || []).map(p => p && p.asset), d.orig && d.orig.asset, d.cad && d.cad.asset].filter(a => typeof a === 'string' && ASSET_RE.test(a));
 }
 
 async function readBody(req) {
