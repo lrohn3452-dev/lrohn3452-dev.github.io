@@ -214,6 +214,15 @@ footer .crec button{color:#a85f33}footer .crec button::before{background:#fdeee2
 .log-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}.log-head h3{margin:2px 0}.log-head h3 span{font-size:13px;color:#a85f33;margin-left:4px}.log-btns{display:flex;gap:8px;flex-wrap:wrap}
 .log-wrap{overflow-x:auto}.log-table{width:100%;border-collapse:collapse;font-size:12.5px}.log-table th,.log-table td{border-bottom:1px solid #f0e8e1;padding:8px;text-align:left;vertical-align:top}.log-table th{font-size:12px;color:#6b7782}.log-table input[type=checkbox]{width:22px;height:22px}.log-t{white-space:nowrap;color:#6b7782}.log-r{color:#9a4b1f}
 
+
+/* 2026-12-21 UI 다듬기 */
+.nav-icon svg{display:block;margin:0 auto;width:18px;height:18px}.law-mark svg{width:20px;height:20px}
+.rep-bar .btn.dl{background:#fff;color:#25313d;border-color:#dfe4e8;font-weight:600;display:inline-flex;align-items:center;gap:8px}.rep-bar .btn.dl:hover{border-color:#d6a789}.rep-bar .btn.dl .dl-ico{color:#c67d51;flex:none}
+.rep-bar #repClear{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.rep-act{min-width:240px}.rep-act-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}.rep-act-row .small-button{width:100%;padding:8px 6px;font-size:12px}
+footer .crec button::before{background:#fffcf9;border-color:#f3e2d4}footer .crec button:hover::before{background:#fdf3ea}
+footer .crec{margin-top:-14px}
+.home-view .law-strip+.home-bottom{margin-top:12px}.home-view .info-panel b{font-size:13px;font-weight:800;color:#25313d}.home-view .info-panel p{font-size:12px;font-weight:600;color:#5d6a76}.home-view .info-panel>a{font-weight:700}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -251,7 +260,7 @@ footer .crec button{color:#a85f33}footer .crec button::before{background:#fdeee2
 </div></div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark"><img src="img/bolt.png" alt="" width="34" height="34"></span><div><strong>SAEMA-I</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">✦</span> AI 도면 분석 <span class="new-badge">AI</span></a><a href="#reports"><span class="nav-icon">▤</span> 계산 기록 · 보고서</a><p class="nav-label">전기 계산</p><a href="#calcs"><span class="nav-icon">▦</span> 계산기 모음</a><p class="nav-label">전기 기술자료</p><a href="#law"><span class="nav-icon">§</span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">✦</span> AI 도면 분석 <span class="new-badge">AI</span></a><a href="#reports"><span class="nav-icon">▤</span> 계산 기록 · 보고서</a><p class="nav-label">전기 계산</p><a href="#calcs"><span class="nav-icon">▦</span> 계산기 모음</a><p class="nav-label">전기 기술자료</p><a href="#law"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -261,11 +270,11 @@ footer .crec button{color:#a85f33}footer .crec button::before{background:#fdeee2
 <section id="home" class="view home-view">
   <div class="eyebrow"><span class="tiny-spark">✦</span> SAEMA-I WORKSPACE</div>
   <div class="welcome"><div><h1>전기 작업의 시작을<br><span>조금 더 명확하게.</span></h1><p>흩어진 계산과 점검을 한곳에서.<br>필요한 도구를 선택해 바로 시작해 보세요.</p><div class="welcome-actions"><a class="primary-link" href="#drawing">도면 분석 시작하기 <span>↗</span></a><a class="secondary-link" href="#power">계산 도구 살펴보기 <span>→</span></a></div></div><div class="welcome-art" aria-hidden="true"><img src="img/bolt.png" alt="" width="512" height="512"></div></div>
-  <div class="law-strip" id="lawHome"><div class="law-strip-head"><span class="law-mark">§</span><div><b>이 프로그램이 따르는 법령·기준</b><small id="lawHomeAt">법제처 국가법령정보센터에서 현행 개정본을 확인하는 중…</small></div><a class="law-more" href="#law">적용 법령·기준 자세히 보기 →</a></div><div class="law-items" id="lawHomeItems"></div></div>
+  <div class="law-strip" id="lawHome"><div class="law-strip-head"><span class="law-mark"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span><div><b>이 프로그램이 따르는 법령·기준</b><small id="lawHomeAt">법제처 국가법령정보센터에서 현행 개정본을 확인하는 중…</small></div><a class="law-more" href="#law">적용 법령·기준 자세히 보기 →</a></div><div class="law-items" id="lawHomeItems"></div></div>
+  <div class="home-bottom"><div class="info-panel"><span class="info-icon">i</span><div><b>안전을 위한 안내</b><p>모든 결과는 사전 검토용입니다. 실제 설계·시공과 안전 판단은 현장 조건, 최신 KEC 및 제조사 자료를 확인한 유자격 전문가가 수행해야 합니다.</p></div><a href="#safety">안전 점검 보기 →</a></div></div>
   <div class="section-heading"><div><p class="overline">QUICK START</p><h2>도면부터 기록까지</h2><p>필요한 작업을 선택해 바로 시작하세요.</p></div></div>
   <div class="quick-grid"><a class="quick-card" href="#drawing"><span class="quick-icon peach">▧</span><span class="quick-arrow">↗</span><b>AI 도면 분석</b><p>도면을 올리면 부하·차단기·전선을<br>AI가 검토해 한눈에 보여 줘요.</p><span class="quick-tag">PDF · 이미지</span></a><a class="quick-card" href="#power"><span class="quick-icon blue">ϟ</span><span class="quick-arrow">↗</span><b>전력 · 전류 계산</b><p>전압과 전력 등 알고 있는 값으로<br>필요한 수치를 계산해요.</p><span class="quick-tag">단상 · 삼상</span></a><a class="quick-card" href="#wire"><span class="quick-icon green">⌁</span><span class="quick-arrow">↗</span><b>전선 · 차단기</b><p>부하 전류와 참고 규격을 살펴보고<br>확인해야 할 조건을 알아봐요.</p><span class="quick-tag">규격 참고</span></a><a class="quick-card" href="#safety"><span class="quick-icon purple">✓</span><span class="quick-arrow">↗</span><b>안전 점검</b><p>작업 전부터 마무리까지<br>기본 점검 항목을 확인해요.</p><span class="quick-tag">체크리스트</span></a><a class="quick-card" href="#reports"><span class="quick-icon record">≡</span><span class="quick-arrow">↗</span><b>계산 기록 · 보고서</b><p>저장된 계산과 도면 분석을<br>보고서(PDF)·엑셀로 내보내요.</p><span class="quick-tag">PDF · CSV</span></a></div>  <div class="home-tools"><div class="card home-search"><p class="overline">SEARCH</p><h3>통합 검색</h3><p class="hint">계산기 이름, 기준 번호, 설비 이름으로 찾아보세요.</p><input id="hq" type="search" placeholder="예: 역률, 단락전류, 전압강하, KEC 232" aria-label="통합 검색" autocomplete="off"><ul id="hqList" class="hq-list" hidden></ul></div><div class="card home-recent"><div class="hr-head"><div><p class="overline">RECENT</p><h3>최근 계산</h3></div><a class="law-link" href="#reports">전체 기록 →</a></div><ul id="homeRecent" class="rc-list"></ul></div></div>
 
-  <div class="home-bottom"><div class="info-panel"><span class="info-icon">i</span><div><b>안전을 위한 안내</b><p>모든 결과는 사전 검토용입니다. 실제 설계·시공과 안전 판단은 현장 조건, 최신 KEC 및 제조사 자료를 확인한 유자격 전문가가 수행해야 합니다.</p></div><a href="#safety">안전 점검 보기 →</a></div></div>
 </section>
 <section id="drawing" class="view drawing-view" hidden><div class="page-head"><div><h2>AI 전기 도면 분석</h2><p class="lead">도면 하나를 올리면 AI 분석 요약, 2D·3D 도면, 전력 계산, 텍스트 분석, 위치·QR 등록까지 이 화면에서 이어서 <span class="lead-ending">할 수 있어요.</span></p></div></div>
 <div class="analysis-intro"><span class="info-icon">i</span><div><b>분석하기 전에 알아두세요</b><p>도면의 선과 글자를 읽고 단순 패턴 검색을 사용합니다. 전력 계산은 도면에 적힌 값으로 한 참고용 계산이고, 회로 연결과 최종 안전 여부는 판정하지 않습니다. OCR 결과는 원본과 대조해 주시기 바랍니다.</p></div></div>
@@ -455,7 +464,7 @@ footer .crec button{color:#a85f33}footer .crec button::before{background:#fdeee2
 <div class="basis" id="basis-load" hidden></div><div class="calc-log" data-sec="load" hidden></div></section>
 <section id="reports"><p class="calc-code">REPORT</p><h2>계산 기록 · 보고서</h2>
 <p class="lead">계산기와 도면 분석에서 만든 기록이 여기에 쌓여요. 현장·설비 이름을 붙이고 검토 상태를 바꾸고, 보고서(PDF)·엑셀(CSV)로 내보낼 수 있어요. 기록은 이 브라우저에 저장돼요.</p>
-<div class="rep-bar"><b>저장된 기록 <span id="repCount"></span></b><div class="btns"><button class="btn" id="repPdfAll">전체 PDF</button><button class="btn ghost" id="repDocAll">전체 워드</button><button class="btn ghost" id="repCsvAll">전체 엑셀(CSV)</button><button class="btn ghost" id="repClear">기록 모두 지우기</button></div></div>
+<div class="rep-bar"><b>저장된 기록 <span id="repCount"></span></b><div class="btns"><button class="btn ghost dl" id="repPdfAll">전체 PDF <svg class="dl-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg></button><button class="btn ghost dl" id="repDocAll">전체 워드 <svg class="dl-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg></button><button class="btn ghost dl" id="repCsvAll">전체 엑셀(CSV) <svg class="dl-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg></button><button class="btn" id="repClear">기록 모두 지우기</button></div></div>
 <div id="repList"></div></section>
 
 
@@ -1181,6 +1190,6 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 })();
 </script>
 
-<script src="/lib/saema-app.js?v=2" defer></script>
+<script src="/lib/saema-app.js?v=3" defer></script>
 </body>
 </html>
