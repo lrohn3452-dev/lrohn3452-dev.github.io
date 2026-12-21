@@ -33,7 +33,7 @@ export default async function handler(req, res) {
 
   const input = {
     file: String(body.file || '').slice(0, 120),
-    text: String(body.text || '').slice(0, 14000),
+    text: String(body.text || '').slice(0, 8000),
     engine: slim(body.data),
     local: body.local || null,
   };
@@ -65,13 +65,13 @@ function pickProvider() {
   if (env.GEMINI_API_KEY) {
     const model = m || 'gemini-3.5-flash';
     return { model, call: u => post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {},
-      { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: u }] }], generationConfig: { responseMimeType: 'application/json' } }).then(j => (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('')) };
+      { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: u }] }], generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } } }).then(j => (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('')) };
   }
   return null;
 }
 
 async function post(url, headers, payload) {
-  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(payload), signal: AbortSignal.timeout(50000) });
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(payload), signal: AbortSignal.timeout(55000) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error('AI 서버 오류 ' + r.status + (j.error?.message ? ': ' + j.error.message : ''));
   return j;
@@ -79,8 +79,10 @@ async function post(url, headers, payload) {
 
 function slim(d) {
   if (!d || typeof d !== 'object') return null;
-  const rows = Array.isArray(d.rows) ? d.rows.slice(0, 120) : [];
-  return { kw: d.kw, x: d.x, op: d.op, env: d.env, decl: d.decl || null, tr: d.tr || null, pages: d.pages || null, rows };
+  const K = ['name', 'kind', 'kw', 'amp', 'Pin', 'I', 'In', 'A', 'vd', 'vdLim', 'src', 'state', 'page', 'start', 'L'];
+  const rows = (Array.isArray(d.rows) ? d.rows.slice(0, 80) : []).map(r => Object.fromEntries(K.filter(k => r[k] != null && r[k] !== '').map(k => [k, r[k]])));
+  const x = d.x || {};
+  return { kw: d.kw, x: { d: x.d, pf: x.pf, m: x.m, need: x.need, std: x.std }, op: d.op, decl: d.decl || null, tr: d.tr || null, pages: d.pages || null, rows };
 }
 
 function parseJson(s) {
