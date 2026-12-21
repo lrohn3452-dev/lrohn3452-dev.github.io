@@ -4,9 +4,6 @@
   ],
   "functions": {
     "api/*.js": {
-      "maxDuration": 20
-    },
-    "api/ai.js": {
       "maxDuration": 60
     }
   },
