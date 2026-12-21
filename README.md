@@ -1,4 +1,4 @@
-# VoltMate 배포 안내 (GitHub + Vercel)
+# SAEMA-I 배포 안내 (GitHub + Vercel)
 
 ## 폴더 구성
 ```
@@ -13,13 +13,13 @@ lib/ geo/ lang/ core/   지도·PDF·OCR에 쓰는 파일 (그대로 두세요)
 ```
 
 ## 1. GitHub에 올리기
-1. github.com에서 New repository로 저장소를 만듭니다 (예: voltmate).
+1. github.com에서 New repository로 저장소를 만듭니다 (예: saema-i).
 2. "uploading an existing file"을 누르고, 이 폴더 안의 파일과 폴더를 전부 끌어다 놓습니다.
 3. Commit changes를 누릅니다. api, lib, geo, lang, core 폴더가 그대로 올라갔는지 확인하세요.
 
 ## 2. Vercel로 배포
 1. vercel.com에 GitHub 계정으로 로그인합니다.
-2. Add New → Project에서 voltmate 저장소를 Import하고 Deploy를 누릅니다.
+2. Add New → Project에서 saema-i 저장소를 Import하고 Deploy를 누릅니다.
 3. 배포가 끝나면 `https://프로젝트이름.vercel.app` 주소가 나옵니다. 이 주소를 복사해 두세요.
 
 ## 3. 주소정보누리집 승인키 받기
@@ -41,7 +41,7 @@ Vercel 프로젝트 → Settings → Environment Variables
 
 ## 알아둘 점
 - 승인키는 서버(환경변수)에만 있고 화면 코드에는 들어가지 않습니다.
-- QR 공유: 도면 이미지와 공유 정보는 Vercel Blob 저장소(voltmate-blob, 서울)에 저장됩니다. 서버 함수 api/share.js, api/upload.js가 처리하며, 목록·수정·삭제는 QR을 만든 브라우저(기기)에서만 됩니다. 브라우저 데이터를 지우면 목록에서는 사라지지만 이미 만든 QR은 계속 열립니다.
+- QR 공유: 도면 이미지와 공유 정보는 Vercel Blob 저장소(서울)에 저장됩니다. 서버 함수 api/share.js, api/upload.js가 처리하며, 목록·수정·삭제는 QR을 만든 브라우저(기기)에서만 됩니다. 브라우저 데이터를 지우면 목록에서는 사라지지만 이미 만든 QR은 계속 열립니다.
 - Vercel 무료(Hobby) 플랜은 개인·비상업용입니다.
 
 ## CAD 3D 보기 (DWG·DXF)
