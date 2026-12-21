@@ -2,7 +2,7 @@
 // - LAW_OC 환경변수가 있으면 국가법령정보 공동활용 Open API(행정규칙 목록)를 먼저 씁니다.
 //   (이 API는 호출 서버의 IP·도메인 등록이 필요합니다)
 // - 없거나 실패하면 국가법령정보센터 공개 페이지의 [시행 …] [공고 제…호] 머리말을 읽습니다.
-// - 결과는 Vercel CDN에 12시간 캐시되어 법제처 서버에는 하루 몇 번만 요청합니다.
+// - 결과는 Vercel CDN에 10분 캐시합니다. ?fresh= 를 붙이면 캐시 없이 바로 법제처에서 읽습니다.
 
 const RULES = [
   { key: 'kec', name: '한국전기설비규정', admRulId: 62165 },
@@ -67,6 +67,6 @@ export default async function handler(req, res) {
     return { key: rule.key, name: rule.name, url: PAGE(rule.admRulId), ...(info || { error: '불러오지 못했습니다.' }) };
   }));
   const ok = items.some(x => x.number);
-  res.setHeader('Cache-Control', ok ? 'public, s-maxage=43200, stale-while-revalidate=86400' : 'no-store');
+  res.setHeader('Cache-Control', ok && !req.query.fresh ? 'public, s-maxage=600, stale-while-revalidate=3600' : 'no-store');
   return res.status(ok ? 200 : 502).json({ source: '법제처 국가법령정보센터 (www.law.go.kr)', checkedAt: new Date().toISOString(), items });
 }
