@@ -326,6 +326,14 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 #gate .login input:focus,#gate .login input:focus-visible{outline:none;border-color:#d6a789;box-shadow:inset 0 0 0 1px #d6a789}
 #gate .login .go{margin-top:24px}
 #gate #lgMsg{color:#b5473e;min-height:1.4em}
+
+/* 공식과 용어: 공식 표 가독성 (이름 형광펜·굵게, 식 간격, 기호 설명) */
+#ref .fm td{vertical-align:middle;padding-top:14px;padding-bottom:14px}
+#ref .fm .fm-name{font-size:17px;font-weight:800;color:#25313d;padding:0 4px;background:linear-gradient(transparent 52%,#fce3cd 52%,#fce3cd 90%,transparent 90%)}
+#ref .fm .fm-eq{font-size:17px;font-weight:600;letter-spacing:.06em;word-spacing:.2em;white-space:nowrap;color:#25313d}
+#ref .fm .fm-sym{font-size:12.5px;color:#6f7a85;line-height:1.7}
+#ref .fm .fm-sym span{display:inline-block;margin:0 14px 2px 0;white-space:nowrap}
+#ref .fm .fm-sym b{color:#c7743f;font-weight:800;margin-right:2px}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -608,11 +616,11 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 <p class="lead">현장에서 자주 쓰는 계산식과 기본 용어입니다.</p>
 <div id="studyBox"></div>
 <div class="card scroll"><table class="fm"><tbody>
-<tr><td>옴의 법칙</td><td>V = I × R</td></tr>
-<tr><td>단상 전력</td><td>P = V × I × cosθ</td></tr>
-<tr><td>3상 전력</td><td>P = √3 × V × I × cosθ</td></tr>
-<tr><td>전력량</td><td>kWh = kW × 사용시간(h)</td></tr>
-<tr><td>피상전력</td><td>S(VA) = V × I (3상은 √3 × V × I)</td></tr>
+<tr><td><span class="fm-name">옴의 법칙</span></td><td class="fm-eq">V = I × R</td><td class="fm-sym"><span><b>V</b> 전압 (V, 볼트)</span><span><b>I</b> 전류 (A, 암페어)</span><span><b>R</b> 저항 (Ω, 옴)</span></td></tr>
+<tr><td><span class="fm-name">단상 전력</span></td><td class="fm-eq">P = V × I × cosθ</td><td class="fm-sym"><span><b>P</b> 유효전력 (W, 와트)</span><span><b>V</b> 전압 (V)</span><span><b>I</b> 전류 (A)</span><span><b>cosθ</b> 역률 (0~1)</span></td></tr>
+<tr><td><span class="fm-name">3상 전력</span></td><td class="fm-eq">P = √3 × V × I × cosθ</td><td class="fm-sym"><span><b>P</b> 유효전력 (W)</span><span><b>V</b> 선간전압 (V)</span><span><b>I</b> 선전류 (A)</span><span><b>√3</b> 약 1.732</span><span><b>cosθ</b> 역률</span></td></tr>
+<tr><td><span class="fm-name">전력량</span></td><td class="fm-eq">kWh = kW × 사용시간(h)</td><td class="fm-sym"><span><b>kWh</b> 전력량 (킬로와트시)</span><span><b>kW</b> 전력 (킬로와트)</span><span><b>h</b> 사용 시간 (시간)</span></td></tr>
+<tr><td><span class="fm-name">피상전력</span></td><td class="fm-eq">S(VA) = V × I (3상은 √3 × V × I)</td><td class="fm-sym"><span><b>S</b> 피상전력 (VA, 볼트암페어)</span><span><b>V</b> 전압 (V)</span><span><b>I</b> 전류 (A)</span></td></tr>
 </tbody></table></div>
 <details style="margin-top:16px"><summary>초보자를 위한 전기 용어 (수도관 비유)</summary><div class="terms">
 <p><b>전압 (V)</b>전기를 밀어주는 힘, 수압에 해당합니다. 가정은 220V, 공장 동력은 주로 380V입니다.</p>
