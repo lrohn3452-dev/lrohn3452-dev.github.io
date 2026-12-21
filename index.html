@@ -168,7 +168,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 .kec-now{font-size:11px;color:#7d8893;line-height:1.7;margin-top:6px}.kec-now a,.kec-home a{color:inherit;text-decoration:underline}.kec-warn{color:#b0662a;font-weight:600}.kec-home{font-size:11.5px!important;color:#7d8893!important;margin-top:6px!important}
 
 .kec-re{font:inherit;font-size:11px;margin-left:4px;padding:1px 8px;border:1px solid #cfd6dc;border-radius:999px;background:#fff;color:#4b5864;cursor:pointer}
-#gate .go{margin-top:20px}.welcome-art .hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}.welcome-art.hero-on .art-box{display:none}.welcome-art.hero-on{opacity:1;right:2%;width:40%}@media(max-width:760px){.welcome{flex-direction:column}.welcome-art.hero-on{display:block;position:relative;right:auto;top:auto;width:100%;height:200px;order:-1;margin:-10px 0 4px}}.plan-card{margin-bottom:18px}#cadRoot .overline{display:none}#cadRoot .card{box-shadow:none}.plan-card #cadRoot .cad-warn{margin-top:4px}.upload-card{margin-bottom:18px}.sh-block{margin-bottom:18px}
+#gate .go{margin-top:20px}#gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;background:#fff}#gate[hidden]{display:none}.gart{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#fff6ee 0%,#f8e7d8 55%,#efd7c3 100%)}.gart .hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}.gart-brand{position:absolute;left:32px;top:28px;z-index:1;display:grid;gap:2px}.gart-brand b{font-size:18px;color:#263341;letter-spacing:-.02em}.gart-brand span{font-size:12px;color:#9a8574}.gart-foot{position:absolute;left:32px;bottom:26px;z-index:1;font-size:11px;letter-spacing:.14em;color:#b99a83;font-weight:700}.gmain{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;background:#f7f8fa}.gmain .gtop{background:transparent;border-bottom:0;padding:0}.gmain .gtop .wrap{max-width:680px;margin:0 auto;padding:0 20px}@media(max-width:860px){#gate{grid-template-columns:1fr}.gart{position:relative;height:250px}.gmain{min-height:0;justify-content:flex-start;padding-top:22px}.gart-brand{left:20px;top:18px}.gart-foot{display:none}}.plan-card{margin-bottom:18px}#cadRoot .overline{display:none}#cadRoot .card{box-shadow:none}.plan-card #cadRoot .cad-warn{margin-top:4px}.upload-card{margin-bottom:18px}.sh-block{margin-bottom:18px}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -195,13 +195,15 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+<div class="gart" aria-hidden="true"><div class="gart-brand"><b>SAEMA-I</b><span>전기 작업 도우미</span></div><div class="gart-foot">ELECTRICAL WORKSPACE</div></div>
+<div class="gmain">
 <div class="gtop"><div class="wrap" style="max-width:720px"><h2 id="gtitle">SAEMA-I 이용 동의</h2><p>사용하기 전에 아래 내용을 확인하고 동의해 주세요.</p></div></div>
 <div class="gbody">
 <div id="terms"></div>
 <button type="button" class="go" id="consentGo" disabled>시작하기</button>
 <p class="ghint" id="tHint"></p>
 <p class="ghint">약관 <span id="tVer"></span> · 회원가입 없음 · 계산과 도면 처리는 브라우저에서 이루어지며, QR 공유를 고른 도면만 저장됩니다</p>
-</div></div>
+</div></div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark">ϟ</span><div><strong>SAEMA-I</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
   <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
@@ -546,7 +548,8 @@ function tUpdate(){
 
 tcs.forEach(c=>c.onchange=tUpdate);
 $('terms').onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=$('x-'+b.dataset.more),open=p.hidden;p.hidden=!open;b.textContent=open?'접기':'전문 보기';b.setAttribute('aria-expanded',open)};
-function showGate(pre){
+function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=1').then(m=>m.mountHero(a)).catch(()=>{})}
+function showGate(pre){gateArt();
   tcs.forEach(c=>c.checked=!!pre&&c.dataset.req==='true');
   tUpdate();$('gate').hidden=false;lock(true);$('gate').scrollTop=0;tcs[0].focus({preventScroll:true});
 }
@@ -563,7 +566,6 @@ cInfo();
 const isViewer=()=>/^#d-/.test(location.hash);
 if(consent&&consent.version===TVER)hideGate();else{consent=null;if(isViewer())hideGate();else showGate(null)}
 window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hidden)showGate(null)});
-(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{const a=document.querySelector('.welcome-art');if(a)import('/lib/hero3d.js?v=2').then(m=>m.mountHero(a)).catch(()=>{})});
 
 /* Avoid showing stale calculations after changing input. */
 (function(){
