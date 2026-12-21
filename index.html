@@ -248,6 +248,11 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 #safety #sf button[aria-pressed=true]{background:#d58b5e;color:#fff;font-weight:700}
 #safety .grp{font-size:19px;font-weight:800;color:#b9672f;margin:30px 0 4px;padding-bottom:8px;border-bottom:3px solid #f6d6bd}
 #safety .grp:first-child{margin-top:10px}
+
+/* QR 공유: 주변 전기업체 찾기 */
+.biz-box{margin-top:14px;border:1px solid #f0d9c6;background:#fffaf5;border-radius:12px;padding:14px 16px}.biz-box>b{font-size:15px}.biz-box>p{margin:4px 0 8px;font-size:12.5px;color:#6b7782}
+.biz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #f3e2d4}.biz-row span{flex:1;min-width:140px;font-weight:700;font-size:14px}.biz-row small{font-weight:500;color:#8b949c}
+.biz-note{font-size:11.5px!important;color:#98a2ab!important;margin:8px 0 0!important}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -529,6 +534,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 </section>
 <section id="ref"><h2>공식과 용어</h2>
 <p class="lead">현장에서 자주 쓰는 계산식과 기본 용어입니다.</p>
+<div id="studyBox"></div>
 <div class="card scroll"><table class="fm"><tbody>
 <tr><td>옴의 법칙</td><td>V = I × R</td></tr>
 <tr><td>단상 전력</td><td>P = V × I × cosθ</td></tr>
@@ -871,6 +877,8 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
   return{map,show,setPlaces}}
  function docPoint(d){const l=d&&d.loc;if(!l||!l.prov)return null;if(l.lng!=null&&l.lat!=null&&isFinite(+l.lng)&&isFinite(+l.lat))return[+l.lng,+l.lat];const r=G.D[l.dong]||G.M[l.muni]||G.P[l.prov];return r?r.center:null}
  function placeName(loc){if(!loc||!loc.prov)return'';const p=G.P[loc.prov],m=G.M[loc.muni],d=G.D[loc.dong];return (p?p.name:'')+(m?' '+m.label:'')+(d?' '+d.name:loc.dongName?' '+loc.dongName:'')}
+ function bizLinks(L,name){const area=(String(name||'').replace(/\s*\([^)]*\)/g,'').trim())||[L.prov,L.muni].filter(Boolean).join(' '),e=encodeURIComponent,cats=[['시공업체','전기공사'],['보수업체','전기수리']];
+  return '<div class="biz-box"><b>주변 전기업체 찾기</b><p>'+esc(area||'도면 위치')+' 근처 업체를 지도 앱에서 찾아요. 업체 이름·전화·거리는 카카오맵·네이버지도에 등록된 정보예요.</p>'+cats.map(([t,k])=>{const qq=(area?area+' ':'')+k;return '<div class="biz-row"><span>'+t+' <small>('+k+')</small></span><a class="small-button" href="'+esc('https://map.kakao.com/link/search/'+e(qq))+'" target="_blank" rel="noopener">카카오맵 ↗</a><a class="small-button" href="'+esc('https://map.naver.com/p/search/'+e(qq))+'" target="_blank" rel="noopener">네이버지도 ↗</a></div>'}).join('')+'<p class="biz-note">검색어로 찾은 결과라 업종 분류가 실제와 다를 수 있어요. 계약 전 면허(전기공사업 등록)를 확인하세요.</p></div>'}
  function mapLinks(l){const name=(placeName(l)||'도면 위치').replace(/[,/]/g,' '),q=(l.addr||placeName(l)).replace(/\s*\([^)]*\)/g,'').trim()||placeName(l),ok=l.lat!=null&&l.lng!=null&&l.pinned,e=encodeURIComponent,out=[];
   out.push(['카카오맵에서 보기',ok?`https://map.kakao.com/link/map/${e(name)},${+l.lat},${+l.lng}`:`https://map.kakao.com/link/search/${e(q)}`]);
   if(ok)out.push(['카카오맵 길찾기',`https://map.kakao.com/link/to/${e(name)},${+l.lat},${+l.lng}`]);
@@ -1105,7 +1113,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
    if(d.cad&&safeId(d.cad.asset)){el('shCadCard').hidden=false;showCad(d.cad,id)}
    if(d.loc&&d.loc.prov){const L={prov:String(d.loc.prov),muni:String(d.loc.muni||''),dong:/^\d{7}$/.test(d.loc.dong||'')?d.loc.dong:'',lng:d.loc.lng==null?null:+d.loc.lng,lat:d.loc.lat==null?null:+d.loc.lat,pinned:!!d.loc.pinned,addr:String(d.loc.addr||'')};
     el('shLocCard').hidden=false;el('shLoc').textContent=d.loc.name||'';el('shAddr').textContent=L.addr||(L.pinned?`핀 좌표 ${L.lat.toFixed(5)}, ${L.lng.toFixed(5)}`:'');
-    try{await loadGeo()}catch(e){}el('shLinks').innerHTML=mapLinks({...L,dongName:''});
+    try{await loadGeo()}catch(e){}el('shLinks').innerHTML=mapLinks({...L,dongName:''});{let bz=el('shBiz');if(!bz){bz=document.createElement('div');bz.id='shBiz';el('shLinks').insertAdjacentElement('afterend',bz)}bz.innerHTML=bizLinks(L,d.loc.name)}
     await new Promise(r=>requestAnimationFrame(r));try{if(!viewMap)viewMap=await makeMap(el('viewMap'));if(openId===id)viewMap.show(L)}catch(e){el('viewMap').textContent='지도를 표시하지 못했습니다.'}}
   }catch(e){if(openId===id){el('shTitle').textContent='도면을 열지 못했어요';say(st,e&&e.message||'다시 시도해 주세요.',true);openId=null}}}
  window.addEventListener('hashchange',()=>{if(!/^#d-/.test(location.hash))openId=null});
@@ -1218,5 +1226,6 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 </script>
 
 <script src="/lib/saema-app.js?v=3" defer></script>
+<script src="/lib/study.js?v=1" defer></script>
 </body>
 </html>
