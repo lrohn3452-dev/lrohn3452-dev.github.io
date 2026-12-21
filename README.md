@@ -53,3 +53,8 @@ Vercel 프로젝트 → Settings → Environment Variables
 - api/law.js 가 법제처 국가법령정보센터에서 한국전기설비규정·전기설비기술기준의 현행 공고/고시 번호와 시행일을 읽어 옵니다 (12시간 캐시).
 - 계산값을 새 개정본 기준으로 점검했다면 index.html 의 KEC_REVIEWED 에 그 번호를 적으면 경고 문구가 사라집니다.
 - 선택: 국가법령정보 공동활용(open.law.go.kr) API 인증값을 환경변수 LAW_OC 로 넣으면 공식 API를 먼저 씁니다 (서버 IP·도메인 등록 필요).
+
+
+## AI 도면 분석 키
+
+Vercel 환경변수에 `GEMINI_API_KEY`(또는 `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`)를 넣으면 `/api/ai`가 켜집니다. 모델은 `AI_MODEL`로 바꿀 수 있어요. 키가 없으면 앱 계산 엔진 결과만 보여 줍니다.
