@@ -170,7 +170,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 .kec-re{font:inherit;font-size:11px;margin-left:4px;padding:1px 8px;border:1px solid #cfd6dc;border-radius:999px;background:#fff;color:#4b5864;cursor:pointer}
 #gate .go{margin-top:20px}#gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;background:#fff}#gate[hidden]{display:none}.gart{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#fff6ee 0%,#f8e7d8 55%,#efd7c3 100%)}.gart .hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}.gart-brand{position:absolute;left:32px;top:28px;z-index:1;display:grid;gap:2px}.gart-brand b{font-size:18px;color:#263341;letter-spacing:-.02em}.gart-brand span{font-size:12px;color:#9a8574}.gart-foot{position:absolute;left:32px;bottom:26px;z-index:1;font-size:11px;letter-spacing:.14em;color:#b99a83;font-weight:700}.gmain{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;background:#f7f8fa}.gmain .gtop{background:transparent;border-bottom:0;padding:0}.gmain .gtop .wrap{max-width:680px;margin:0 auto;padding:0 20px}@media(max-width:860px){#gate{grid-template-columns:1fr}.gart{position:relative;height:250px}.gmain{min-height:0;justify-content:flex-start;padding-top:22px}.gart-brand{left:20px;top:18px}.gart-foot{display:none}}.plan-card{margin-bottom:18px}#cadRoot .overline{display:none}#cadRoot .card{box-shadow:none}.plan-card #cadRoot .cad-warn{margin-top:4px}.upload-card{margin-bottom:18px}.sh-block{margin-bottom:18px}
 button,footer .crec button,.primary-link,.secondary-link,label.opt,label.cad-chk,.btn,.small-button,.chip,.seg button,nav a,select,input[type=search],input[type=text],input[type=number],summary{min-height:56px}
-.map3d .maplibregl-ctrl.maplibregl-ctrl-group button,.map3d .maplibregl-ctrl.maplibregl-ctrl-group button.dim-btn{width:56px;min-width:56px;height:56px}.pw-table input,.pw-table select{min-height:56px}
+.trow,#gate .more,.law-btn,.law-more,.law-link,.law-open{min-height:56px}#gate .more{display:inline-flex;align-items:center}.law-strip{margin-top:16px;background:#fff;border:1px solid #f0d9c6;border-radius:12px;padding:16px 20px}.law-strip-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.law-strip-head b{font-size:14px;color:#263341;display:block}.law-strip-head small{font-size:12px;color:#7d8893}.law-mark{width:36px;height:36px;border-radius:9px;background:#fcefe4;color:#c67d51;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}.law-more,.law-btn,.law-link,.law-open{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none}.law-more{margin-left:auto;color:#a8653a;background:#fcefe4}.law-btn{background:#fff;border:1px solid #dfe4e8;color:#3d4a56;font:inherit;font-size:13px;cursor:pointer}.law-link{padding:0;color:#2c62b8;text-decoration:underline;justify-content:flex-start}.law-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}.law-item{border:1px solid #e6eaee;border-radius:10px;padding:12px 14px;display:grid;gap:4px;background:#fafbfc}.law-item b{font-size:14px;color:#1f2d3a}.law-item span{font-size:12.5px;color:#5d6b78}.law-item .ok{color:#1f8a4c}.law-item .warn{color:#b0662a}.law-open{background:#30404f;color:#fff;margin-top:6px;justify-self:start}.law-warn{margin:12px 0 0;font-size:12.5px;color:#b0662a;font-weight:600}.law-card{margin-bottom:16px}.law-card .card-heading{align-items:flex-start}.law-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}.law-table th{background:#f4f6f8;text-align:left;padding:10px;font-size:12px;color:#5d6b78}.law-table td{padding:10px;border-top:1px solid #eef0f2;vertical-align:top}.kec-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.map3d .maplibregl-ctrl.maplibregl-ctrl-group button,.map3d .maplibregl-ctrl.maplibregl-ctrl-group button.dim-btn{width:56px;min-width:56px;height:56px}.pw-table input,.pw-table select{min-height:56px}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -208,7 +208,7 @@ button,footer .crec button,.primary-link,.secondary-link,label.opt,label.cad-chk
 </div></div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark">ϟ</span><div><strong>SAEMA-I</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#law"><span class="nav-icon">§</span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -218,9 +218,10 @@ button,footer .crec button,.primary-link,.secondary-link,label.opt,label.cad-chk
 <section id="home" class="view home-view">
   <div class="eyebrow"><span class="tiny-spark">✦</span> SAEMA-I WORKSPACE</div>
   <div class="welcome"><div><h1>전기 작업의 시작을<br><span>조금 더 명확하게.</span></h1><p>흩어진 계산과 점검을 한곳에서.<br>필요한 도구를 선택해 바로 시작해 보세요.</p><div class="welcome-actions"><a class="primary-link" href="#drawing">도면 분석 시작하기 <span>↗</span></a><a class="secondary-link" href="#power">계산 도구 살펴보기 <span>→</span></a></div></div><div class="welcome-art" aria-hidden="true"><div class="art-grid"></div><div class="art-box"><span class="art-overline">ELECTRICAL WORKSPACE</span><div class="art-line a"></div><div class="art-line b"></div><div class="art-line c"></div><div class="art-symbol">ϟ</div><div class="art-footer"><i></i> READY TO REVIEW</div></div></div></div>
+  <div class="law-strip" id="lawHome"><div class="law-strip-head"><span class="law-mark">§</span><div><b>이 프로그램이 따르는 법령·기준</b><small id="lawHomeAt">법제처 국가법령정보센터에서 현행 개정본을 확인하는 중…</small></div><a class="law-more" href="#law">적용 법령·기준 자세히 보기 →</a></div><div class="law-items" id="lawHomeItems"></div></div>
   <div class="section-heading"><div><p class="overline">QUICK START</p><h2>어떤 작업을 하고 계신가요?</h2><p>자주 사용하는 도구부터 빠르게 찾아보세요.</p></div><span class="heading-count">01 — 04</span></div>
   <div class="quick-grid"><a class="quick-card" href="#drawing"><span class="quick-icon peach">▧</span><span class="quick-arrow">↗</span><b>전기 도면 분석</b><p>도면의 텍스트와 주요 수치를<br>추출하고 검토 항목을 확인해요.</p><span class="quick-tag">PDF · 이미지</span></a><a class="quick-card" href="#power"><span class="quick-icon blue">ϟ</span><span class="quick-arrow">↗</span><b>전력 · 전류 계산</b><p>전압과 전력 등 알고 있는 값으로<br>필요한 수치를 계산해요.</p><span class="quick-tag">단상 · 삼상</span></a><a class="quick-card" href="#wire"><span class="quick-icon green">⌁</span><span class="quick-arrow">↗</span><b>전선 · 차단기</b><p>부하 전류와 참고 규격을 살펴보고<br>확인해야 할 조건을 알아봐요.</p><span class="quick-tag">규격 참고</span></a><a class="quick-card" href="#safety"><span class="quick-icon purple">✓</span><span class="quick-arrow">↗</span><b>안전 점검</b><p>작업 전부터 마무리까지<br>기본 점검 항목을 확인해요.</p><span class="quick-tag">체크리스트</span></a></div>
-  <div class="home-bottom"><div class="info-panel"><span class="info-icon">i</span><div><b>안전을 위한 안내</b><p>모든 결과는 사전 검토용입니다. 실제 설계·시공과 안전 판단은 현장 조건, 최신 KEC 및 제조사 자료를 확인한 유자격 전문가가 수행해야 합니다.</p><p class="kec-home" id="kecHome"></p></div><a href="#safety">안전 점검 보기 →</a></div></div>
+  <div class="home-bottom"><div class="info-panel"><span class="info-icon">i</span><div><b>안전을 위한 안내</b><p>모든 결과는 사전 검토용입니다. 실제 설계·시공과 안전 판단은 현장 조건, 최신 KEC 및 제조사 자료를 확인한 유자격 전문가가 수행해야 합니다.</p></div><a href="#safety">안전 점검 보기 →</a></div></div>
 </section>
 <section id="drawing" class="view drawing-view" hidden><div class="page-eyebrow">도면 분석 <span> / </span> 새 분석</div><div class="page-head"><div><h2>전기 도면 분석</h2><p class="lead">도면 하나를 올리면 2D·3D 도면, 전력 계산, 텍스트 분석, 위치·QR 등록까지 이 화면에서 이어서 할 수 있어요.</p></div></div>
 <div class="analysis-intro"><span class="info-icon">i</span><div><b>분석하기 전에 알아두세요</b><p>도면의 선과 글자를 읽고 단순 패턴 검색을 사용합니다. 전력 계산은 도면에 적힌 값으로 한 참고용 계산이고, 회로 연결과 최종 안전 여부는 판정하지 않습니다. OCR 결과는 원본과 대조해 주시기 바랍니다.</p></div></div>
@@ -381,6 +382,22 @@ button,footer .crec button,.primary-link,.secondary-link,label.opt,label.cad-chk
 <div id="lRes"></div>
 </div></section>
 
+<section id="law" class="view" hidden><div class="page-eyebrow">참고 자료 <span> / </span> 적용 법령·기준</div><div class="page-head"><div><h2>적용 법령·기준</h2><p class="lead">SAEMA-I의 계산과 점검 항목이 따르는 법령과 기준이에요. 현행 개정본은 법제처 국가법령정보센터에서 자동으로 확인해요.</p></div></div>
+<div class="card law-card"><div class="card-heading"><div><p class="overline">CURRENT</p><h3>현행 개정본</h3><p id="lawAt">확인하는 중…</p></div><button type="button" class="btn ghost kec-re">지금 다시 확인</button></div><div class="law-items" id="lawItems"></div><p class="law-warn" id="lawWarn" hidden></p></div>
+<div class="card law-card"><div class="card-heading"><div><p class="overline">WHERE USED</p><h3>프로그램에서 쓰는 조항</h3><p>조항 번호와 직접 쓴 요약만 싣고, 조문 원문은 옮겨 싣지 않아요. 정확한 내용은 원문에서 확인해 주세요.</p></div></div>
+<div class="scroll"><table class="law-table"><thead><tr><th>기준</th><th>조항</th><th>이 프로그램에서 쓰는 곳</th><th>내용 (요약)</th></tr></thead><tbody>
+<tr><td>한국전기설비규정 (KEC)</td><td>212.4.1</td><td>도면 분석 전력 계산, 전선·차단기</td><td>부하 전류 ≤ 차단기 정격 ≤ 전선 허용전류(보정 후) 조건으로 회로를 판정</td></tr>
+<tr><td>한국전기설비규정 (KEC)</td><td>232.3.9</td><td>도면 분석 전력 계산, 전압강하</td><td>수용가 설비의 전압강하 한도와 긴 배선(100m 초과)의 가산</td></tr>
+<tr><td>한국전기설비규정 (KEC)</td><td>231.3.1</td><td>도면 분석 전력 계산</td><td>저압 옥내배선 전선의 최소 굵기(2.5㎟)</td></tr>
+<tr><td>한국전기설비규정 (KEC)</td><td>142.3.2</td><td>부품 목록(BOM)의 접지선 굵기</td><td>보호도체(접지선)의 최소 굵기 표</td></tr>
+<tr><td>전기설비기술기준</td><td>전체</td><td>현행 여부 표시</td><td>KEC의 상위 기준. 계산에 직접 쓰지는 않고 현행 개정본만 확인</td></tr>
+<tr><td>IEC 60364-5-52</td><td>표 B.52.4, B.52.5</td><td>전선 허용전류 계산</td><td>배선 방법·절연 종류별 전선 허용전류 (국제 표준, 원문은 유료라 번호만 표기)</td></tr>
+<tr><td>IEC 60034-30-1</td><td>효율 등급 IE3</td><td>AI 분석의 전동기 절감 제안</td><td>전동기 효율 등급 비교 (국제 표준)</td></tr>
+<tr><td><a class="law-link" href="https://www.law.go.kr/법령/산업안전보건기준에관한규칙" target="_blank" rel="noopener">산업안전보건기준에 관한 규칙</a></td><td>전기 작업 관련 기본 원칙</td><td>안전 점검</td><td>정전·활선 작업 등 점검 항목의 기본 원칙</td></tr>
+<tr><td><a class="law-link" href="https://www.law.go.kr/법령/전기안전관리법" target="_blank" rel="noopener">전기안전관리법</a></td><td>기본 원칙</td><td>안전 점검</td><td>전기설비 안전관리 점검 항목의 기본 원칙</td></tr>
+</tbody></table></div>
+<p class="hint" style="margin-top:12px">출처: 법제처 국가법령정보센터(law.go.kr). 법령·고시·공고는 저작권법 제7조에 따라 보호 대상이 아니며 출처를 밝혀 표시합니다. 대한전기협회 KEC 해설서·핸드북 등 별도 저작물의 문장이나 그림은 싣지 않습니다. 모든 결과는 참고용이며 최종 판단은 전기기술자가 합니다.</p></div>
+</section>
 <section id="ref"><h2>공식과 용어</h2>
 <p class="lead">현장에서 자주 쓰는 계산식과 기본 용어입니다.</p>
 <div class="card scroll"><table class="fm"><tbody>
@@ -404,7 +421,7 @@ button,footer .crec button,.primary-link,.secondary-link,label.opt,label.cad-chk
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 SAEMA-I – 전기 계산 & 안전 점검 도우미. 참고용 도구이며 실제 시공과 안전 확인은 전문가의 검토가 필요합니다.</div><div class="wrap kec-now" id="kecNow" aria-live="polite"></div><div class="wrap crec"><span id="cInfo"></span><button type="button" id="cView">약관 다시 보기</button><button type="button" id="cOff">동의 철회</button></div></footer>
+<footer><div class="wrap">© 2026 SAEMA-I – 전기 계산 & 안전 점검 도우미. 참고용 도구이며 실제 시공과 안전 확인은 전문가의 검토가 필요합니다.</div><div class="wrap kec-now" id="kecNow" aria-live="polite"></div><div class="wrap kec-btns"><a class="law-btn" href="#law">적용 법령·기준 보기</a><button type="button" class="law-btn kec-re">지금 다시 확인</button></div><div class="wrap crec"><span id="cInfo"></span><button type="button" id="cView">약관 다시 보기</button><button type="button" id="cOff">동의 철회</button></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -550,7 +567,7 @@ function tUpdate(){
 
 tcs.forEach(c=>c.onchange=tUpdate);
 $('terms').onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=$('x-'+b.dataset.more),open=p.hidden;p.hidden=!open;b.textContent=open?'접기':'전문 보기';b.setAttribute('aria-expanded',open)};
-function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=5').then(m=>m.mountHero(a)).catch(()=>{})}
+function gateArt(){const a=document.querySelector('#gate .gart');if(a&&!a.dataset.hero)import('/lib/gate3d.js?v=6').then(m=>m.mountHero(a,{base:new URLSearchParams(location.search).get('base')||'glass'})).catch(()=>{})}
 function showGate(pre){gateArt();
   tcs.forEach(c=>c.checked=!!pre&&c.dataset.req==='true');
   tUpdate();$('gate').hidden=false;lock(true);$('gate').scrollTop=0;tcs[0].focus({preventScroll:true});
@@ -968,7 +985,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 /* Workspace navigation */
 (function(){
- const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어'};
+ const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',law:'적용 법령·기준',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어'};
  const pages=[...document.querySelectorAll('main > section')], menu=document.getElementById('sidebar'), scrim=document.getElementById('scrim'), menuButton=document.getElementById('menuButton');
  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
  function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(name==='cad'){name='drawing';history.replaceState(null,'','#drawing')}if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+name;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | SAEMA-I';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}}
@@ -1044,16 +1061,25 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 (function(){
  /* 운영자가 계산값을 점검한 개정본 번호. 새 개정을 반영해 점검을 마치면 여기 번호를 바꿉니다. */
  const KEC_REVIEWED={kec:'',tech:''};
- const box=document.getElementById('kecNow'),home=document.getElementById('kecHome');if(!box)return;
+ const box=document.getElementById('kecNow');if(!box)return;
+ const $l=id=>document.getElementById(id);
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=d=>d?d.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,m,dd)=>y+'. '+(+m)+'. '+(+dd)+'.'):'';
- function load(fresh){box.textContent='법제처 국가법령정보센터에서 현행 기준을 확인하는 중…';fetch('/api/law'+(fresh?'?fresh='+Date.now():'')).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-  const it=(j.items||[]).filter(x=>x.number);if(!it.length)throw 0;
-  const stale=it.filter(x=>KEC_REVIEWED[x.key]!==x.number);
-  box.innerHTML='현행 '+it.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> ${esc(x.org||'')} ${esc(x.kind||'')} ${esc(x.number)} (시행 ${esc(fmt(x.effective))})`).join(' · ')+' · 출처: 법제처 국가법령정보센터'+' · '+new Date(j.checkedAt).toLocaleString('ko-KR')+' 조회 <button type="button" class="kec-re">지금 다시 확인</button>'+(stale.length?' <b class="kec-warn">· 이 도구의 계산값이 위 개정본 기준으로 점검되었는지 확인되지 않았어요. 적용 전 원문을 확인하세요.</b>':' · 이 개정본 기준으로 점검됨');
-  if(home){const k=it.find(x=>x.key==='kec');if(k)home.innerHTML=`현행 한국전기설비규정: ${esc(k.org||'')} ${esc(k.kind||'')} ${esc(k.number)} (시행 ${esc(fmt(k.effective))}) · <a href="${esc(k.url)}" target="_blank" rel="noopener">원문 보기</a> · 출처: 법제처 국가법령정보센터`}
- }).catch(()=>{box.innerHTML='현행 KEC 정보를 불러오지 못했어요. <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=62165&efYd=0" target="_blank" rel="noopener">국가법령정보센터에서 확인</a> <button type="button" class="kec-re">다시 시도</button>'})}
- box.addEventListener('click',e=>{if(e.target.closest('.kec-re'))load(true)});load(false);
+ const FALLBACK=[{key:'kec',name:'한국전기설비규정',url:'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=62165&efYd=0'},{key:'tech',name:'전기설비기술기준',url:'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=31581&efYd=0'}];
+ const card=(x,ok)=>`<div class="law-item"><b>${esc(x.name)}</b>${x.number?`<span>${esc(x.org||'')} ${esc(x.kind||'')} <b style="display:inline;font-size:inherit">${esc(x.number)}</b> · 시행 ${esc(fmt(x.effective))}</span><span class="${ok?'ok':'warn'}">${ok?'이 개정본 기준으로 점검됨':'계산값 점검 전 (적용 전 원문 확인)'}</span>`:'<span>현행 정보를 불러오지 못했어요</span>'}<a class="law-open" href="${esc(x.url)}" target="_blank" rel="noopener">원문 보기</a></div>`;
+ function render(items,at,err){
+  const it=items.length?items:FALLBACK, stale=it.filter(x=>x.number&&KEC_REVIEWED[x.key]!==x.number);
+  const when=at?new Date(at).toLocaleString('ko-KR')+' 조회 · 출처: 법제처 국가법령정보센터':'';
+  const html=it.map(x=>card(x,!!x.number&&KEC_REVIEWED[x.key]===x.number)).join('');
+  if($l('lawItems'))$l('lawItems').innerHTML=html; if($l('lawHomeItems'))$l('lawHomeItems').innerHTML=html;
+  const msg=err?'현행 개정본을 불러오지 못했어요. 원문 보기로 직접 확인해 주세요.':when;
+  if($l('lawAt'))$l('lawAt').textContent=msg; if($l('lawHomeAt'))$l('lawHomeAt').textContent=msg;
+  if($l('lawWarn')){$l('lawWarn').hidden=!stale.length;$l('lawWarn').textContent='이 도구의 계산값이 위 개정본 기준으로 점검되었는지 아직 확인되지 않았어요. 적용 전 원문을 확인하세요.'}
+  box.textContent=err?'현행 법령 정보를 불러오지 못했어요.':'적용 기준: '+it.filter(x=>x.number).map(x=>`${x.name} ${x.kind||''} ${x.number} (시행 ${fmt(x.effective)})`).join(' · ')+(when?' · '+when:'');
+ }
+ function load(fresh){const m='법제처 국가법령정보센터에서 현행 기준을 확인하는 중…';box.textContent=m;if($l('lawAt'))$l('lawAt').textContent=m;
+  fetch('/api/law'+(fresh?'?fresh='+Date.now():'')).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const it=(j.items||[]).filter(x=>x.number);if(!it.length)throw 0;render(it,j.checkedAt,false)}).catch(()=>render([],null,true))}
+ document.addEventListener('click',e=>{if(e.target.closest('.kec-re'))load(true)});load(false);
 })();
 </script>
 
