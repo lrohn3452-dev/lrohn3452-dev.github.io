@@ -290,7 +290,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 </div></div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark"><img src="img/bolt.png" alt="" width="34" height="34"></span><div><strong>SAEMA-I</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">✦</span> AI 도면 분석 <span class="new-badge">AI</span></a><a href="#reports"><span class="nav-icon">▤</span> 계산 기록 · 보고서</a><p class="nav-label">전기 계산</p><a href="#calcs"><span class="nav-icon">▦</span> 계산기 모음</a><p class="nav-label">전기 기술자료</p><a href="#law"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a><a href="#kec"><span class="nav-icon">∑</span> KEC 공식 · 근거</a></nav>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">✦</span> AI 도면 분석 <span class="new-badge">AI</span></a><a href="#reports"><span class="nav-icon">▤</span> 계산 기록 · 보고서</a><p class="nav-label">전기 계산</p><a href="#calcs"><span class="nav-icon">▦</span> 계산기 모음</a><p class="nav-label">전기 기술자료</p><a href="#law"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -553,9 +553,6 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <p><b>접지</b>누전 시 전기를 땅으로 흘려보내는 길입니다.</p>
 <p><b>역률 (cosθ)</b>공급된 전기를 얼마나 유효하게 쓰는지 나타냅니다. 모터는 낮고 히터는 1입니다.</p>
 </div></details>
-</section>
-<section id="kec" hidden><h2>KEC 공식 · 판정 근거</h2>
-<p class="lead">전기기사 과목별 실무 공식(전기자기학·전력공학·전기기기·제어·KEC)과 회로 판정에 쓰는 표예요. 기초 회로 공식은 "공식과 용어"에 있어요.</p>
 </section>
 </main>
 
@@ -1128,7 +1125,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 /* Workspace navigation */
 (function(){
- const titles={shared:'공유된 도면',home:'시작하기',drawing:'AI 도면 분석',calcs:'전기 계산기 모음',pfc:'역률 개선',short:'단락전류',motor:'전동기 전류',loss:'전력 손실',load:'부하 집계',reports:'계산 기록 · 보고서',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',law:'적용 법령·기준',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어',kec:'KEC 공식 · 근거'};
+ const titles={shared:'공유된 도면',home:'시작하기',drawing:'AI 도면 분석',calcs:'전기 계산기 모음',pfc:'역률 개선',short:'단락전류',motor:'전동기 전류',loss:'전력 손실',load:'부하 집계',reports:'계산 기록 · 보고서',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',law:'적용 법령·기준',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어'};
  const pages=[...document.querySelectorAll('main > section')], menu=document.getElementById('sidebar'), scrim=document.getElementById('scrim'), menuButton=document.getElementById('menuButton');
  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
  function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(name==='cad'){name='drawing';history.replaceState(null,'','#drawing')}if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});const calcSecs=['power','drop','wire','xfmr','pfc','short','motor','loss','load'];document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(calcSecs.includes(name)?'calcs':name);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | SAEMA-I';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}}
@@ -1230,15 +1227,14 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 <script src="/lib/saema-app.js?v=3" defer></script>
 <script src="/lib/study.js?v=1" defer></script>
-<script>/* KEC 공식 · 판정 근거 (추가 기능, 서버 전송 없음) */
+<script>/* 공식과 용어: 전기기사 과목별 공식 추가분 + 판정 근거 표 (study.js가 읽어 감, 서버 전송 없음) */
 /* SAEMA-I 추가 모듈: 전기기사 5과목별 전기 공식 30개 · 판정 근거 (팀 "전기 공식 도우미"에서 옮김)
    index.html 안에 넣어 쓰거나 lib/kec-formula.js로 불러 씀
-   - 기존 "공식과 용어"(#kec) 화면 위쪽에 공식 18종과 판정 근거 표를 넣고, 메뉴 이름을 "공식 · 근거 · 용어"로 바꿉니다.
+   - 기존 "공식과 용어"(#ref) 화면 위쪽에 공식 18종과 판정 근거 표를 넣고, 메뉴 이름을 "공식 · 근거 · 용어"로 바꿉니다.
    - 기존 코드는 고치지 않습니다. window.SAEMA.record가 있으면 계산 근거 카드·계산 기록(PDF·CSV)에 저장합니다.
    - 서버로 아무것도 보내지 않습니다. 표 값(XLPE·트레이·보정계수)과 KEC 조항 번호는 원문 대조 필요. */
 (function(){
 'use strict';
-if(document.getElementById('kecf'))return;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2=(x,d=2)=>Math.round(x*10**d)/10**d;
@@ -1316,20 +1312,6 @@ const F=[
 {id:'rl',cat:'회로이론',t:'RL 회로 시정수',eq:'τ = L ÷ R',why:'코일 전류가 최종값의 63.2%까지 오르는 시간이에요. 릴레이·접촉기 코일 동작과 관련돼요.',in:[['L','인덕턴스 L (mH)',100],['R','저항 R (Ω)',10]],f:v=>{const t=v.L/v.R;return{ans:t,u:'ms',st:[`τ = ${v.L} mH ÷ ${v.R} Ω`,`τ = ${r2(t)} ms`,`5τ = ${r2(5*t)} ms 뒤 약 99%`]}}},
 {id:'fb',cat:'제어공학',t:'피드백 제어 전체 이득',eq:'T = G ÷ (1 + G × H)',why:'앞쪽 이득 G와 되먹임 H로 폐루프 전체 이득을 구해요. G가 크면 T는 1/H에 가까워져요.',in:[['G','앞쪽 이득 G',10],['H','되먹임 이득 H',1]],f:v=>{const T=v.G/(1+v.G*v.H);return{ans:T,u:'',d:4,st:[`T = ${v.G} ÷ (1 + ${v.G} × ${v.H})`,`T = ${v.G} ÷ ${r2(1+v.G*v.H,4)} = ${r2(T,4)}`,`1/H = ${r2(1/v.H,4)} 에 가까울수록 외란에 강해요.`]}}}
 ];
-const SUBJ=[
- ['전기자기학',[['정전계',['coul','capp','wc']],['자계',['hline']]]],
- ['전력공학',[['선로·전압강하',['vd']],['역률 개선',['cap']],['단락',['isc']]]],
- ['전기기기',[['전동기',['mot','hp','mst']],['변압기',['tr']]]],
- ['회로이론·제어공학',[['과도현상',['rc','rl']],['제어',['fb']],['도체 저항',['res']]]],
- ['전기설비기술기준(KEC)',[['전선 선정',['wsz','izc']],['접지·보호',['pe']],['판넬',['heat']]]]];
-F.splice(0,F.length,...F.filter(f=>SUBJ.some(s=>s[1].some(u=>u[1].includes(f.id)))));
-const LINK={vd:['#drop','전압강하'],cap:['#pfc','역률 개선'],isc:['#short','단락전류'],mot:['#motor','전동기 전류'],tr:['#xfmr','변압기 · 발전기']};
-/* 팀원이 교재와 대조한 공식: id:'교재명 쪽' 형식으로 채우면 모든 사용자에게 ✓ 표시가 붙어요. 예) ohm:'전기기사 필기 회로이론 p.12' */
-const CHECKED={};
-const CKEY='saema-formula-checked';
-const ckLocal=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){return{}}};
-const ckOf=id=>CHECKED[id]||ckLocal()[id]||'';
-let fSub='전기설비기술기준(KEC)',fUnit='전선 선정',fSel='wsz';const fVals={};let last=null;
 const CSS=`#kecf .kf-chips,#kecf .kf-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #kecf .kf-chips button{min-height:56px;padding:0 16px;border:1px solid var(--line,#cbd3db);border-radius:28px;background:var(--paper,#fff);color:var(--ink,#0f1b26);font:inherit;font-weight:600;cursor:pointer}
 #kecf .kf-chips button[aria-pressed=true]{background:var(--ink,#0f1b26);color:#fff;border-color:var(--ink,#0f1b26)}
@@ -1344,10 +1326,6 @@ const CSS=`#kecf .kf-chips,#kecf .kf-list{display:flex;flex-wrap:wrap;gap:8px;ma
 #kecb .kb-sum{min-height:56px;display:flex;align-items:center;font-weight:700;cursor:pointer;padding:0 4px}#kecb .kb-grid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 #kecb table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}#kecb th,#kecb td{border:1px solid var(--line,#cbd3db);padding:6px 8px;text-align:center}
 #kecb th{background:var(--soft,#e6ebf0)}#kecb .scroll{overflow-x:auto}#kecb .note{color:var(--mute,#566878);font-size:13px}`;
-const SEC_F=`<div id="kecf">
-<div class="card"><div class="kf-top"><span id="kfProg"></span><button type="button" class="btn ghost" id="kfCsv">교재 대조표 받기 (CSV)</button></div><p class="kf-step">① 과목</p><div class="kf-chips" id="kfChips" role="group" aria-label="과목"></div><p class="kf-step">② 단원</p><div class="kf-chips" id="kfUnits" role="group" aria-label="단원"></div><p class="kf-step">③ 공식</p><div class="kf-list" id="kfList"></div></div>
-<div class="grid" style="margin-top:16px"><div class="card" id="kfIn"></div><div class="meter" id="kfOut"></div></div>
-<div class="basis" id="basis-kecf" hidden></div></div>`;
 const tr=(a)=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
 const ampTable=T=>'<thead><tr><th>굵기(㎟)</th><th>B1·2개</th><th>B1·3개</th><th>C·2개</th><th>C·3개</th><th>E·2개</th><th>E·3개</th></tr></thead><tbody>'+SIZES.map((s,i)=>tr([s,T.B1[2][i],T.B1[3][i],T.C[2][i],T.C[3][i],T.E[2][i],T.E[3][i]])).join('')+'</tbody>';
 const SEC_B=`<details id="kecb" style="margin-top:20px"><summary class="kb-sum">판정 근거 · 표 보기</summary>
@@ -1369,54 +1347,35 @@ const SEC_B=`<details id="kecb" style="margin-top:20px"><summary class="kb-sum">
 <div class="card"><h3>보호도체 · 단락전류</h3><p><b>PE 최소 굵기 (KEC 142.3.2)</b> S ≤ 16㎟ → S, 16 &lt; S ≤ 35 → 16㎟, S &gt; 35 → S/2. 단열식 확인 S = √(I²t) ÷ k</p>
 <p><b>변압기 2차 단락전류</b> I<sub>s</sub> = I<sub>n</sub> × 100 ÷ %Z. 차단기 정격차단용량(kA)은 설치점 단락전류 이상이어야 해요.</p><p><b>병렬 포설</b> 120㎟ 한 조로 부족하면 같은 굵기·길이·경로로 2~4조, 조수만큼 집합 보정을 더해요.</p>
 <p class="note">KEC 조항 번호(142.3.2, 231.3.1)는 원문 대조가 끝나지 않았어요.</p></div>
-</div></details><h3 style="margin:28px 0 4px">기본 공식 · 용어</h3>`;
-function renderF(){
-  const units=SUBJ.find(x=>x[0]===fSub)[1];if(!units.some(u=>u[0]===fUnit))fUnit=units[0][0];
-  $('kfChips').innerHTML=SUBJ.map(([n])=>`<button type="button" data-s="${n}" aria-pressed="${n===fSub}">${n}</button>`).join('');
-  $('kfUnits').innerHTML=units.map(([n,ids])=>`<button type="button" data-u="${n}" aria-pressed="${n===fUnit}">${n} <small>${ids.length}</small></button>`).join('');
-  const q='';
-  const ids=q?F.map(f=>f.id):units.find(u=>u[0]===fUnit)[1];
-  const L=ids.map(id=>F.find(f=>f.id===id)).filter(f=>f&&(!q||(f.t+f.eq+f.why+f.cat).toLowerCase().includes(q)));
-  $('kfList').innerHTML=L.length?L.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===fSel}"><b>${ckOf(f.id)?'<span class="kf-ck" title="교재 대조 확인">✓</span> ':''}${esc(f.t)}</b><small>${esc(f.eq)}</small></button>`).join(''):'<p class="hint">찾는 공식이 없어요. 다른 말로 찾아보세요.</p>';
-  const n=F.filter(f=>ckOf(f.id)).length;$('kfProg').innerHTML=`교재 대조 <b>${n}</b> / ${F.length}`;
-  renderIn()}
-function csv(){const rows=[['과목','단원','공식','식','예시 입력','예시 답','교재·쪽 (팀원 기입)','확인자','현재 표시']];
-  for(const [sb,us] of SUBJ)for(const [u,ids] of us)for(const id of ids){const f=F.find(x=>x.id===id);if(!f)continue;const o={};f.in.forEach(([k,,d,opt])=>o[k]=opt?String(d):+d);let a='';try{const R=f.f(o);a=fmt(R.ans,R.d??2)+' '+R.u}catch(e){}
-    rows.push([sb,u,f.t,f.eq,f.in.map(([k,l,d,opt])=>l+'='+(opt?((opt.find(x=>x[0]===String(d))||[0,d])[1]):d)).join(', '),a,'','',ckOf(id)?'✓ '+ckOf(id):''])}
-  const txt='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='전기공식_교재대조표.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function renderIn(){const f=F.find(x=>x.id===fSel);if(!f)return;
-  const v=fVals[f.id]||(fVals[f.id]=Object.fromEntries(f.in.map(i=>[i[0],i[2]])));
-  $('kfIn').innerHTML=`<h3>${esc(f.t)}</h3><p class="kf-eq">${esc(f.eq)}</p><p class="kf-why">${esc(f.why)}</p>${ckOf(f.id)?`<p class="kf-ok">✓ 교재 대조 확인 · ${esc(ckOf(f.id))}</p>`:''}<div class="row">${f.in.map(([k,l,d,o])=>`<div class="f"><label for="kfi-${k}">${esc(l)}</label>${o?`<select id="kfi-${k}" data-fk="${k}">${o.map(([a,b])=>`<option value="${a}"${a===v[k]?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="kfi-${k}" data-fk="${k}" type="number" step="any" inputmode="decimal" value="${esc(v[k])}">`}</div>`).join('')}</div>
-<div class="btns"><button type="button" class="btn" id="kfRec">계산 근거 기록</button>${LINK[f.id]&&document.getElementById(LINK[f.id][0].slice(1))?`<a class="btn ghost kf-go" href="${LINK[f.id][0]}">실무 계산기 (${LINK[f.id][1]}) →</a>`:''}${CHECKED[f.id]?'':`<button type="button" class="btn ghost" id="kfChk">${ckLocal()[f.id]?'교재 대조 표시 취소':'교재와 대조했어요 ✓'}</button>`}</div><p class="msg" id="kfMsg" role="status"></p>`;
-  calc()}
-function calc(){const f=F.find(x=>x.id===fSel),v=fVals[f.id],o={};last=null;
-  for(const [k,,,opt] of f.in)o[k]=opt?v[k]:parseFloat(String(v[k]).replace(/,/g,''));
-  const bad=f.in.some(([k,,,opt,z])=>!opt&&!(o[k]>0)&&!(z&&o[k]===0))||(o.pf>1)||(o.pf1>1)||(o.pf2>1)||(o.eff>1)||(o.pfs>1);
-  if(bad){$('kfOut').innerHTML='<h3>계산 결과</h3><p class="kf-err">값을 확인하세요. 0보다 큰 숫자를 넣고, 역률·효율은 1 이하로 넣어 주세요.</p>';return}
-  const R=f.f(o);if(!isFinite(R.ans)){$('kfOut').innerHTML='<h3>계산 결과</h3><p class="kf-err">계산할 수 없는 값이에요.</p>';return}
-  last={f,o,R};
-  $('kfOut').innerHTML=`<h3>계산 결과</h3><div class="m"><span>${esc(f.t)}</span><em>${fmt(R.ans,R.d??2)} ${esc(R.u)}</em></div><ol class="kf-steps">${R.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="note">${esc(f.eq)}</p>`}
-function rec(){if(!last)return;const {f,o,R}=last;
-  const lab=Object.fromEntries(f.in.map(i=>[i[0],[i[1],i[3]]]));
-  const inputs=Object.keys(o).map(k=>{const [l,opt]=lab[k];return[l,opt?(opt.find(x=>x[0]===o[k])||[0,o[k]])[1]:String(o[k])]});
-  const r={sec:'kecf',code:'KEC-F',name:f.t,inputs,formula:[f.eq],steps:R.st,results:[[f.t,fmt(R.ans,R.d??2)+' '+R.u]],basis:[f.why,'팀 "전기 공식 도우미" 공식 (KEC·IEC 60364-5-52 기준)'],cautions:['계산 결과는 참고용이며 최종 판단은 전기기술자가 해요.']};
-  if(window.SAEMA&&typeof SAEMA.record==='function'){SAEMA.record(r);$('kfMsg').textContent='계산 기록에 저장했어요. 아래 계산 근거 카드에서 보고서(PDF)·엑셀(CSV)로 받을 수 있어요.'}
-  else{const b=$('basis-kecf');b.hidden=false;b.innerHTML=`<div class="card"><h3>${esc(f.t)} 계산 과정</h3><p><b>${esc(f.eq)}</b></p><table>${inputs.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</table><ol class="kf-steps">${R.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;$('kfMsg').textContent='아래에 계산 과정을 정리했어요.'}}
-const NAME='공식 · 근거 · 용어';
-function title(){if(decodeURIComponent(location.hash.slice(1))!=='ref')return;const t=$('pageTitle');if(t)t.textContent=NAME;document.title=NAME+' | SAEMA-I'}
-function mount(){const sec=$('kec');if(!sec)return;
+</div></details>`;
+const MAP={res:['회로이론','도체 저항'],rc:['회로이론','과도현상'],rl:['회로이론','과도현상'],
+ coul:['전기자기학','정전계'],capp:['전기자기학','정전계'],wc:['전기자기학','정전계'],hline:['전기자기학','자계'],
+ vd:['전력공학','선로 · 전압강하'],wsz:['전력공학','선로 · 전압강하'],cap:['전력공학','역률 개선'],isc:['전력공학','단락전류'],
+ mot:['전기기기','전동기'],hp:['전기기기','전동기'],mst:['전기기기','전동기'],tr:['전기기기','변압기'],
+ fb:['제어공학','피드백 제어'],
+ izc:['전기설비기술기준(KEC)','전선 허용전류'],pe:['전기설비기술기준(KEC)','접지 · 보호도체'],heat:['전기설비기술기준(KEC)','판넬 발열']};
+const ORDER=['res','rc','rl','coul','capp','wc','hline','vd','wsz','cap','isc','mot','hp','mst','tr','fb','izc','pe','heat'];
+const UNIT_RE=/^(.*?)\s+(kW|kVA|kA|V|A|m|㎟|%Z|%|HP|W|초)$/;
+const EU={opt:{'':1}},EB={opt:'선택'};
+const kind=u=>{if(!u)return'pf';const key='u:'+u;EU[key]={[u]:1};EB[key]=u;return key};
+function conv(f){
+  const [subject,unit]=MAP[f.id],vars={};
+  for(const [key,lab,d,ch,flag] of f.in){
+    if(Array.isArray(ch)){vars[key]=[lab,'opt',false,ch,d];continue}
+    let m=lab.match(/^(.*?)\s*\(([^)]+)\)$/)||lab.match(UNIT_RE);
+    vars[key]=m?[m[1],kind(m[2]),flag==='z',null,d]:[lab,'pf',flag==='z',null,d];
+  }
+  return{id:f.id,subject,unit,name:f.t,expr:f.eq,note:f.why,vars,targets:['ans'],tLabel:{ans:f.t},
+    calc(t,v){const o={};for(const [key,,,ch] of f.in)o[key]=Array.isArray(ch)?v[key]:(v[key]==null?0:v[key]);
+      const R=f.f(o);return{res:[[f.t,R.ans,kind(R.u)]],steps:R.st}}};
+}
+['N','pF','J','AT/m','ms','Ω','%','㎟','A','kW','kVar','kVA','kA','W'].forEach(kind);
+const LIST=ORDER.map(id=>conv(F.find(f=>f.id===id)));
+window.SAEMA_STUDY_EXT={U:EU,BASE:EB,F:()=>LIST};
+function mountBasis(){const box=$('studyBox');if(!box||$('kecb'))return;
   const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
-  sec.querySelector('.lead').insertAdjacentHTML('afterend',SEC_F+SEC_B);
-  $('kfChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;fSub=b.dataset.s;const u=SUBJ.find(x=>x[0]===fSub)[1][0];fUnit=u[0];fSel=u[1][0];renderF()});
-  $('kfUnits').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;fUnit=b.dataset.u;fSel=SUBJ.find(x=>x[0]===fSub)[1].find(x=>x[0]===fUnit)[1][0];renderF()});
-    $('kfList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fSel=b.dataset.f;renderF();$('kfIn').scrollIntoView({block:'start',behavior:'smooth'})});
-  $('kfIn').addEventListener('input',e=>{const k=e.target.dataset.fk;if(!k)return;fVals[fSel][k]=e.target.value;calc()});
-  $('kfIn').addEventListener('change',e=>{const k=e.target.dataset.fk;if(!k)return;fVals[fSel][k]=e.target.value;calc()});
-  $('kfCsv').addEventListener('click',csv);
-  $('kfIn').addEventListener('click',e=>{if(e.target.id==='kfRec')rec();if(e.target.id==='kfChk'){const c=ckLocal();if(c[fSel])delete c[fSel];else{const t=prompt('대조한 교재와 쪽수를 적어 주세요 (예: 전기기사 필기 회로이론 p.12)','');if(t===null)return;c[fSel]=(t.trim()||'교재 대조')+' · '+new Date().toLocaleDateString('ko-KR')}localStorage.setItem(CKEY,JSON.stringify(c));renderF()}});
-  renderF()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+  box.insertAdjacentHTML('afterend',SEC_B)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountBasis);else mountBasis();
 })();
 
 </script>
