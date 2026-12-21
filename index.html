@@ -1068,7 +1068,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
  let viewMap=null,openId=null;
  let shCadP=null;
  async function showCad(c,id){const st=el('shCadStatus');say(st,'2D·3D 도면을 불러오는 중…');
-  try{if(!shCadP)shCadP=import('/lib/cad3d.js?v=12').then(m=>m.mountCad3d(el('shCad'),{mode:'view',getPdf:b=>window.VMDraw.getPdf(b),onSay:(m,e)=>{if(e)say(st,m,true)}})).catch(e=>{shCadP=null;throw e});
+  try{if(!shCadP)shCadP=import('/lib/cad3d.js?v=13').then(m=>m.mountCad3d(el('shCad'),{mode:'view',getPdf:b=>window.VMDraw.getPdf(b),onSay:(m,e)=>{if(e)say(st,m,true)}})).catch(e=>{shCadP=null;throw e});
    const api=await shCadP,r=await fetch('/_blob/'+c.asset);if(!r.ok)throw new Error('도면 파일을 받지 못했어요.');const b=await r.blob();if(openId!==id)return;
    const ok=await api.open(new File([b],String(c.name||'drawing.'+(c.kind||'dxf'))),c.state||null);if(ok&&openId===id){say(st,'손가락으로 돌리고 확대해 보세요. 3D 높이는 규칙으로 정한 참고값이에요.');api.setTab('3d')}}
   catch(e){say(st,'2D·3D 도면을 열지 못했어요. '+(e&&e.message||''),true)}}
@@ -1139,7 +1139,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
  /* ---------- 2D·3D 도면 + 전력 계산 (한 화면) ---------- */
  (()=>{let cadP=null,cadApi=null,cadLive=false,powP=null,powApi=null,groupL=null;
   const cadMsg=(m,err)=>{const s=el('cadStatus');s.textContent=m;s.classList.toggle('error',!!err)};
-  function mountCad(){if(!cadP){cadP=import('/lib/cad3d.js?v=12').then(m=>cadApi=m.mountCad3d(el('cadRoot'),{mode:'embed',getPdf:b=>window.VMDraw.getPdf(b),onSay:cadMsg,onLoad:onLoad,onFail:onFail})).catch(e=>{cadP=null;cadMsg('2D·3D 도구를 불러오지 못했어요. 새로고침해 주세요.',true);throw e})}return cadP}
+  function mountCad(){if(!cadP){cadP=import('/lib/cad3d.js?v=13').then(m=>cadApi=m.mountCad3d(el('cadRoot'),{mode:'embed',getPdf:b=>window.VMDraw.getPdf(b),onSay:cadMsg,onLoad:onLoad,onFail:onFail})).catch(e=>{cadP=null;cadMsg('2D·3D 도구를 불러오지 못했어요. 새로고침해 주세요.',true);throw e})}return cadP}
   function mountPow(){if(!powP){powP=import('/lib/power-ui.js?v=4').then(m=>{groupL=m.groupLines;return powApi=m.mountPower(el('powerRoot'),{reparse:()=>feed()})}).catch(e=>{powP=null;el('powerRoot').innerHTML='<p class="draw-status error">전력 계산 도구를 불러오지 못했어요. 새로고침해 주세요.</p>';throw e})}return powP}
   async function feed(){const p=await mountPow();el('powerCard').hidden=false;
    const raw=text.value.trim();
