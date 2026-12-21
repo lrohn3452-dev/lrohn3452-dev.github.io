@@ -290,7 +290,7 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 </div></div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark"><img src="img/bolt.png" alt="" width="34" height="34"></span><div><strong>SAEMA-I</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">✦</span> AI 도면 분석 <span class="new-badge">AI</span></a><a href="#reports"><span class="nav-icon">▤</span> 계산 기록 · 보고서</a><p class="nav-label">전기 계산</p><a href="#calcs"><span class="nav-icon">▦</span> 계산기 모음</a><p class="nav-label">전기 기술자료</p><a href="#law"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">✦</span> AI 도면 분석 <span class="new-badge">AI</span></a><a href="#reports"><span class="nav-icon">▤</span> 계산 기록 · 보고서</a><p class="nav-label">전기 계산</p><a href="#calcs"><span class="nav-icon">▦</span> 계산기 모음</a><p class="nav-label">전기 기술자료</p><a href="#law"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span> 적용 법령·기준</a><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 설비 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a><a href="#kec"><span class="nav-icon">∑</span> KEC 공식 · 근거</a></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -553,6 +553,9 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 <p><b>접지</b>누전 시 전기를 땅으로 흘려보내는 길입니다.</p>
 <p><b>역률 (cosθ)</b>공급된 전기를 얼마나 유효하게 쓰는지 나타냅니다. 모터는 낮고 히터는 1입니다.</p>
 </div></details>
+</section>
+<section id="kec" hidden><h2>KEC 공식 · 판정 근거</h2>
+<p class="lead">전기기사 과목별 실무 공식(전기자기학·전력공학·전기기기·제어·KEC)과 회로 판정에 쓰는 표예요. 기초 회로 공식은 "공식과 용어"에 있어요.</p>
 </section>
 </main>
 
@@ -1125,7 +1128,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 /* Workspace navigation */
 (function(){
- const titles={shared:'공유된 도면',home:'시작하기',drawing:'AI 도면 분석',calcs:'전기 계산기 모음',pfc:'역률 개선',short:'단락전류',motor:'전동기 전류',loss:'전력 손실',load:'부하 집계',reports:'계산 기록 · 보고서',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',law:'적용 법령·기준',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어'};
+ const titles={shared:'공유된 도면',home:'시작하기',drawing:'AI 도면 분석',calcs:'전기 계산기 모음',pfc:'역률 개선',short:'단락전류',motor:'전동기 전류',loss:'전력 손실',load:'부하 집계',reports:'계산 기록 · 보고서',power:'전력 · 전류',drop:'전압강하',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',law:'적용 법령·기준',safety:'안전 점검',lookup:'설비 사양 찾기',ref:'공식과 용어',kec:'KEC 공식 · 근거'};
  const pages=[...document.querySelectorAll('main > section')], menu=document.getElementById('sidebar'), scrim=document.getElementById('scrim'), menuButton=document.getElementById('menuButton');
  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
  function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(name==='cad'){name='drawing';history.replaceState(null,'','#drawing')}if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});const calcSecs=['power','drop','wire','xfmr','pfc','short','motor','loss','load'];document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(calcSecs.includes(name)?'calcs':name);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | SAEMA-I';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}}
@@ -1227,5 +1230,195 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 <script src="/lib/saema-app.js?v=3" defer></script>
 <script src="/lib/study.js?v=1" defer></script>
+<script>/* KEC 공식 · 판정 근거 (추가 기능, 서버 전송 없음) */
+/* SAEMA-I 추가 모듈: 전기기사 5과목별 전기 공식 30개 · 판정 근거 (팀 "전기 공식 도우미"에서 옮김)
+   index.html 안에 넣어 쓰거나 lib/kec-formula.js로 불러 씀
+   - 기존 "공식과 용어"(#kec) 화면 위쪽에 공식 18종과 판정 근거 표를 넣고, 메뉴 이름을 "공식 · 근거 · 용어"로 바꿉니다.
+   - 기존 코드는 고치지 않습니다. window.SAEMA.record가 있으면 계산 근거 카드·계산 기록(PDF·CSV)에 저장합니다.
+   - 서버로 아무것도 보내지 않습니다. 표 값(XLPE·트레이·보정계수)과 KEC 조항 번호는 원문 대조 필요. */
+(function(){
+'use strict';
+if(document.getElementById('kecf'))return;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=(x,d=2)=>Math.round(x*10**d)/10**d;
+const fmt=(n,d=2)=>Number((+n).toFixed(d)).toLocaleString('ko-KR');
+const K={'1p2w':35.6,'3p3w':30.8,'3p4w':17.8};
+const SIZES=[1.5,2.5,4,6,10,16,25,35,50,70,95,120];
+const AMP={B1:{2:[17.5,24,32,41,57,76,101,125,151,192,232,269],3:[15.5,21,28,36,50,68,89,110,134,171,207,239]},C:{2:[19.5,27,36,46,63,85,112,138,168,213,258,299],3:[17.5,24,32,41,57,76,96,119,144,184,223,259]},E:{2:[22,30,40,51,70,94,119,148,180,232,282,328],3:[18.5,25,34,43,60,80,101,126,153,196,238,276]}};
+const AMPX={B1:{2:[23,31,42,54,75,100,133,164,198,253,306,354],3:[20,28,37,48,66,88,117,144,175,222,269,312]},C:{2:[24,33,45,58,80,107,138,171,209,269,328,382],3:[22,30,40,52,71,96,119,147,179,229,278,322]},E:{2:[26,36,49,63,86,115,149,185,225,289,352,410],3:[23,32,42,54,75,100,127,158,192,246,298,346]}};
+const CT={pvc:{25:1.03,30:1,35:0.94,40:0.87,45:0.79,50:0.71,55:0.61,60:0.5},xlpe:{25:1.04,30:1,35:0.96,40:0.91,45:0.87,50:0.82,55:0.76,60:0.71}};
+const CG=[1,1,0.8,0.7,0.65,0.6,0.57,0.54,0.52,0.5],CGE=[1,1,0.88,0.82,0.79,0.78,0.76,0.75,0.74,0.73];
+const INS={pvc:'PVC 70℃',xlpe:'XLPE 90℃(CV)'};
+const BRK=[6,10,13,16,20,25,30,32,40,50,60,63,75,80,100,125,150,160,200,225,250],BIG=[...BRK,315,400,500,630,800,1000,1250,1600,2000,2500,3200];
+const KVA=[5,10,15,20,30,50,75,100,150,200,300,500,750,1000,1500,2000],KAS=[2.5,5,10,14,18,25,35,50,65,85,100,150];
+const SMUL={dol:6.5,yd:2.2,inv:1.5},STN={dol:'직입 기동',yd:'Y-Δ 기동',inv:'인버터'};
+const MIN_A=2.5,MINI=SIZES.indexOf(MIN_A);
+const ctOf=(ins,t)=>{const k=Math.min(60,Math.max(25,Math.ceil((+t||30)/5)*5));return CT[ins==='xlpe'?'xlpe':'pvc'][k]};
+const cgOf=(g,meth)=>(meth==='E'?CGE:CG)[Math.min(9,Math.max(1,Math.round(+g||1)))];
+function izTab(meth,n,env){const base=(env.ins==='xlpe'?AMPX:AMP)[meth][n],ct=ctOf(env.ins,env.temp),cg=cgOf(env.grp,meth);return{meth,base,ct,cg,tab:base.map(z=>r2(z*ct*cg,1))}}
+const peOf=A=>A<=16?A:A<=35?16:SIZES.find(x=>x>=A/2)||A/2;
+const refV=(sys,V)=>sys==='3p4w'?V/Math.sqrt(3):V;
+const vdrop=(sys,V,L,I,A)=>{const e=K[sys]*L*I/(1000*A);return{e,p:e/refV(sys,V)*100}};
+function xfmr(sumKW,d,pf,m,ph){if(!(sumKW>0&&d>0&&pf>0&&pf<=1&&m>=0))return null;const need=sumKW*d/100/pf*(1+m/100),std=KVA.find(x=>x>=need);if(!std)return{need};const V=ph==3?380:220,I=std*1000/((ph==3?Math.sqrt(3):1)*V),br=BIG.find(b=>b>=I);return{need,std,I,br}}
+const FCAT=['전체','기본','부하 전류','전선·전압강하','모터','역률·변압기','보호·판넬'];
+const SZO=SIZES.slice(MINI).map(x=>[String(x),x+' ㎟']),TMO=[25,30,35,40,45,50,55,60].map(t=>[String(t),t+'℃']),GRO=[1,2,3,4,5,6,7,8,9].map(g=>[String(g),g+'회로']);
+const ATAN=x=>Math.tan(Math.acos(x));
+const F=[
+ {id:'ohm',cat:'기본',t:'전류 (옴의 법칙)',eq:'I = V ÷ R',why:'전압과 저항을 알 때 흐르는 전류',in:[['V','전압 V',220],['R','저항 Ω',10]],
+  f:v=>({ans:v.V/v.R,u:'A',st:[`I = ${v.V} ÷ ${v.R} = ${r2(v.V/v.R)} A`]})},
+ {id:'ohmV',cat:'기본',t:'전압 (옴의 법칙)',eq:'V = I × R',why:'전류와 저항을 알 때 걸리는 전압',in:[['I','전류 A',2],['R','저항 Ω',10]],
+  f:v=>({ans:v.I*v.R,u:'V',st:[`V = ${v.I} × ${v.R} = ${r2(v.I*v.R)} V`]})},
+ {id:'res',cat:'기본',t:'전선 저항',eq:'R = ρ × L ÷ A',why:'구리 전선 길이와 굵기로 저항 구하기 (ρ = 1/58 Ω·㎟/m)',in:[['L','길이 m',100],['A','굵기 ㎟',2.5]],
+  f:v=>({ans:v.L/58/v.A,u:'Ω',d:4,st:[`R = (1/58) × ${v.L} ÷ ${v.A} = ${r2(v.L/58/v.A,4)} Ω (편도 한 가닥)`]})},
+ {id:'i1',cat:'부하 전류',t:'단상 부하 전류',eq:'I = P ÷ (V × cosθ)',why:'단상 기기의 소비전력으로 전류 구하기',in:[['P','전력 kW',3],['V','전압 V',220],['pf','역률 cosθ',0.9]],
+  f:v=>{const I=v.P*1000/(v.V*v.pf);return{ans:I,u:'A',st:[`I = ${v.P}×1000 ÷ (${v.V} × ${v.pf}) = ${r2(I)} A`],go:{sys:'1p2w',V:v.V,mode:'P',val:v.P,pf:v.pf}}}},
+ {id:'i3',cat:'부하 전류',t:'3상 부하 전류',eq:'I = P ÷ (√3 × V × cosθ)',why:'3상 기기의 전력으로 선전류 구하기',in:[['P','전력 kW',15],['V','선간전압 V',380],['pf','역률 cosθ',0.85]],
+  f:v=>{const I=v.P*1000/(Math.sqrt(3)*v.V*v.pf);return{ans:I,u:'A',st:[`I = ${v.P}×1000 ÷ (1.732 × ${v.V} × ${v.pf}) = ${r2(I)} A`],go:{sys:'3p4w',V:v.V,mode:'P',val:v.P,pf:v.pf}}}},
+ {id:'p3',cat:'부하 전류',t:'3상 전력 (전류로)',eq:'P = √3 × V × I × cosθ',why:'측정한 전류로 3상 전력 구하기',in:[['I','전류 A',30],['V','선간전압 V',380],['pf','역률 cosθ',0.85]],
+  f:v=>{const P=Math.sqrt(3)*v.V*v.I*v.pf/1000;return{ans:P,u:'kW',st:[`P = 1.732 × ${v.V} × ${v.I} × ${v.pf} ÷ 1000 = ${r2(P)} kW`],go:{sys:'3p4w',V:v.V,mode:'A',val:v.I,pf:v.pf}}}},
+ {id:'spq',cat:'역률·변압기',t:'피상·유효·무효전력',eq:'S = √3VI, P = S·cosθ, Q = S·sinθ',why:'3상 회로의 kVA, kW, kVar 한 번에',in:[['V','선간전압 V',380],['I','전류 A',50],['pf','역률 cosθ',0.8]],
+  f:v=>{const S=Math.sqrt(3)*v.V*v.I/1000,P=S*v.pf,Q=S*Math.sqrt(1-v.pf*v.pf);return{ans:S,u:'kVA',st:[`S = 1.732 × ${v.V} × ${v.I} ÷ 1000 = ${r2(S)} kVA`,`P = ${r2(S)} × ${v.pf} = ${r2(P)} kW`,`Q = ${r2(S)} × sin(acos ${v.pf}) = ${r2(Q)} kVar`]}}},
+ {id:'vd',cat:'전선·전압강하',t:'전압강하',eq:'e = K × L × I ÷ (1000 × A)',why:'전선 길이·굵기·전류로 전압강하와 강하율 구하기',in:[['sys','배선 방식','3p4w',[['1p2w','단상 2선 (K 35.6)'],['3p3w','3상 3선 (K 30.8)'],['3p4w','3상 4선 (K 17.8)']]],['V','공급 전압 V',380],['I','전류 A',30],['L','편도 길이 m',50],['A','굵기 ㎟',6]],
+  f:v=>{const {e,p}=vdrop(v.sys,v.V,v.L,v.I,v.A);return{ans:p,u:'%',st:[`e = ${K[v.sys]} × ${v.L} × ${v.I} ÷ (1000 × ${v.A}) = ${r2(e)} V`,`강하율 = ${r2(e)} ÷ ${r2(refV(v.sys,v.V),1)} × 100 = ${r2(p)} % (저압 수전 허용: 조명 3%, 기타 5%)`]}}},
+ {id:'wsz',cat:'전선·전압강하',t:'전압강하로 전선 굵기',eq:'A = K × L × I ÷ (1000 × e)',why:'허용 강하율을 지키는 최소 굵기 구하기',in:[['sys','배선 방식','3p4w',[['1p2w','단상 2선'],['3p3w','3상 3선'],['3p4w','3상 4선']]],['V','공급 전압 V',380],['I','전류 A',30],['L','편도 길이 m',80],['pct','허용 강하율 %',5]],
+  f:v=>{const e=refV(v.sys,v.V)*v.pct/100,A=K[v.sys]*v.L*v.I/(1000*e),std=SIZES.find(x=>x>=Math.max(A,MIN_A));return{ans:A,u:'㎟',st:[`허용 강하 e = ${r2(refV(v.sys,v.V),1)} × ${v.pct}% = ${r2(e)} V`,`A = ${K[v.sys]} × ${v.L} × ${v.I} ÷ (1000 × ${r2(e)}) = ${r2(A)} ㎟`,std?`표준 굵기로 올리면 ${std} ㎟ (허용전류 조건은 회로 검토에서 함께 확인)`:'120㎟를 넘습니다. 회로를 나누세요.'],go:{sys:v.sys,V:v.V,mode:'A',val:v.I,pf:0.9,L:v.L}}}},
+ {id:'mot',cat:'모터',t:'모터 정격전류',eq:'I = P ÷ (√3 × V × cosθ × η)',why:'모터 출력(kW)으로 정격전류 구하기',in:[['P','모터 출력 kW',15],['V','전압 V',380],['pf','역률 cosθ',0.85],['eff','효율 η',0.9]],
+  f:v=>{const I=v.P*1000/(Math.sqrt(3)*v.V*v.pf*v.eff);return{ans:I,u:'A',st:[`I = ${v.P}×1000 ÷ (1.732 × ${v.V} × ${v.pf} × ${v.eff}) = ${r2(I)} A`,`기동 전류(추정): 직입 약 ${r2(I*6.5,0)} A, Y-Δ 약 ${r2(I*2.2,0)} A, 인버터 약 ${r2(I*1.5,0)} A`],go:{kind:'motor',sys:'3p3w',V:v.V,mode:'P',val:v.P,pf:v.pf,eff:v.eff,start:v.P>=11?'yd':'dol'}}}},
+ {id:'hp',cat:'모터',t:'마력 ↔ kW',eq:'kW = HP × 0.746',why:'명판이 마력(HP)으로 적혀 있을 때',in:[['HP','마력 HP',20]],
+  f:v=>({ans:v.HP*0.746,u:'kW',st:[`${v.HP} × 0.746 = ${r2(v.HP*0.746)} kW`]})},
+ {id:'cap',cat:'역률·변압기',t:'역률 개선 콘덴서 용량',eq:'Qc = P × (tanθ₁ − tanθ₂)',why:'역률을 목표값까지 올리는 데 필요한 kVar',in:[['P','유효전력 kW',100],['pf1','현재 역률',0.75],['pf2','목표 역률',0.95]],
+  f:v=>{const Q=v.P*(ATAN(v.pf1)-ATAN(v.pf2));return{ans:Q,u:'kVar',st:[`tanθ₁ = tan(acos ${v.pf1}) = ${r2(ATAN(v.pf1),3)}, tanθ₂ = tan(acos ${v.pf2}) = ${r2(ATAN(v.pf2),3)}`,`Qc = ${v.P} × (${r2(ATAN(v.pf1),3)} − ${r2(ATAN(v.pf2),3)}) = ${r2(Q)} kVar`]}}},
+ {id:'tr',cat:'역률·변압기',t:'변압기 용량',eq:'kVA = kW × 수용률 ÷ 역률 × (1 + 여유율)',why:'부하 합계로 필요한 변압기 용량',in:[['P','부하 합계 kW',60],['d','수용률 %',70],['pf','종합 역률',0.9],['m','여유율 %',20]],
+  f:v=>{const X=xfmr(v.P,v.d,v.pf,v.m,3);return{ans:X?X.need:NaN,u:'kVA',st:X?[`${v.P} × ${v.d}% ÷ ${v.pf} × (1 + ${v.m}%) = ${r2(X.need)} kVA`,X.std?`표준 용량 ${X.std} kVA, 2차 380V 정격전류 ${r2(X.I)} A`:'2,000kVA를 넘습니다.']:['값을 확인하세요.']}}},
+ {id:'izc',cat:'전선·전압강하',t:'보정 허용전류',eq:"Iz' = Iz × Ct × Cg",why:'주위온도가 높거나 여러 회로를 묶어 포설할 때 실제로 흘릴 수 있는 전류 (KEC 212.4.1 판정 기준값)',in:[['A','전선 굵기','4',SZO],['meth','시설 방법','B1',[['B1','전선관(B1)'],['C','벽 고정(C)'],['E','케이블 트레이(E)']]],['n','부하 도체 수','3',[['2','2개 (단상)'],['3','3개 (3상)']]],['ins','절연체','xlpe',[['pvc','PVC 70℃'],['xlpe','XLPE 90℃ (CV)']]],['t','주위온도','45',TMO],['g','집합 회로 수','4',GRO]],
+  f:v=>{const T=izTab(v.meth,+v.n,{ins:v.ins,temp:+v.t,grp:+v.g}),i=SIZES.indexOf(+v.A),z0=T.base[i],z=T.tab[i];return{ans:z,u:'A',d:1,st:[`표 허용전류 Iz = ${z0} A (${v.ins==='xlpe'?'XLPE 90℃, IEC 60364-5-52 표 B.52.5':'PVC 70℃, 표 B.52.4'}, ${v.meth}, 도체 ${v.n}개, 30℃)`,`온도 보정 Ct = ${T.ct} (주위 ${v.t}℃, 표 B.52.14)`,`집합 보정 Cg = ${T.cg} (${v.g}회로, ${v.meth==='E'?'트레이 표 B.52.20':'표 B.52.17'})`,`Iz' = ${z0} × ${T.ct} × ${T.cg} = ${r2(z,1)} A`,`KEC 212.4.1: 차단기 정격 I_n ≤ ${r2(z,1)} A 이어야 합니다.`]}}},
+ {id:'mst',cat:'모터',t:'모터 기동전류 · 기동 전압강하',eq:'Ist = k × I, ΔV = √3 × Ist × L × (R·cosθs + X·sinθs)',why:'모터가 켜지는 순간의 전류와 전압이 얼마나 떨어지는지',in:[['P','모터 출력 kW',22],['V','전압 V',380],['pf','역률 cosθ',0.85],['eff','효율 η',0.9],['st','기동 방식','dol',[['dol','직입 (약 6.5배)'],['yd','Y-Δ (약 2.2배)'],['inv','인버터 (약 1.5배)']]],['L','편도 길이 m',80],['A','전선 굵기','10',SZO],['pfs','기동 역률 cosθs',0.3]],
+  f:v=>{const I=v.P*1000/(Math.sqrt(3)*v.V*v.pf*v.eff),k=SMUL[v.st],Ist=k*I,R=1000/(58*+v.A),X=0.08,sn=Math.sqrt(1-v.pfs*v.pfs),dV=Math.sqrt(3)*Ist*v.L/1000*(R*v.pfs+X*sn),p=dV/v.V*100;
+   return{ans:p,u:'%',st:[`정격전류 I = ${v.P}×1000 ÷ (1.732 × ${v.V} × ${v.pf} × ${v.eff}) = ${r2(I)} A`,`기동전류 Ist = ${k} × ${r2(I)} = ${r2(Ist,0)} A (${STN[v.st]}, 배수는 추정값)`,`전선 R = 1000 ÷ (58 × ${v.A}) = ${r2(R,3)} Ω/km, X ≈ 0.08 Ω/km (가정)`,`ΔV = 1.732 × ${r2(Ist,0)} × ${v.L}/1000 × (${r2(R,3)}×${v.pfs} + 0.08×${r2(sn,3)}) = ${r2(dV,1)} V → ${r2(p)} %`,p>15?'기동 순간 강하가 15%를 넘습니다. 기동 실패나 다른 부하의 오동작이 우려되니 전선 굵기·기동 방식을 다시 검토하세요. (15%는 관행치, 설계 기준 확인)':'기동 순간 강하가 관행치 15% 이내입니다. 큰 모터가 여러 대면 동시 기동을 피하세요.'+(v.st==='yd'?' (Y-Δ는 3심 1조 기준 근사)':'')]}}},
+ {id:'isc',cat:'보호·판넬',t:'변압기 2차 단락전류 · 차단용량',eq:'Is = In × 100 ÷ %Z',why:'판넬 차단기가 끊을 수 있어야 하는 최대 단락전류(kA)',in:[['kva','변압기 용량 kVA',500],['z','%임피던스 %Z',5],['V','2차 전압 V',380]],
+  f:v=>{const In=v.kva*1000/(Math.sqrt(3)*v.V),Is=In*100/v.z,ka=Is/1000,std=KAS.find(x=>x>=ka);return{ans:ka,u:'kA',st:[`2차 정격전류 In = ${v.kva}×1000 ÷ (1.732 × ${v.V}) = ${r2(In)} A`,`단락전류 Is = ${r2(In)} × 100 ÷ ${v.z} = ${r2(Is,0)} A = ${r2(ka)} kA (전원 측 임피던스 무시, 변압기 바로 아래 최대값)`,std?`필요 차단용량: ${std} kA 이상 (표준 정격 중 가까운 큰 값)`:'150kA를 넘습니다. 한류형 차단기나 캐스케이드 설계를 검토하세요.',`케이블이 길어지면 단락전류는 줄어듭니다. 주택용 2.5kA 차단기를 동력반에 쓰면 단락 때 끊지 못하고 소손될 수 있습니다.`]}}},
+ {id:'pe',cat:'보호·판넬',t:'보호도체(PE) 최소 굵기',eq:'S≤16 → S, 16<S≤35 → 16, S>35 → S/2',why:'상도체 굵기로 접지선(PE) 굵기 고르기 (KEC 142.3.2 표), 단열식으로 한 번 더 확인',in:[['A','상도체 굵기','35',SZO],['ik','고장전류 kA',3],['t','차단 시간 초',0.1],['k','계수 k','143',[['143','별도 PVC 절연 동선 · 케이블 내 XLPE 심선 (143)'],['115','케이블 내 PVC 심선 (115)'],['176','별도 XLPE 절연 동선 (176)']]]],
+  f:v=>{const A=+v.A,St=peOf(A),Sa=Math.sqrt((v.ik*1000)**2*v.t)/(+v.k),need=Math.max(St,Sa,MIN_A),std=SIZES.find(x=>x>=need);return{ans:std||need,u:'㎟',st:[`표 방식 (KEC 142.3.2 표 142.3-1): 상도체 ${A}㎟ → ${St}㎟`,`단열식 S = √(I²t) ÷ k = √(${v.ik*1000}² × ${v.t}) ÷ ${v.k} = ${r2(Sa)} ㎟`,`둘 중 큰 값, 최소 ${MIN_A}㎟ → ${std||r2(need)} ㎟`,`별도 포설 PE는 기계적 보호가 없으면 4㎟ 이상으로 고르세요. (조항 번호와 세부 조건은 KEC 원문 확인)`]}}},
+ {id:'heat',cat:'보호·판넬',t:'판넬 내부 발열량 (추정)',eq:'P = 차단기 손실 × 부하율² + 접촉기 + 인버터 손실',why:'판넬 안 부품이 내는 열과 온도 상승 추정 (환기팬·쿨러 검토용)',in:[['nb','MCCB 개수',12],['wb','MCCB 1개 정격 손실 W',15],['lf','평균 부하율 %',70],['nm','접촉기 개수',8],['wm','접촉기 1개 손실 W',8],['inv','인버터 용량 합 kW',0,null,'z'],['il','인버터 손실 %',3],['w','외함 폭 m',0.8],['h','외함 높이 m',2],['dp','외함 깊이 m',0.6]],
+  f:v=>{const Pb=v.nb*v.wb*(v.lf/100)**2,Pm=v.nm*v.wm,Pi=v.inv*1000*v.il/100,P=Pb+Pm+Pi,Ae=2*v.h*(v.w+v.dp)+v.w*v.dp,dT=P/(5.5*Ae);return{ans:P,u:'W',d:0,st:[`차단기 ${v.nb} × ${v.wb}W × (${v.lf}%)² = ${r2(Pb,0)} W (손실은 전류의 제곱에 비례)`,`접촉기 ${v.nm} × ${v.wm}W = ${r2(Pm,0)} W`,`인버터 ${v.inv}kW × ${v.il}% = ${r2(Pi,0)} W`,`합계 P = ${r2(P,0)} W`,`방열 면적 Ae ≈ 2×H×(W+D) + W×D = ${r2(Ae)} ㎡ (앞뒤·옆·윗면), 온도 상승 ΔT ≈ P ÷ (5.5 × Ae) = ${r2(dT,1)} K`,dT>15?'온도 상승이 15K를 넘습니다. 환기팬이나 판넬 쿨러를 검토하세요. (5.5 W/㎡K는 자연 대류 근사값)':'자연 방열로 견딜 만한 수준으로 추정됩니다. 부품 허용 온도와 함께 확인하세요.']}}},
+
+{id:'ser',cat:'기본',t:'직렬 합성저항',eq:'R = R1 + R2 + R3',why:'저항을 한 줄로 이으면 값이 그대로 더해져요. 세 번째가 없으면 0을 넣으세요.',in:[['r1','R1 (Ω)',10],['r2','R2 (Ω)',20],['r3','R3 (Ω, 없으면 0)',0,null,true]],f:v=>{const R=v.r1+v.r2+v.r3;return{ans:R,u:'Ω',st:[`R = ${v.r1} + ${v.r2} + ${v.r3}`,`R = ${r2(R)} Ω`,`전체 전류는 모든 저항에 똑같이 흘러요.`]}}},
+{id:'par',cat:'기본',t:'병렬 합성저항',eq:'1/R = 1/R1 + 1/R2 + 1/R3',why:'저항을 나란히 이으면 합성저항은 가장 작은 저항보다도 작아져요. 세 번째가 없으면 0을 넣으세요.',in:[['r1','R1 (Ω)',10],['r2','R2 (Ω)',20],['r3','R3 (Ω, 없으면 0)',0,null,true]],f:v=>{const a=[v.r1,v.r2,v.r3].filter(x=>x>0),g=a.reduce((t,x)=>t+1/x,0),R=1/g;return{ans:R,u:'Ω',st:[`1/R = ${a.map(x=>'1/'+x).join(' + ')} = ${r2(g,4)}`,`R = 1 ÷ ${r2(g,4)} = ${r2(R)} Ω`,a.length===2?`두 개일 때 간단식: R1×R2 ÷ (R1+R2) = ${a[0]*a[1]} ÷ ${a[0]+a[1]} = ${r2(R)} Ω`:`각 저항에는 같은 전압이 걸려요.`]}}},
+{id:'pvi',cat:'기본',t:'전력 (전압·전류로)',eq:'P = V × I',why:'직류 또는 역률 1인 부하(히터 등)의 전력이에요.',in:[['V','전압 V',220],['I','전류 A',5]],f:v=>{const P=v.V*v.I;return{ans:P,u:'W',st:[`P = ${v.V} × ${v.I}`,`P = ${r2(P)} W = ${r2(P/1000,3)} kW`]}}},
+{id:'pir',cat:'기본',t:'전력 (전류·저항으로)',eq:'P = I² × R',why:'저항에서 열로 바뀌는 전력이에요. 전선 손실 계산에도 써요.',in:[['I','전류 A',5],['R','저항 Ω',44]],f:v=>{const P=v.I*v.I*v.R;return{ans:P,u:'W',st:[`P = ${v.I}² × ${v.R}`,`P = ${r2(v.I*v.I)} × ${v.R} = ${r2(P)} W`,`같은 값: P = V²÷R, V = I×R = ${r2(v.I*v.R)} V`]}}},
+{id:'kwh',cat:'기본',t:'전력량',eq:'W = P × t',why:'쓴 전력에 시간을 곱하면 전기요금의 기준인 전력량(kWh)이 나와요.',in:[['P','전력 kW',1.5],['t','사용 시간 h',8]],f:v=>{const W=v.P*v.t;return{ans:W,u:'kWh',st:[`W = ${v.P} kW × ${v.t} h`,`W = ${r2(W)} kWh`]}}},
+{id:'coul',cat:'전기자기학',t:'쿨롱의 법칙 (두 전하 사이 힘)',eq:'F = 9×10⁹ × Q1 × Q2 ÷ r²',why:'두 전하가 서로 밀거나 당기는 힘이에요. 거리의 제곱에 반비례해요.',in:[['q1','Q1 (μC)',1],['q2','Q2 (μC)',1],['r','거리 r (m)',0.1]],f:v=>{const F_=9e9*v.q1*1e-6*v.q2*1e-6/(v.r*v.r);return{ans:F_,u:'N',d:4,st:[`Q1 = ${v.q1}×10⁻⁶ C, Q2 = ${v.q2}×10⁻⁶ C`,`F = 9×10⁹ × ${v.q1}×10⁻⁶ × ${v.q2}×10⁻⁶ ÷ ${v.r}²`,`F = ${r2(F_,4)} N`]}}},
+{id:'capp',cat:'전기자기학',t:'평행판 콘덴서 정전용량',eq:'C = ε₀ × εs × A ÷ d',why:'판이 넓을수록, 간격이 좁을수록 전기를 많이 담아요. ε₀ = 8.855×10⁻¹² F/m',in:[['es','비유전율 εs',1],['A','판 면적 A (m²)',0.01],['d','판 간격 d (mm)',1]],f:v=>{const C=8.855e-12*v.es*v.A/(v.d/1000);return{ans:C*1e12,u:'pF',st:[`d = ${v.d} mm = ${v.d/1000} m`,`C = 8.855×10⁻¹² × ${v.es} × ${v.A} ÷ ${v.d/1000}`,`C = ${r2(C*1e12)} pF`]}}},
+{id:'wc',cat:'전기자기학',t:'콘덴서 정전에너지',eq:'W = ½ × C × V²',why:'콘덴서에 저장되는 에너지예요. 판넬 방전 저항·잔류전압 안전과도 이어져요.',in:[['C','정전용량 C (μF)',100],['V','전압 V',400]],f:v=>{const W_=0.5*v.C*1e-6*v.V*v.V;return{ans:W_,u:'J',st:[`W = ½ × ${v.C}×10⁻⁶ × ${v.V}²`,`W = ${r2(W_,3)} J`]}}},
+{id:'hline',cat:'전기자기학',t:'직선 전류가 만드는 자계',eq:'H = I ÷ (2π × r)',why:'긴 전선에 전류가 흐를 때 거리 r에서의 자계 세기예요.',in:[['I','전류 I (A)',10],['r','거리 r (m)',0.1]],f:v=>{const H=v.I/(2*Math.PI*v.r);return{ans:H,u:'AT/m',st:[`H = ${v.I} ÷ (2π × ${v.r})`,`H = ${v.I} ÷ ${r2(2*Math.PI*v.r,4)} = ${r2(H)} AT/m`]}}},
+{id:'rc',cat:'회로이론',t:'RC 회로 시정수',eq:'τ = R × C',why:'콘덴서가 최종값의 63.2%까지 충전되는 시간이에요. 약 5τ면 거의 다 충전돼요.',in:[['R','저항 R (kΩ)',10],['C','정전용량 C (μF)',100]],f:v=>{const t=v.R*v.C;return{ans:t,u:'ms',st:[`τ = ${v.R} kΩ × ${v.C} μF (kΩ × μF = ms)`,`τ = ${r2(t)} ms`,`5τ = ${r2(5*t)} ms 뒤 약 99% 충전`]}}},
+{id:'rl',cat:'회로이론',t:'RL 회로 시정수',eq:'τ = L ÷ R',why:'코일 전류가 최종값의 63.2%까지 오르는 시간이에요. 릴레이·접촉기 코일 동작과 관련돼요.',in:[['L','인덕턴스 L (mH)',100],['R','저항 R (Ω)',10]],f:v=>{const t=v.L/v.R;return{ans:t,u:'ms',st:[`τ = ${v.L} mH ÷ ${v.R} Ω`,`τ = ${r2(t)} ms`,`5τ = ${r2(5*t)} ms 뒤 약 99%`]}}},
+{id:'fb',cat:'제어공학',t:'피드백 제어 전체 이득',eq:'T = G ÷ (1 + G × H)',why:'앞쪽 이득 G와 되먹임 H로 폐루프 전체 이득을 구해요. G가 크면 T는 1/H에 가까워져요.',in:[['G','앞쪽 이득 G',10],['H','되먹임 이득 H',1]],f:v=>{const T=v.G/(1+v.G*v.H);return{ans:T,u:'',d:4,st:[`T = ${v.G} ÷ (1 + ${v.G} × ${v.H})`,`T = ${v.G} ÷ ${r2(1+v.G*v.H,4)} = ${r2(T,4)}`,`1/H = ${r2(1/v.H,4)} 에 가까울수록 외란에 강해요.`]}}}
+];
+const SUBJ=[
+ ['전기자기학',[['정전계',['coul','capp','wc']],['자계',['hline']]]],
+ ['전력공학',[['선로·전압강하',['vd']],['역률 개선',['cap']],['단락',['isc']]]],
+ ['전기기기',[['전동기',['mot','hp','mst']],['변압기',['tr']]]],
+ ['회로이론·제어공학',[['과도현상',['rc','rl']],['제어',['fb']],['도체 저항',['res']]]],
+ ['전기설비기술기준(KEC)',[['전선 선정',['wsz','izc']],['접지·보호',['pe']],['판넬',['heat']]]]];
+F.splice(0,F.length,...F.filter(f=>SUBJ.some(s=>s[1].some(u=>u[1].includes(f.id)))));
+const LINK={vd:['#drop','전압강하'],cap:['#pfc','역률 개선'],isc:['#short','단락전류'],mot:['#motor','전동기 전류'],tr:['#xfmr','변압기 · 발전기']};
+/* 팀원이 교재와 대조한 공식: id:'교재명 쪽' 형식으로 채우면 모든 사용자에게 ✓ 표시가 붙어요. 예) ohm:'전기기사 필기 회로이론 p.12' */
+const CHECKED={};
+const CKEY='saema-formula-checked';
+const ckLocal=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){return{}}};
+const ckOf=id=>CHECKED[id]||ckLocal()[id]||'';
+let fSub='전기설비기술기준(KEC)',fUnit='전선 선정',fSel='wsz';const fVals={};let last=null;
+const CSS=`#kecf .kf-chips,#kecf .kf-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#kecf .kf-chips button{min-height:56px;padding:0 16px;border:1px solid var(--line,#cbd3db);border-radius:28px;background:var(--paper,#fff);color:var(--ink,#0f1b26);font:inherit;font-weight:600;cursor:pointer}
+#kecf .kf-chips button[aria-pressed=true]{background:var(--ink,#0f1b26);color:#fff;border-color:var(--ink,#0f1b26)}
+#kecf .kf-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#kecf .kf-top .btn{min-height:56px}#kecf .kf-go{min-height:56px;display:inline-flex;align-items:center;text-decoration:none}#kecf .kf-step{margin:14px 0 0;font-weight:700;color:var(--mute,#566878)}#kecf .kf-chips button small{opacity:.6}#kecf .kf-ck{color:var(--ok,#1a7f4b)}#kecf .kf-ok{color:var(--ok,#1a7f4b);font-weight:700;margin:0 0 10px}#kecf .kf-no{color:var(--mute,#566878);font-size:13px;margin:0 0 10px}
+#kecf .kf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+#kecf .kf-list button{min-height:56px;text-align:left;padding:10px 14px;border:1px solid var(--line,#cbd3db);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#0f1b26);font:inherit;cursor:pointer}
+#kecf .kf-list button b{display:block}#kecf .kf-list button small{display:block;color:var(--mute,#566878);margin-top:2px}
+#kecf .kf-list button[aria-pressed=true]{border:2px solid var(--accent,#b87a00);background:#fff8ec}
+#kecf .kf-eq{font-weight:700;font-size:17px;margin:6px 0 4px}#kecf .kf-why{color:var(--mute,#566878);margin:0 0 10px}
+#kecf .kf-steps{margin:10px 0 0;padding-left:20px;line-height:1.6}#kecf .kf-steps li{margin:4px 0}
+#kecf input,#kecf select{min-height:56px}#kecf .kf-err{color:var(--bad,#c0392b);font-weight:600}
+#kecb .kb-sum{min-height:56px;display:flex;align-items:center;font-weight:700;cursor:pointer;padding:0 4px}#kecb .kb-grid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+#kecb table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}#kecb th,#kecb td{border:1px solid var(--line,#cbd3db);padding:6px 8px;text-align:center}
+#kecb th{background:var(--soft,#e6ebf0)}#kecb .scroll{overflow-x:auto}#kecb .note{color:var(--mute,#566878);font-size:13px}`;
+const SEC_F=`<div id="kecf">
+<div class="card"><div class="kf-top"><span id="kfProg"></span><button type="button" class="btn ghost" id="kfCsv">교재 대조표 받기 (CSV)</button></div><p class="kf-step">① 과목</p><div class="kf-chips" id="kfChips" role="group" aria-label="과목"></div><p class="kf-step">② 단원</p><div class="kf-chips" id="kfUnits" role="group" aria-label="단원"></div><p class="kf-step">③ 공식</p><div class="kf-list" id="kfList"></div></div>
+<div class="grid" style="margin-top:16px"><div class="card" id="kfIn"></div><div class="meter" id="kfOut"></div></div>
+<div class="basis" id="basis-kecf" hidden></div></div>`;
+const tr=(a)=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+const ampTable=T=>'<thead><tr><th>굵기(㎟)</th><th>B1·2개</th><th>B1·3개</th><th>C·2개</th><th>C·3개</th><th>E·2개</th><th>E·3개</th></tr></thead><tbody>'+SIZES.map((s,i)=>tr([s,T.B1[2][i],T.B1[3][i],T.C[2][i],T.C[3][i],T.E[2][i],T.E[3][i]])).join('')+'</tbody>';
+const SEC_B=`<details id="kecb" style="margin-top:20px"><summary class="kb-sum">판정 근거 · 표 보기</summary>
+<div class="kb-grid">
+<div class="card scroll"><h3>전압강하</h3><p><b>e = K × L × I ÷ (1000 × A)</b> [V], 강하율 = e ÷ 기준 전압 × 100</p>
+<table><thead><tr><th>배선 방식</th><th>K</th><th>기준 전압</th></tr></thead><tbody>${tr(['단상 2선식','35.6','공급 전압'])}${tr(['3상 3선식','30.8','선간전압'])}${tr(['3상 4선식','17.8','상전압 (선간 ÷ √3)'])}</tbody></table></div>
+<div class="card scroll"><h3>허용 전압강하 (KEC 232.3.9)</h3><table><thead><tr><th>수전 방식</th><th>조명</th><th>기타</th></tr></thead><tbody>${tr(['저압 수전','3%','5%'])}${tr(['고압 이상 수전','6%','8%'])}</tbody></table>
+<p class="note">배선이 100m를 넘으면 넘는 1m마다 0.005%를 더할 수 있고, 더하는 양은 0.5%까지예요.</p></div>
+<div class="card"><h3>차단기 선정 (KEC 212.4.1)</h3><p><b>I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>Z</sub>'</b></p><p>설계전류보다 크고 보정한 전선 허용전류보다 작은 정격을 골라요. 차단기가 전선보다 크면 과부하 때 전선이 먼저 과열돼요.</p>
+<p><b>부하 전류</b> 단상 I = P×1000 ÷ (V×cosθ), 3상 I = P×1000 ÷ (√3×V×cosθ)</p><p><b>최소 굵기</b> 저압 옥내배선 2.5㎟ 이상 (KEC 231.3.1, 예외는 원문 확인)</p></div>
+<div class="card"><h3>모터 회로 (MCC 한 칸)</h3><p><b>I = P×1000 ÷ (√3×V×cosθ×η)</b></p><p>전선 허용전류 ≥ 정격전류 × 1.25 (50A 초과 1.1), 차단기는 기동 전류에 떨어지지 않게 직입 2.5배, Y-Δ 2배, 인버터 1.5배 이상. 과부하는 EOCR(정격의 1.05~1.15배)이나 인버터가 맡아요.</p>
+<p><b>Y-Δ 기동</b> 모터까지 6가닥(3심 2조), 각 가닥 상전류 I ÷ √3로 전선을 골라요.</p><p class="note">전동기 분기회로 관행 기준이에요. KEC 원문과 제조사 카탈로그로 확인하세요.</p></div>
+<div class="card scroll"><h3>PVC 허용전류 (A)</h3><p class="note">구리, 주위 30℃, IEC 60364-5-52 표 B.52.4 (트레이 E는 B.52.10)</p><table>${ampTable(AMP)}</table></div>
+<div class="card scroll"><h3>XLPE 90℃ (CV) 허용전류 (A)</h3><p class="note">IEC 60364-5-52 표 B.52.5 (트레이 E는 B.52.12)</p><table>${ampTable(AMPX)}</table></div>
+<div class="card scroll"><h3>허용전류 보정 I<sub>Z</sub>' = I<sub>Z</sub> × Ct × Cg</h3>
+<table><thead><tr><th>주위온도</th>${[25,30,35,40,45,50,55,60].map(t=>`<th>${t}℃</th>`).join('')}</tr></thead><tbody>${['pvc','xlpe'].map(k=>tr([INS[k],...[25,30,35,40,45,50,55,60].map(t=>CT[k][t])])).join('')}</tbody></table>
+<table><thead><tr><th>집합 회로 수</th>${[1,2,3,4,5,6,7,8,9].map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${tr(['묶음·관 (B1·C)',...[1,2,3,4,5,6,7,8,9].map(g=>CG[g])])}${tr(['트레이 1단 (E)',...[1,2,3,4,5,6,7,8,9].map(g=>CGE[g])])}</tbody></table>
+<p class="note">Ct 표 B.52.14, Cg 표 B.52.17·B.52.20. 트레이 5·7·8회로 값은 앞뒤 값으로 채움 (확인 필요).</p></div>
+<div class="card"><h3>보호도체 · 단락전류</h3><p><b>PE 최소 굵기 (KEC 142.3.2)</b> S ≤ 16㎟ → S, 16 &lt; S ≤ 35 → 16㎟, S &gt; 35 → S/2. 단열식 확인 S = √(I²t) ÷ k</p>
+<p><b>변압기 2차 단락전류</b> I<sub>s</sub> = I<sub>n</sub> × 100 ÷ %Z. 차단기 정격차단용량(kA)은 설치점 단락전류 이상이어야 해요.</p><p><b>병렬 포설</b> 120㎟ 한 조로 부족하면 같은 굵기·길이·경로로 2~4조, 조수만큼 집합 보정을 더해요.</p>
+<p class="note">KEC 조항 번호(142.3.2, 231.3.1)는 원문 대조가 끝나지 않았어요.</p></div>
+</div></details><h3 style="margin:28px 0 4px">기본 공식 · 용어</h3>`;
+function renderF(){
+  const units=SUBJ.find(x=>x[0]===fSub)[1];if(!units.some(u=>u[0]===fUnit))fUnit=units[0][0];
+  $('kfChips').innerHTML=SUBJ.map(([n])=>`<button type="button" data-s="${n}" aria-pressed="${n===fSub}">${n}</button>`).join('');
+  $('kfUnits').innerHTML=units.map(([n,ids])=>`<button type="button" data-u="${n}" aria-pressed="${n===fUnit}">${n} <small>${ids.length}</small></button>`).join('');
+  const q='';
+  const ids=q?F.map(f=>f.id):units.find(u=>u[0]===fUnit)[1];
+  const L=ids.map(id=>F.find(f=>f.id===id)).filter(f=>f&&(!q||(f.t+f.eq+f.why+f.cat).toLowerCase().includes(q)));
+  $('kfList').innerHTML=L.length?L.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===fSel}"><b>${ckOf(f.id)?'<span class="kf-ck" title="교재 대조 확인">✓</span> ':''}${esc(f.t)}</b><small>${esc(f.eq)}</small></button>`).join(''):'<p class="hint">찾는 공식이 없어요. 다른 말로 찾아보세요.</p>';
+  const n=F.filter(f=>ckOf(f.id)).length;$('kfProg').innerHTML=`교재 대조 <b>${n}</b> / ${F.length}`;
+  renderIn()}
+function csv(){const rows=[['과목','단원','공식','식','예시 입력','예시 답','교재·쪽 (팀원 기입)','확인자','현재 표시']];
+  for(const [sb,us] of SUBJ)for(const [u,ids] of us)for(const id of ids){const f=F.find(x=>x.id===id);if(!f)continue;const o={};f.in.forEach(([k,,d,opt])=>o[k]=opt?String(d):+d);let a='';try{const R=f.f(o);a=fmt(R.ans,R.d??2)+' '+R.u}catch(e){}
+    rows.push([sb,u,f.t,f.eq,f.in.map(([k,l,d,opt])=>l+'='+(opt?((opt.find(x=>x[0]===String(d))||[0,d])[1]):d)).join(', '),a,'','',ckOf(id)?'✓ '+ckOf(id):''])}
+  const txt='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='전기공식_교재대조표.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function renderIn(){const f=F.find(x=>x.id===fSel);if(!f)return;
+  const v=fVals[f.id]||(fVals[f.id]=Object.fromEntries(f.in.map(i=>[i[0],i[2]])));
+  $('kfIn').innerHTML=`<h3>${esc(f.t)}</h3><p class="kf-eq">${esc(f.eq)}</p><p class="kf-why">${esc(f.why)}</p>${ckOf(f.id)?`<p class="kf-ok">✓ 교재 대조 확인 · ${esc(ckOf(f.id))}</p>`:''}<div class="row">${f.in.map(([k,l,d,o])=>`<div class="f"><label for="kfi-${k}">${esc(l)}</label>${o?`<select id="kfi-${k}" data-fk="${k}">${o.map(([a,b])=>`<option value="${a}"${a===v[k]?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="kfi-${k}" data-fk="${k}" type="number" step="any" inputmode="decimal" value="${esc(v[k])}">`}</div>`).join('')}</div>
+<div class="btns"><button type="button" class="btn" id="kfRec">계산 근거 기록</button>${LINK[f.id]&&document.getElementById(LINK[f.id][0].slice(1))?`<a class="btn ghost kf-go" href="${LINK[f.id][0]}">실무 계산기 (${LINK[f.id][1]}) →</a>`:''}${CHECKED[f.id]?'':`<button type="button" class="btn ghost" id="kfChk">${ckLocal()[f.id]?'교재 대조 표시 취소':'교재와 대조했어요 ✓'}</button>`}</div><p class="msg" id="kfMsg" role="status"></p>`;
+  calc()}
+function calc(){const f=F.find(x=>x.id===fSel),v=fVals[f.id],o={};last=null;
+  for(const [k,,,opt] of f.in)o[k]=opt?v[k]:parseFloat(String(v[k]).replace(/,/g,''));
+  const bad=f.in.some(([k,,,opt,z])=>!opt&&!(o[k]>0)&&!(z&&o[k]===0))||(o.pf>1)||(o.pf1>1)||(o.pf2>1)||(o.eff>1)||(o.pfs>1);
+  if(bad){$('kfOut').innerHTML='<h3>계산 결과</h3><p class="kf-err">값을 확인하세요. 0보다 큰 숫자를 넣고, 역률·효율은 1 이하로 넣어 주세요.</p>';return}
+  const R=f.f(o);if(!isFinite(R.ans)){$('kfOut').innerHTML='<h3>계산 결과</h3><p class="kf-err">계산할 수 없는 값이에요.</p>';return}
+  last={f,o,R};
+  $('kfOut').innerHTML=`<h3>계산 결과</h3><div class="m"><span>${esc(f.t)}</span><em>${fmt(R.ans,R.d??2)} ${esc(R.u)}</em></div><ol class="kf-steps">${R.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="note">${esc(f.eq)}</p>`}
+function rec(){if(!last)return;const {f,o,R}=last;
+  const lab=Object.fromEntries(f.in.map(i=>[i[0],[i[1],i[3]]]));
+  const inputs=Object.keys(o).map(k=>{const [l,opt]=lab[k];return[l,opt?(opt.find(x=>x[0]===o[k])||[0,o[k]])[1]:String(o[k])]});
+  const r={sec:'kecf',code:'KEC-F',name:f.t,inputs,formula:[f.eq],steps:R.st,results:[[f.t,fmt(R.ans,R.d??2)+' '+R.u]],basis:[f.why,'팀 "전기 공식 도우미" 공식 (KEC·IEC 60364-5-52 기준)'],cautions:['계산 결과는 참고용이며 최종 판단은 전기기술자가 해요.']};
+  if(window.SAEMA&&typeof SAEMA.record==='function'){SAEMA.record(r);$('kfMsg').textContent='계산 기록에 저장했어요. 아래 계산 근거 카드에서 보고서(PDF)·엑셀(CSV)로 받을 수 있어요.'}
+  else{const b=$('basis-kecf');b.hidden=false;b.innerHTML=`<div class="card"><h3>${esc(f.t)} 계산 과정</h3><p><b>${esc(f.eq)}</b></p><table>${inputs.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</table><ol class="kf-steps">${R.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;$('kfMsg').textContent='아래에 계산 과정을 정리했어요.'}}
+const NAME='공식 · 근거 · 용어';
+function title(){if(decodeURIComponent(location.hash.slice(1))!=='ref')return;const t=$('pageTitle');if(t)t.textContent=NAME;document.title=NAME+' | SAEMA-I'}
+function mount(){const sec=$('kec');if(!sec)return;
+  const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+  sec.querySelector('.lead').insertAdjacentHTML('afterend',SEC_F+SEC_B);
+  $('kfChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;fSub=b.dataset.s;const u=SUBJ.find(x=>x[0]===fSub)[1][0];fUnit=u[0];fSel=u[1][0];renderF()});
+  $('kfUnits').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;fUnit=b.dataset.u;fSel=SUBJ.find(x=>x[0]===fSub)[1].find(x=>x[0]===fUnit)[1][0];renderF()});
+    $('kfList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fSel=b.dataset.f;renderF();$('kfIn').scrollIntoView({block:'start',behavior:'smooth'})});
+  $('kfIn').addEventListener('input',e=>{const k=e.target.dataset.fk;if(!k)return;fVals[fSel][k]=e.target.value;calc()});
+  $('kfIn').addEventListener('change',e=>{const k=e.target.dataset.fk;if(!k)return;fVals[fSel][k]=e.target.value;calc()});
+  $('kfCsv').addEventListener('click',csv);
+  $('kfIn').addEventListener('click',e=>{if(e.target.id==='kfRec')rec();if(e.target.id==='kfChk'){const c=ckLocal();if(c[fSel])delete c[fSel];else{const t=prompt('대조한 교재와 쪽수를 적어 주세요 (예: 전기기사 필기 회로이론 p.12)','');if(t===null)return;c[fSel]=(t.trim()||'교재 대조')+' · '+new Date().toLocaleDateString('ko-KR')}localStorage.setItem(CKEY,JSON.stringify(c));renderF()}});
+  renderF()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script>
 </body>
 </html>
