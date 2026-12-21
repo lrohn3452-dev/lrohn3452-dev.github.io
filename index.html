@@ -240,6 +240,14 @@ main .primary-link::after,main .secondary-link::after,main .law-more::after,main
 #lChips .lk-card b{font-size:16px;color:#25313d;margin:6px 0 4px}#lChips .lk-card p{font-size:13px}
 #lChips .lk-card[aria-pressed=true]{border-color:#d98a55;background:#fffaf5;box-shadow:0 0 0 2px #f6dcc7}
 #lRes .meter{margin-top:18px!important}
+
+/* 안전 점검: 상단 분류 오렌지 톤, 구간 제목 크게 + 옅은 오렌지 구분선 */
+#safety #sf{border:1px solid #efd3bd;border-radius:10px;background:#fdf3ea;padding:4px;gap:4px}
+#safety #sf button{background:transparent;color:#a8602f;font-size:16px;font-weight:600;border-radius:7px;margin:0}
+#safety #sf button:hover{background:#fae4d2}
+#safety #sf button[aria-pressed=true]{background:#d58b5e;color:#fff;font-weight:700}
+#safety .grp{font-size:19px;font-weight:800;color:#b9672f;margin:30px 0 4px;padding-bottom:8px;border-bottom:3px solid #f6d6bd}
+#safety .grp:first-child{margin-top:10px}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
