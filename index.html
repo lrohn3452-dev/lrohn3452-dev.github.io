@@ -223,6 +223,13 @@ footer .crec button{color:#a85f33}footer .crec button::before{background:#fdeee2
 footer .crec button::before{background:#fffcf9;border-color:#f3e2d4}footer .crec button:hover::before{background:#fdf3ea}
 footer .crec{margin-top:-14px}
 .home-view .law-strip+.home-bottom{margin-top:12px}.home-view .info-panel b{font-size:13px;font-weight:800;color:#25313d}.home-view .info-panel p{font-size:12px;font-weight:600;color:#5d6a76}.home-view .info-panel>a{font-weight:700}
+
+/* 보이는 상자는 40px로 줄이고, 누르는 영역은 56px 유지 (장갑 기준) */
+main .btn,main .small-button{min-height:40px!important;height:40px!important;padding-top:0!important;padding-bottom:0!important;position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:8px;margin-bottom:8px}
+main .btn::after,main .small-button::after{content:'';position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+main select,main input[type=text],main input[type=number],main input[type=search]{min-height:56px!important;height:56px!important;border-style:solid!important;border-width:8px 0!important;border-color:transparent!important;background-clip:padding-box!important;box-shadow:inset 0 0 0 1px #dfe4e9;border-radius:7px/15px!important}
+main select.need{box-shadow:inset 0 0 0 1.5px #f08c00,inset 0 0 0 4px #fdebd3}
+main select:focus,main input[type=text]:focus,main input[type=number]:focus,main input[type=search]:focus{box-shadow:inset 0 0 0 1.5px #d6a789}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
