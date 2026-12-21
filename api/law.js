@@ -15,7 +15,7 @@ async function get(url, ms = 7000) {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), ms);
   try {
-    const r = await fetch(url, { signal: ac.signal, headers: { 'User-Agent': 'VoltMate/1.0 (+https://voltmate-one.vercel.app)' } });
+    const r = await fetch(url, { signal: ac.signal, headers: { 'User-Agent': 'SAEMA-I/1.0 (+https://saema-i.vercel.app)' } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return await r.text();
   } finally { clearTimeout(t); }
