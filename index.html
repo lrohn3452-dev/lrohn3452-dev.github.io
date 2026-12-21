@@ -274,7 +274,9 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 #plans .pl-note{font-size:12.5px;color:#8a949e;margin:16px 0 22px}
 #plans .pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 #plans .pl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #e8ecf0;border-radius:14px;padding:26px 26px 24px}
-#plans .pl-card.pick{border:2px solid #e3925e}
+#plans .pl-card{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+#plans .pl-card.on{border-color:#e3925e;box-shadow:0 0 0 1px #e3925e}
+#plans .pl-card .pl-badge{display:none}#plans .pl-card.pick.on .pl-badge{display:block}
 #plans .pl-badge{position:absolute;top:-13px;left:26px;background:#d58b5e;color:#fff;font-size:12px;font-weight:700;border-radius:20px;padding:3px 12px}
 #plans .pl-card h3{font-size:20px;margin:0 0 6px;color:#25313d}
 #plans .pl-for{font-size:13px;color:#98a2ab;margin:0 0 10px}
@@ -628,7 +630,7 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 <p class="pl-note">※ 아래 가격은 발표용 예시이며, 고객 협의 후 확정합니다.</p>
 <div class="pl-grid">
 <div class="pl-card"><h3>무료</h3><p class="pl-for">개인 · 학생 · 처음 써 보는 분</p><p class="pl-price">0원</p><ul><li><i>✓</i>전기 계산기 12종 · 공식과 용어</li><li><i>✓</i>안전 점검표 · 적용 법령 현행 확인</li><li><i>✓</i>AI 도면 분석 월 3건</li><li class="off"><i class="no">–</i>보고서 PDF·CSV 내보내기</li><li class="off"><i class="no">–</i>QR 공유 · 주변 업체 찾기</li></ul><button type="button" class="pl-btn">지금 바로 시작</button></div>
-<div class="pl-card pick"><span class="pl-badge">추천</span><h3>월정액</h3><p class="pl-for">소규모 시공사 · 1인 기술자</p><p class="pl-price"><s class="pl-was">35,000원</s>29,000원<small> / 월</small></p><ul><li><i>✓</i>무료 요금제의 모든 기능</li><li><i>✓</i>AI 도면 분석 · 2D·3D 보기 무제한</li><li><i>✓</i>계산 기록 · 보고서 PDF·CSV</li><li><i>✓</i>QR 공유 · 3D 위치 지도 무제한</li><li><i>✓</i>주변 전기업체 찾기</li><li><i>✓</i>명판 사진 입력 · 오프라인 모드 <em class="soon">준비 중</em></li></ul><button type="button" class="pl-btn">상담 요청</button></div>
+<div class="pl-card pick on"><span class="pl-badge">추천</span><h3>월정액</h3><p class="pl-for">소규모 시공사 · 1인 기술자</p><p class="pl-price"><s class="pl-was">35,000원</s>29,000원<small> / 월</small></p><ul><li><i>✓</i>무료 요금제의 모든 기능</li><li><i>✓</i>AI 도면 분석 · 2D·3D 보기 무제한</li><li><i>✓</i>계산 기록 · 보고서 PDF·CSV</li><li><i>✓</i>QR 공유 · 3D 위치 지도 무제한</li><li><i>✓</i>주변 전기업체 찾기</li><li><i>✓</i>명판 사진 입력 · 오프라인 모드 <em class="soon">준비 중</em></li></ul><button type="button" class="pl-btn">상담 요청</button></div>
 <div class="pl-card"><h3>기업</h3><p class="pl-for">여러 현장을 운영하는 회사</p><p class="pl-price">협의<small> 사용자 · 현장 수 기준</small></p><ul><li><i>✓</i>월정액 요금제의 모든 기능</li><li><i>✓</i>회사 계정 · 현장 단위 서버 저장 <em class="soon">준비 중</em></li><li><i>✓</i>Rev 이력 · 점검 일정 · KEC 개정 알림</li><li><i>✓</i>팀 공유 · 결재 흐름 <em class="soon">준비 중</em></li><li><i>✓</i>회사 양식 · 로고 · 자재 단가표 반영 <em class="soon">준비 중</em></li><li><i>✓</i>정부 바우처 연계 도입 지원 <em class="soon">준비 중</em></li></ul><button type="button" class="pl-btn">도입 상담 요청</button></div>
 </div></section>
 </main>
@@ -824,6 +826,7 @@ const gT=$('gtitle'),gP=gT.nextElementSibling,gT0=gT.textContent,gP0=gP.textCont
 $('pwEye').onclick=()=>{const p=$('lgPw'),show=p.type==='password';p.type=show?'text':'password';const b=$('pwEye');b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보기');p.focus()};
 function gMode(login){$('gate').classList.toggle('login-mode',login);$('loginBox').hidden=!login;$('consentBox').hidden=login;gT.textContent=login?'SAEMA-I 로그인':gT0;gP.textContent=login?'아이디와 비밀번호를 입력해 주세요.':gP0}
 function showLogin(){gateArt();gMode(true);$('gate').hidden=false;lock(true);$('gate').scrollTop=0;$('lgMsg').textContent='';$('lgId').focus({preventScroll:true})}
+document.querySelector('#plans .pl-grid')?.addEventListener('click',e=>{const c=e.target.closest('.pl-card');if(!c)return;document.querySelectorAll('#plans .pl-card').forEach(x=>x.classList.toggle('on',x===c))});
 $('loginBox').addEventListener('click',e=>{if(e.target.closest('[data-soon]'))alert('추후 구현 예정입니다.')});
 $('loginBox').onsubmit=async e=>{e.preventDefault();const id=$('lgId').value.trim(),pw=$('lgPw').value;let ok=false;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+pw));ok=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===LH}catch(err){}
   if(!ok){$('lgMsg').textContent='아이디 또는 비밀번호가 맞지 않아요.';$('lgPw').value='';$('lgPw').focus();return}
