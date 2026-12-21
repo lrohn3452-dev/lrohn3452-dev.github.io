@@ -63,7 +63,7 @@ function pickProvider() {
       { model, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: u }] }).then(j => j.choices?.[0]?.message?.content || '') };
   }
   if (env.GEMINI_API_KEY) {
-    const model = m || 'gemini-2.5-flash';
+    const model = m || 'gemini-3.5-flash';
     return { model, call: u => post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {},
       { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: u }] }], generationConfig: { responseMimeType: 'application/json' } }).then(j => (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('')) };
   }
