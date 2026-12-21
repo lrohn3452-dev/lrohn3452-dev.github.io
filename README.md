@@ -43,3 +43,13 @@ Vercel 프로젝트 → Settings → Environment Variables
 - 승인키는 서버(환경변수)에만 있고 화면 코드에는 들어가지 않습니다.
 - QR 공유: 도면 이미지와 공유 정보는 Vercel Blob 저장소(voltmate-blob, 서울)에 저장됩니다. 서버 함수 api/share.js, api/upload.js가 처리하며, 목록·수정·삭제는 QR을 만든 브라우저(기기)에서만 됩니다. 브라우저 데이터를 지우면 목록에서는 사라지지만 이미 만든 QR은 계속 열립니다.
 - Vercel 무료(Hobby) 플랜은 개인·비상업용입니다.
+
+## CAD 3D 보기 (DWG·DXF)
+- 화면: 사이드바 "CAD 3D 보기" (lib/cad3d.js, lib/cad-parse.js). 파일은 브라우저 안에서만 처리합니다.
+- 3D: three.js 0.187.0 (MIT, lib/three/).
+- DWG 읽기: @mlightcad/libredwg-web 0.9.16 (GPL-3.0, lib/libredwg/). DXF는 자체 파서라 GPL과 무관합니다.
+
+## 현행 KEC 표시
+- api/law.js 가 법제처 국가법령정보센터에서 한국전기설비규정·전기설비기술기준의 현행 공고/고시 번호와 시행일을 읽어 옵니다 (12시간 캐시).
+- 계산값을 새 개정본 기준으로 점검했다면 index.html 의 KEC_REVIEWED 에 그 번호를 적으면 경고 문구가 사라집니다.
+- 선택: 국가법령정보 공동활용(open.law.go.kr) API 인증값을 환경변수 LAW_OC 로 넣으면 공식 API를 먼저 씁니다 (서버 IP·도메인 등록 필요).
