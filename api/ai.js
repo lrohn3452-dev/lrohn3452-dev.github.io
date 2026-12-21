@@ -38,13 +38,14 @@ export default async function handler(req, res) {
     local: body.local || null,
   };
   if (!input.engine || !Array.isArray(input.engine.rows)) return res.status(400).json({ error: '계산 결과가 없습니다.' });
-  const user = '아래는 업로드한 전기 도면에서 앱이 읽은 글자(text)와 앱 계산 엔진 결과(engine)다. 규칙대로 검토해 JSON으로 답하라.\n' + JSON.stringify(input);
+  const user = '아래는 전기 도면에서 앱 계산 엔진이 뽑은 회로별 계산 결과(engine)다. 도면 원문은 주지 않는다. 규칙대로 검토해 JSON으로 답하라.\n' + JSON.stringify(input);
 
   try {
     const raw = await P.call(user);
     const j = parseJson(raw);
     if (!j) throw new Error('AI 응답을 읽지 못했습니다.');
     return res.status(200).json(clean(j, P.model));
+    // 참고: 화면(ai-board.js)은 도면 글자·파일 이름을 보내지 않고 계산 결과만 보냄
   } catch (e) {
     return res.status(502).json({ error: String(e && e.message || e).slice(0, 200), code: 'AI_FAIL' });
   }
@@ -64,14 +65,17 @@ function pickProvider() {
   }
   if (env.GEMINI_API_KEY) {
     const model = m || 'gemini-3.5-flash';
-    return { model, call: u => post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {},
-      { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: u }] }], generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } } }).then(j => (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('')) };
+    const one = (md, u, ms) => post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {},
+      { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: u }] }], generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } } }, ms).then(j => (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
+    const P = { model, call: async u => { try { return await one(model, u, 32000); } catch (e) { // 혼잡·시간 초과면 가벼운 모델로 한 번 더
+      if (!/ 503| 429|timeout|aborted/i.test(String(e.message))) throw e; P.model = env.AI_FALLBACK || 'gemini-flash-lite-latest'; return one(P.model, u, 22000); } } };
+    return P;
   }
   return null;
 }
 
-async function post(url, headers, payload) {
-  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(payload), signal: AbortSignal.timeout(55000) });
+async function post(url, headers, payload, ms = 55000) {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(payload), signal: AbortSignal.timeout(ms) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error('AI 서버 오류 ' + r.status + (j.error?.message ? ': ' + j.error.message : ''));
   return j;
