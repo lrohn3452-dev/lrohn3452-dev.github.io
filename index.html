@@ -166,6 +166,8 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 #gate .term:has([data-solo="true"]){border:1px solid #f0b37e;background:#fff7f0;border-radius:8px;padding:8px 10px}
 
 .kec-now{font-size:11px;color:#7d8893;line-height:1.7;margin-top:6px}.kec-now a,.kec-home a{color:inherit;text-decoration:underline}.kec-warn{color:#b0662a;font-weight:600}.kec-home{font-size:11.5px!important;color:#7d8893!important;margin-top:6px!important}
+
+.kec-re{font:inherit;font-size:11px;margin-left:4px;padding:1px 8px;border:1px solid #cfd6dc;border-radius:999px;background:#fff;color:#4b5864;cursor:pointer}
 </style>
 <script>
 /* VoltMate 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -202,7 +204,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 </div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark">ϟ</span><div><strong>VoltMate</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><a href="#cad"><span class="nav-icon">◫</span> CAD 3D 보기 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#bill"><span class="nav-icon">▤</span> 전기요금</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 제품 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
+  <nav aria-label="도구 탐색"><p class="nav-label">워크스페이스</p><a href="#home"><span class="nav-icon">⌂</span> 시작하기</a><a href="#drawing"><span class="nav-icon">▧</span> 도면 분석 <span class="new-badge">NEW</span></a><a href="#cad"><span class="nav-icon">◫</span> CAD 도면 보기 <span class="new-badge">NEW</span></a><p class="nav-label">계산 도구</p><a href="#power"><span class="nav-icon">ϟ</span> 전력 · 전류</a><a href="#drop"><span class="nav-icon">↘</span> 전압강하</a><a href="#bill"><span class="nav-icon">▤</span> 전기요금</a><a href="#wire"><span class="nav-icon">⌁</span> 전선 · 차단기</a><a href="#xfmr"><span class="nav-icon">▦</span> 변압기 · 발전기</a><p class="nav-label">참고 자료</p><a href="#safety"><span class="nav-icon">✓</span> 안전 점검</a><a href="#lookup"><span class="nav-icon">⌕</span> 제품 사양 찾기</a><a href="#ref"><span class="nav-icon">≡</span> 공식과 용어</a></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -257,7 +259,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 <div class="card places-card"><div class="card-heading"><div><p class="overline">06 / PLACES</p><h3>등록된 곳</h3><p>등록한 곳은 지도에 파란 핀으로 표시됩니다. 핀이나 목록에서 QR 보기·수정·삭제를 할 수 있어요. 새로 추가하려면 위에서 도면이나 위치를 정하고 QR코드 만들기를 누르세요.</p></div></div><ul class="recent" id="qrRecent"><li><small>불러오는 중…</small></li></ul></div>
 </div></div>
 </section>
-<section id="cad" class="view" hidden><div class="page-eyebrow">도면 분석 <span> / </span> CAD 3D</div><div class="page-head"><div><h2>CAD 3D 보기</h2><p class="lead">DWG·DXF 도면을 레이어별 높이로 세워 배선 위치와 길이를 확인해요.</p></div><span class="page-pill">BETA · 참고용</span></div><div id="cadRoot"></div></section>
+<section id="cad" class="view" hidden><div class="page-eyebrow">도면 분석 <span> / </span> CAD 도면</div><div class="page-head"><div><h2>CAD 도면 보기</h2><p class="lead">DWG·DXF 도면을 평면으로 보고 전기 기호와 배선 길이를 확인해요. 3D 보기도 참고용으로 볼 수 있어요.</p></div><span class="page-pill">BETA · 참고용</span></div><div id="cadRoot"></div></section>
 <section id="shared" class="view" hidden><div class="page-eyebrow">QR 공유 <span> / </span> 도면 보기</div><div class="page-head"><div><h2 id="shTitle">도면을 불러오는 중…</h2><p class="lead" id="shMeta"></p></div><span class="page-pill">참고용</span></div>
 <p class="draw-status" id="shStatus" role="status" aria-live="polite"></p>
 <div class="drawing-grid"><div id="shPages"></div><div class="drawing-side">
@@ -992,7 +994,7 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
 
 /* Workspace navigation */
 (function(){
- const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',cad:'CAD 3D 보기',power:'전력 · 전류',drop:'전압강하',bill:'전기요금',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',safety:'안전 점검',lookup:'제품 사양 찾기',ref:'공식과 용어'};
+ const titles={shared:'공유된 도면',home:'시작하기',drawing:'도면 분석',cad:'CAD 도면 보기',power:'전력 · 전류',drop:'전압강하',bill:'전기요금',wire:'전선 · 차단기',xfmr:'변압기 · 발전기',safety:'안전 점검',lookup:'제품 사양 찾기',ref:'공식과 용어'};
  const pages=[...document.querySelectorAll('main > section')], menu=document.getElementById('sidebar'), scrim=document.getElementById('scrim'), menuButton=document.getElementById('menuButton');
  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
  function route(){let name=decodeURIComponent(location.hash.slice(1))||'home',shareId=null;if(/^d-[a-z0-9]{6,24}$/.test(name)){shareId=name.slice(2);name='shared'}else if(!Object.hasOwn(titles,name)||name==='shared')name='home';pages.forEach(el=>{el.hidden=el.id!==name});document.querySelectorAll('.sidebar nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+name;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('pageTitle').textContent=titles[name];document.title=titles[name]+' | VoltMate';closeMenu();window.scrollTo(0,0);if(window.VMShare){if(shareId)VMShare.openShared(shareId);if(name==='drawing')VMShare.showEditor()}if(name==='cad'&&!window.__cadMounted){window.__cadMounted=true;import('/lib/cad3d.js').then(m=>m.mountCad3d(document.getElementById('cadRoot'))).catch(()=>{window.__cadMounted=false;document.getElementById('cadRoot').innerHTML='<p class="draw-status error">3D 도구를 불러오지 못했어요. 새로고침해 주세요.</p>'})}}
@@ -1043,12 +1045,13 @@ window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hi
  const box=document.getElementById('kecNow'),home=document.getElementById('kecHome');if(!box)return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=d=>d?d.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,m,dd)=>y+'. '+(+m)+'. '+(+dd)+'.'):'';
- fetch('/api/law').then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+ function load(fresh){box.textContent='법제처 국가법령정보센터에서 현행 기준을 확인하는 중…';fetch('/api/law'+(fresh?'?fresh='+Date.now():'')).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
   const it=(j.items||[]).filter(x=>x.number);if(!it.length)throw 0;
   const stale=it.filter(x=>KEC_REVIEWED[x.key]!==x.number);
-  box.innerHTML='현행 '+it.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> ${esc(x.org||'')} ${esc(x.kind||'')} ${esc(x.number)} (시행 ${esc(fmt(x.effective))})`).join(' · ')+' · 출처: 법제처 국가법령정보센터'+(stale.length?' <b class="kec-warn">· 이 도구의 계산값이 위 개정본 기준으로 점검되었는지 확인되지 않았어요. 적용 전 원문을 확인하세요.</b>':' · 이 개정본 기준으로 점검됨');
+  box.innerHTML='현행 '+it.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> ${esc(x.org||'')} ${esc(x.kind||'')} ${esc(x.number)} (시행 ${esc(fmt(x.effective))})`).join(' · ')+' · 출처: 법제처 국가법령정보센터'+' · '+new Date(j.checkedAt).toLocaleString('ko-KR')+' 조회 <button type="button" class="kec-re">지금 다시 확인</button>'+(stale.length?' <b class="kec-warn">· 이 도구의 계산값이 위 개정본 기준으로 점검되었는지 확인되지 않았어요. 적용 전 원문을 확인하세요.</b>':' · 이 개정본 기준으로 점검됨');
   if(home){const k=it.find(x=>x.key==='kec');if(k)home.innerHTML=`현행 한국전기설비규정: ${esc(k.org||'')} ${esc(k.kind||'')} ${esc(k.number)} (시행 ${esc(fmt(k.effective))}) · <a href="${esc(k.url)}" target="_blank" rel="noopener">원문 보기</a> · 출처: 법제처 국가법령정보센터`}
- }).catch(()=>{box.innerHTML='현행 KEC 정보를 불러오지 못했어요. <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=62165&efYd=0" target="_blank" rel="noopener">국가법령정보센터에서 확인</a>'});
+ }).catch(()=>{box.innerHTML='현행 KEC 정보를 불러오지 못했어요. <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=62165&efYd=0" target="_blank" rel="noopener">국가법령정보센터에서 확인</a> <button type="button" class="kec-re">다시 시도</button>'})}
+ box.addEventListener('click',e=>{if(e.target.closest('.kec-re'))load(true)});load(false);
 })();
 </script>
 
