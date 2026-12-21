@@ -162,6 +162,8 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
  .places-card{flex:1 1 0;display:flex;flex-direction:column;min-height:260px}
  .places-card #qrRecent{flex:1 1 0;min-height:90px;overflow:auto;margin-right:-6px;padding-right:6px}
 }
+
+#gate .term:has([data-solo="true"]){border:1px solid #f0b37e;background:#fff7f0;border-radius:8px;padding:8px 10px}
 </style>
 <script>
 /* VoltMate 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -193,7 +195,7 @@ select.need{border-color:#f08c00;box-shadow:0 0 0 3px #fdebd3}
 <label class="all"><input type="checkbox" class="cb" id="tAll"> 전체 동의하기</label>
 <div id="terms"></div>
 <button type="button" class="go" id="consentGo" disabled>동의하고 시작하기</button>
-<p class="ghint" id="tHint">필수 항목 3개에 모두 동의해야 시작할 수 있습니다.</p>
+<p class="ghint" id="tHint"></p>
 <p class="ghint">약관 <span id="tVer"></span> · 회원가입 없음 · 계산과 도면 처리는 브라우저에서 이루어지며, QR 공유를 고른 도면만 저장됩니다</p>
 </div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
@@ -558,25 +560,27 @@ function showP(i){
 $('lChips').onclick=e=>{const b=e.target.closest('button');if(b)showP(b.dataset.i)};
 $('lQ').oninput=e=>{const q=e.target.value.trim();const i=P.findIndex(p=>q&&p[0].includes(q));if(i>=0)showP(i);else if(q)$('lRes').innerHTML='<p class="hint">일치하는 제품이 없습니다. 칩에서 선택하거나 다른 이름으로 검색하세요.</p>';else $('lRes').innerHTML=''};
 /* 약관 동의 */
-const TVER='v1.2',CKEY='voltmate-consent-v1';
+const TVER='v1.3',CKEY='voltmate-consent-v1';
 const TERMS=[
-{id:'t1',req:true,title:'이용약관 동의',text:'VoltMate는 전력·전류, 전압강하, 전선·차단기 선정, 전기요금 추정 등을 계산해 보여 주는 참고용 도구입니다. 한국전기설비규정(KEC) 등 공개 기준을 바탕으로 하지만, 관련 법령에 따른 전기설비의 설계, 감리, 시공, 검사를 대체하지 않습니다. 운영자의 고의 또는 중대한 과실이 없는 한, 이용자의 입력 오류나 안내된 범위를 벗어난 사용으로 생긴 손해에 대해서는 책임을 지지 않습니다.'},
+{id:'t1',req:true,title:'이용약관 동의',text:'VoltMate는 전력·전류, 전압강하, 전선·차단기 선정, 전기요금 추정 등을 계산해 보여 주는 참고용 도구입니다. 한국전기설비규정(KEC) 등 공개 기준을 바탕으로 하지만, 관련 법령에 따른 전기설비의 설계, 감리, 시공, 검사를 대체하지 않습니다. 운영자의 고의 또는 중대한 과실이 없는 한, 이용자의 입력 오류나 안내된 범위를 벗어난 사용으로 생긴 손해에 대해서는 책임을 지지 않습니다. KEC는 수시로 개정되므로 이 도구의 안내가 최신 개정 내용과 다를 수 있으며, 적용 전 국가법령정보센터(law.go.kr) 또는 대한전기협회 KEC 사이트(kec.kea.kr)에서 현행 기준을 확인해야 합니다. 이 도구는 KEC 조항 번호와 자체 작성한 요약만 제공하며, 대한전기협회의 KEC 해설서·핸드북 등 별도 저작물의 문장이나 그림을 싣지 않습니다.'},
 {id:'t2',req:true,title:'계산 결과는 참고용이며 최종 판단은 전기 전문가에게 있음을 확인',text:'계산 결과, 권장 규격, 안전 점검표는 사전 확인용 참고 정보입니다. 활선 작업, 분전반 시공, 절연저항 측정 등 실제 전기 작업과 설비의 설계·시공에 대한 최종 판단과 책임은 자격을 갖춘 전기 전문가(전기공사기술자 등)에게 있습니다. 전기요금 단가와 허용전류 값은 변경될 수 있으므로 한전 공시, 제품 명판, 제조사 사양서로 반드시 확인하세요.'},
+{id:'t5',req:true,solo:true,title:'최종 판단과 책임은 전기기술자에게 있음을 확인합니다 (직접 체크)',text:'이 도구의 계산·분석 결과를 근거로 한 작업 여부, 설계·시공·검사 내용의 결정은 현장 조건과 현행 KEC, 제조사 자료를 직접 확인한 자격을 갖춘 전기기술자가 내립니다. 이 도구는 그 판단을 돕는 보조 수단일 뿐이며, 결과를 그대로 적용해 생긴 사고나 손해의 책임을 대신하지 않습니다. 이 항목은 전체 동의로 체크되지 않으며, 이용자가 내용을 읽고 직접 체크해야 합니다. 체크한 약관 버전과 시각은 동의 기록에 함께 남습니다.'},
 {id:'t3',req:true,title:'개인정보처리방침 동의',text:'VoltMate는 회원가입 없이 사용할 수 있으며, 입력한 전력·전류·가전 목록 등의 값을 별도로 수집하거나 서버로 전송하지 않습니다. 계산과 도면의 텍스트 추출은 브라우저 안에서 이루어지며, 도면 파일은 이 도구에서 서버로 전송하지 않습니다. 다만 도면 분석 화면에서 QR코드 만들기를 누른 경우에는 이용자가 고른 도면 페이지 이미지, 도면 이름, 위치, 분석 결과(선택 시 원본 파일)가 이 페이지의 저장소에 저장되며, 이 페이지를 볼 수 있는 사람은 QR코드나 링크로 그 내용을 열람할 수 있습니다. 저장한 도면은 만든 QR코드 목록에서 언제든 삭제할 수 있습니다. 도면 위치 카드에서 주소 검색을 누르면 입력한 검색어가, 검색 결과를 고르면 그 주소의 건물 식별 정보가 이 사이트의 서버를 거쳐 행정안전부 주소정보누리집 API로 전송됩니다. 이 사이트는 검색어를 따로 저장하지 않지만, 호스팅 서비스의 접속 기록에 일시적으로 남을 수 있습니다. 글꼴은 외부 서비스에서 내려받으므로 해당 서비스에 접속 정보가 전달될 수 있습니다. 아래 선택 항목에 동의한 경우에만 약관 버전과 동의 시각이 이 기기의 브라우저 저장소에 남으며, 페이지 하단에서 언제든 철회할 수 있습니다.'},
 {id:'t4',req:false,title:'이 기기에 동의 기록 저장 (다음 방문부터 이 화면 건너뛰기)',text:'선택하면 약관 버전과 동의 시각이 이 브라우저에만 저장되어 다음 방문부터 동의 화면이 나타나지 않습니다. 선택하지 않아도 모든 기능을 사용할 수 있으며, 이 경우 페이지를 새로 열 때마다 동의 화면이 나타납니다.'}
 ];
 let consent=null;
 try{consent=JSON.parse(localStorage.getItem(CKEY))}catch(e){consent=null}
 $('tVer').textContent=TVER;
-$('terms').innerHTML=TERMS.map(t=>`<div class="term"><div style="display:flex;align-items:flex-start;gap:4px"><label class="trow"><input type="checkbox" class="cb tc" data-id="${t.id}" data-req="${t.req}"><span><b class="${t.req?'rq':'op'}">[${t.req?'필수':'선택'}]</b> ${t.title}</span></label><button type="button" class="more" data-more="${t.id}" aria-expanded="false">전문 보기</button></div><p class="ttext" id="x-${t.id}" hidden>${t.text}</p></div>`).join('');
+$('terms').innerHTML=TERMS.map(t=>`<div class="term"><div style="display:flex;align-items:flex-start;gap:4px"><label class="trow"><input type="checkbox" class="cb tc" data-id="${t.id}" data-req="${t.req}" data-solo="${!!t.solo}"><span><b class="${t.req?'rq':'op'}">[${t.req?'필수':'선택'}]</b> ${t.title}</span></label><button type="button" class="more" data-more="${t.id}" aria-expanded="false">전문 보기</button></div><p class="ttext" id="x-${t.id}" hidden>${t.text}</p></div>`).join('');
 const tcs=[...document.querySelectorAll('.tc')],shell=[...document.querySelectorAll('nav,header.topbar,main,footer')];
 function lock(on){shell.forEach(e=>e.inert=on);document.body.style.overflow=on?'hidden':''}
 function tUpdate(){
   const ok=tcs.filter(c=>c.dataset.req==='true').every(c=>c.checked);
   $('consentGo').disabled=!ok;$('tAll').checked=tcs.every(c=>c.checked);
-  $('tHint').textContent=ok?'준비됐습니다. 동의하고 시작하기를 눌러 주세요.':'필수 항목 3개에 모두 동의해야 시작할 수 있습니다.';
+  const solo=tcs.find(c=>c.dataset.solo==='true'),nReq=tcs.filter(c=>c.dataset.req==='true').length;
+  $('tHint').textContent=ok?'준비됐습니다. 동의하고 시작하기를 눌러 주세요.':(solo&&!solo.checked&&tcs.filter(c=>c.dataset.req==='true'&&c!==solo).every(c=>c.checked)?'전기기술자 최종 판단 확인 항목은 직접 체크해 주세요.':`필수 항목 ${nReq}개에 모두 동의해야 시작할 수 있습니다.`);
 }
-$('tAll').onchange=e=>{tcs.forEach(c=>c.checked=e.target.checked);tUpdate()};
+$('tAll').onchange=e=>{tcs.forEach(c=>{if(c.dataset.solo!=='true'||!e.target.checked)c.checked=e.target.checked});tUpdate()};
 tcs.forEach(c=>c.onchange=tUpdate);
 $('terms').onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const p=$('x-'+b.dataset.more),open=p.hidden;p.hidden=!open;b.textContent=open?'접기':'전문 보기';b.setAttribute('aria-expanded',open)};
 function showGate(pre){
@@ -586,7 +590,7 @@ function showGate(pre){
 function hideGate(){$('gate').hidden=true;lock(false)}
 function cInfo(){$('cInfo').textContent=consent?`약관 ${consent.version} 동의 · ${consent.at} · 기기 저장 ${consent.saved?'사용':'안 함'}`:''}
 $('consentGo').onclick=()=>{
-  consent={version:TVER,at:new Date().toLocaleString('ko-KR'),saved:tcs.find(c=>c.dataset.id==='t4').checked};
+  consent={version:TVER,at:new Date().toLocaleString('ko-KR'),engineerConfirmed:true,saved:tcs.find(c=>c.dataset.id==='t4').checked};
   try{consent.saved?localStorage.setItem(CKEY,JSON.stringify(consent)):localStorage.removeItem(CKEY)}catch(e){}
   cInfo();hideGate();window.scrollTo(0,0);
 };
