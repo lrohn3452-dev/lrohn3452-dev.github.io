@@ -563,7 +563,7 @@ cInfo();
 const isViewer=()=>/^#d-/.test(location.hash);
 if(consent&&consent.version===TVER)hideGate();else{consent=null;if(isViewer())hideGate();else showGate(null)}
 window.addEventListener('hashchange',()=>{if(!consent&&!isViewer()&&$('gate').hidden)showGate(null)});
-(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{const a=document.querySelector('.welcome-art');if(a)import('/lib/hero3d.js?v=1').then(m=>m.mountHero(a)).catch(()=>{})});
+(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{const a=document.querySelector('.welcome-art');if(a)import('/lib/hero3d.js?v=2').then(m=>m.mountHero(a)).catch(()=>{})});
 
 /* Avoid showing stale calculations after changing input. */
 (function(){
