@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인정보처리방침 | SAEMA-I</title>
+  <meta name="description" content="SAEMA-I 개인정보 및 현장 안전자료·도면 파일 처리·보관·파기 방침.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="nav"><div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><img src="img/bolt.png" alt="" width="34" height="34"></span><span>SAEMA-I</span></a>
+    <nav class="nav-links"><a href="index.html">홈</a><a href="terms.html">이용약관</a></nav>
+    <div class="nav-actions"><a class="btn btn-accent btn-sm" href="login.html?next=app.html">워크스페이스</a></div>
+  </div></header>
+
+  <main class="container section" style="max-width:820px;">
+    <span class="pill pill-info">시행일: 2026-12-21 (배포 전 법률 검토 권장)</span>
+    <h1 style="margin:12px 0 18px;">개인정보처리방침</h1>
+
+    <div class="card" style="display:grid;gap:18px;">
+      <section><h3>1. 수집 항목 및 이용 목적</h3><p>이메일, 이름/담당자명, 직무(현장소장·안전관리자 등)를 계정 식별과 체험 횟수 관리 목적으로 입력받습니다. 현재 체험용 계정 정보는 서버로 전송하지 않고 이용자의 브라우저에만 저장됩니다.</p></section>
+      <section><h3>2. 현장 사진·도면·안전자료 처리</h3><p>전기 계산과 도면 읽기는 이용자의 브라우저 안에서 처리됩니다. 위험성 평가 입력과 현장 사진은 이 브라우저에만 저장되며 서버로 보내지 않습니다. AI 기능을 누르면 도면 분석은 계산 결과 요약(회로 이름·용량·전류·차단기·전선·판정)을, 위험성 평가의 'AI로 더 찾기'는 작업 설명 글(사진 제외)을 서버를 거쳐 AI 업체로 전송합니다. QR 공유를 선택한 도면만 서버에 저장됩니다. QR에 담은 현장명·회사명은 함께 저장되며 QR을 찍는 누구나 볼 수 있습니다. 인접 업체 연락처는 이용자가 등록하지 않으며, QR 보기 화면이나 도면 화면에서 위치를 정하면 그 좌표(소수 셋째 자리까지)와 지역 이름만 서버를 거쳐 지도 검색 서비스와 AI 업체(웹 검색 포함)로 보내 주변 업체를 찾습니다. 이름·연락처 등 개인 정보는 보내지 않고, 찾은 결과는 서버에 저장하지 않으며 같은 위치의 결과는 서버가 일정 시간 임시로 기억할 수 있습니다. 위험성 평가에 등록한 공사명과 참여자(이름·직책·소속·연락처·이메일·역할)도 이 브라우저에만 저장하며 서버로 보내지 않습니다. 이 정보는 백업 파일(JSON)에 들어가고, 결과서에는 근로자만 맡은 분의 연락처·이메일을 빼고 넣습니다. 참여자 PIN은 해시로만 저장하는 이 브라우저 안의 본인 확인 편의 기능이며 서버 인증이 아닙니다. 다른 사람의 연락처는 본인 동의를 받은 범위에서만 등록해 주세요.</p></section>
+      <section><h3>3. 보유 기간 및 파기</h3><p>브라우저에 저장된 계정·위험성 평가·체험 기록은 이용자가 브라우저 데이터를 삭제하면 바로 사라집니다. 저장된 위험성 평가(현장 사진 포함)는 입력일시(최초 저장일)를 기준으로 3년까지만 보관하며, 기간이 지나면 이 브라우저에서 자동으로 삭제됩니다. 이용자는 '공사 종료' 기능으로 저장된 위험성 평가와 작성 중인 입력 자료를 언제든 한꺼번에 삭제할 수 있고, 삭제하기 전에 백업 파일(JSON)을 받을 수 있습니다. 삭제된 자료는 복구할 수 없습니다. 서버에 저장되는 QR 공유 도면은 공유 목록에서 삭제할 수 있습니다. 유료 서비스와 서버 계정을 도입하면 관계 법령에 따른 보관 기간과 파기 절차를 이 방침에 추가해 알립니다.</p></section>
+      <section><h3>4. 보안 조치</h3><p>전송 구간은 HTTPS(TLS)로 암호화됩니다. 체험용 계정의 비밀번호는 해시(PBKDF2)해 브라우저에 저장하지만, 서버 인증이 아니므로 같은 브라우저를 쓰는 다른 사람이 계정 목록에 접근할 수 있습니다. 서버 로그인과 이용 횟수 서버 집계는 준비 중입니다.</p></section>
+      <section><h3>5. 개인정보 보호책임자 및 문의</h3><p>이메일: <span class="mono">privacy@saema-i.example</span> (배포 전 실제 보호책임자 성명·직위·연락처로 교체)</p></section>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer-bottom" style="border-top:0;padding-top:0;">
+    <span>© 2026 SAEMA-I</span><span><a href="terms.html" style="display:inline;">이용약관</a> · <a href="index.html" style="display:inline;">홈으로</a></span>
+  </div></footer>
+</body>
+</html>
